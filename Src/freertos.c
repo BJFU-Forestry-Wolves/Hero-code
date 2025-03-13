@@ -56,6 +56,7 @@ osThreadId Remote_TaskHandHandle;
 osThreadId Gimbal_TaskHandHandle;
 osThreadId Referee_TaskHaHandle;
 osThreadId Chassis_TaskHanHandle;
+osThreadId PowerLimitTaskHandle;
 osTimerId SoftTimerHandle;
 
 /* Private function prototypes -----------------------------------------------*/
@@ -72,6 +73,7 @@ void Remote_Task(void const * argument);
 void Gimbal_Task(void const * argument);
 void Referee_Task(void const * argument);
 void Chassis_Task(void const * argument);
+void powerLimitTask(void const * argument);
 void SoftTimerCallback(void const * argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
@@ -141,12 +143,12 @@ void MX_FREERTOS_Init(void) {
 
   /* Create the thread(s) */
   /* definition and creation of Init_TaskHandle */
-  osThreadDef(Init_TaskHandle, Init_Task, osPriorityRealtime, 0, 128);
-  Init_TaskHandleHandle = osThreadCreate(osThread(Init_TaskHandle), NULL);
+//  osThreadDef(Init_TaskHandle, Init_Task, osPriorityRealtime, 0, 128);
+//  Init_TaskHandleHandle = osThreadCreate(osThread(Init_TaskHandle), NULL);
 
   /* definition and creation of Comm_TaskHandle */
-  osThreadDef(Comm_TaskHandle, Comm_Task, osPriorityRealtime, 0, 128);
-  Comm_TaskHandleHandle = osThreadCreate(osThread(Comm_TaskHandle), NULL);
+//  osThreadDef(Comm_TaskHandle, Comm_Task, osPriorityRealtime, 0, 128);
+//  Comm_TaskHandleHandle = osThreadCreate(osThread(Comm_TaskHandle), NULL);
 
   /* definition and creation of Ins_TaskHandler */
   osThreadDef(Ins_TaskHandler, Ins_Task, osPriorityRealtime, 0, 128);
@@ -175,6 +177,10 @@ void MX_FREERTOS_Init(void) {
   /* definition and creation of Chassis_TaskHan */
   osThreadDef(Chassis_TaskHan, Chassis_Task, osPriorityRealtime, 0, 128);
   Chassis_TaskHanHandle = osThreadCreate(osThread(Chassis_TaskHan), NULL);
+
+  /* definition and creation of PowerLimitTask */
+  osThreadDef(PowerLimitTask, powerLimitTask, osPriorityIdle, 0, 128);
+  PowerLimitTaskHandle = osThreadCreate(osThread(PowerLimitTask), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -342,6 +348,24 @@ __weak void Chassis_Task(void const * argument)
     osDelay(1);
   }
   /* USER CODE END Chassis_Task */
+}
+
+/* USER CODE BEGIN Header_powerLimitTask */
+/**
+* @brief Function implementing the PowerLimitTask thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_powerLimitTask */
+__weak void powerLimitTask(void const * argument)
+{
+  /* USER CODE BEGIN powerLimitTask */
+  /* Infinite loop */
+  for(;;)
+  {
+    osDelay(1);
+  }
+  /* USER CODE END powerLimitTask */
 }
 
 /* SoftTimerCallback function */

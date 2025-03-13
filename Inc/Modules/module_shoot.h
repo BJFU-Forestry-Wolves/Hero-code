@@ -24,10 +24,10 @@ typedef enum {
 	Feeder_NULL             = 0u,
 	Feeder_SINGLE           = 1u,
 	Feeder_FAST_CONTINUE    = 2u,
-    Feeder_LOW_CONTINUE     = 3u,
+  Feeder_LOW_CONTINUE     = 3u,
 	Feeder_LOCKED_ROTOR     = 4u,
-    Feeder_REFEREE          = 5u,
-  	Feeder_FINISH           = 6u, 
+  Feeder_REFEREE          = 5u,
+  Feeder_FINISH           = 6u, 
 	Feeder_READY							=7u
 }Shoot_FeederModeEnum;
 

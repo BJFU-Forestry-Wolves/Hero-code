@@ -318,8 +318,8 @@ void Tidy_send_vision(VisionDataSend_Typedef *visionDataSend)
 	 Referee_RefereeDataTypeDef *referee = Referee_GetRefereeDataPtr();
 	//visionDataSend.color 					         = 0x02;		//初始颜色 0为己方红色 1为己方蓝色 2为己方红蓝双色（调试模式）
 	//visionDataSend.mode 					         = 0x01;		//模式 0为自瞄 1为小能量机关 2为大能量机关 3为打击哨兵模式 4为小陀螺模式 5为录像模式 6为无人机模式 7为哨兵模式 8为雷达模式 其余情况默认为自瞄模式
-	visionDataSend->yaw_angle.yaw_gyro      = (int16_t)(INS.Gyro[0] *57.32f* 100);
-	visionDataSend->pitch_angle.pitch_gyro  = (int16_t)(INS.Gyro[2] *57.32f* 100);
+	visionDataSend->yaw_angle.yaw_gyro      = (int16_t)(INS.Yaw * 100);
+	visionDataSend->pitch_angle.pitch_gyro  = (int16_t)(INS.Roll * 100);
 	visionDataSend->yaw_acc_data.yaw_acc 	  = (int16_t)(INS.Accel[0] * 100);
 	visionDataSend->pitch_acc_data.pitch_acc= (int16_t)(INS.Accel[2] * 100);
 //	visionDataSend->shoot_speed              =(uint8_t)(last_shoot_speed*10.0);
@@ -332,6 +332,7 @@ void Tidy_send_vision(VisionDataSend_Typedef *visionDataSend)
 
 //  visionDataSend.CRCcode                 = 0;       //CRC校验;
 }
+
 
 uint8_t get_shoot_msg(VisionDataGet_Typedef *visionDataGet)
 {
@@ -348,3 +349,4 @@ uint8_t get_shoot_msg(VisionDataGet_Typedef *visionDataGet)
 	}
 	return shoot_msg;
 }
+

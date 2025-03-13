@@ -77,9 +77,9 @@ extern const float Const_GimbalPitchAngParam[4][5];
 extern const float Const_GimbalYawSpdParam[4][5];
 extern const float Const_GimbalYawAngParam[4][5];
 
-extern const float Const_ShootLeftParam[4][5];
-extern const float Const_ShootRightParam[4][5];
-extern  float Const_FeedAngParam[4][5];
+extern  float Const_ShootLeftParam[4][5];
+extern  float Const_ShootRightParam[4][5];
+extern const float Const_FeedAngParam[4][5];
 extern const float Const_FeedSpdParam[4][5];
 
 extern const float Const_ChassisFontRightSpdParam[4][5];
@@ -93,6 +93,8 @@ extern const float Const_ChassisBackRightAngParam[4][5];
 
 extern const float QuaternionEKF_F[36];                                   
 extern float QuaternionEKF_P[36];
+
+extern const float Const_PowerLimit[4];
 
 #endif
 

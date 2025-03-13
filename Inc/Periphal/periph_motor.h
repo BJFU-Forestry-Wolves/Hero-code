@@ -93,6 +93,7 @@ void Motor_InitMotor(Motor_MotorTypeDef* pmotor, Motor_MotorTypeEnum type, uint1
                      Motor_EncoderCallbackFuncTypeDef callback);
 void Motor_InitMotorGroup(Motor_MotorGroupTypeDef* pgroup, Motor_MotorTypeEnum type, uint8_t motor_num, CAN_HandleTypeDef* phcan, uint16_t stdid);
 void Motor_SetMotorOutput(Motor_MotorTypeDef* pmotor, float output);
+void Motor_SetMotorOutputPowerLimit(Motor_MotorTypeDef* pmotor, float output);
 uint16_t Motor_GetMotorOutput(Motor_MotorTypeDef* pmotor);
 void Motor_SendMotorGroupOutput(Motor_MotorGroupTypeDef *pgroup);
 void Motor_feed_Shoot_MotorGroupOutput(Motor_MotorGroupTypeDef *pgroup);

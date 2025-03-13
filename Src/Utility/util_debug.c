@@ -18,6 +18,14 @@
 #define 			Debug_Uart				huart1
 
 
+void debug_init()
+{
+
+
+
+}
+
+
  void usart_printf(const char *fmt,...) 
 { 
 	static uint8_t tx_buf[256] = {0}; 

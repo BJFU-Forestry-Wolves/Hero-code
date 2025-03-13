@@ -405,10 +405,7 @@ void Shooter_ShootControl() {
 void Shooter_SingleShootCtrl() {
     Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
     
-//    if (fabs(PID_GetPIDFdb(&shooter->feedAngPID) - PID_GetPIDRef(&shooter->feedAngPID)) > 1.0f) {  
-//         //return; // 不执行任何操作
-//    }
-//			if(shooter->last_feeder_mode == Feeder_READY){
+
 					if (shooter->single_shoot_done == 0) {   // 检查是否已完成单次射击
 					// 设置供弹电机的角度环，注意更改这里实现对转盘转动角度的控制
 					PID_AddPIDRef(&shooter->feedAngPID, 60.0f);
@@ -465,6 +462,7 @@ void Shooter_FeederControl() {
           Shooter_SetFeederSpeed(0);
           break;
       case Feeder_READY:
+					shooter->single_shoot_done = 0;
 					switch	(shooter->feeder_state){
 						case Feeder_Nomal:
 								current_pid_num = 2;
@@ -486,7 +484,8 @@ void Shooter_FeederControl() {
 					break;
       case Feeder_SINGLE:
           current_pid_num = 2;
-          Shooter_SingleShootCtrl();
+					Shooter_SingleShootCtrl();
+			
           break;
       case Feeder_REFEREE:
           current_pid_num = Shooter_HeatCtrl();

@@ -664,6 +664,11 @@
               <FileType>1</FileType>
               <FilePath>..\Src\Application\app_chassis.c</FilePath>
             </File>
+            <File>
+              <FileName>app_power_limiting.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\Application\app_power_limiting.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -818,6 +823,11 @@
               <FileName>alg_quaternionEKF.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Src\Algorithm\alg_quaternionEKF.c</FilePath>
+            </File>
+            <File>
+              <FileName>alg_power_limiting.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\Algorithm\alg_power_limiting.c</FilePath>
             </File>
           </Files>
         </Group>

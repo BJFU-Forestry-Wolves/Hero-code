@@ -35,13 +35,13 @@ const float Const_HeatCtrlSingleCount               = 10;
 const float Const_HeatCtrlStopLimit                 = 10;
 
 const float Const_ShooterSlowSpeed                  = 150.0f;
-const float Const_ShooterFastSpeed                  = 200.0f;			//默认情况下400可以在室内室温条件下打到16m/s的弹速
+const float Const_ShooterFastSpeed                  = 350.0f;			//默认情况下400可以在室内室温条件下打到16m/s的弹速
 
 const float MOUSE_PITCH_ANGLE_TO_FACT             = 0.008f;
 float MOUSE_YAW_ANGLE_TO_FACT               	  	= 0.0025f;
 const float MOUSE_CHASSIS_TO_FACT                 = 0.00022;       
 const float MOUSE_CHASSIS_ACCELERATE              = 0.02f;
-float MOUSE_CHASSIS_MAX_SPEED               	  = 12;
+float MOUSE_CHASSIS_MAX_SPEED               	  	= 12;
 const float MOUSE_LEG_LEN_DLEN                    = 0.00018;
 
 const float Const_WHEELLEG_REMOTE_YAW_GAIN              = 0.0003;
@@ -55,12 +55,12 @@ const float REMOTE_CHASSIS_VY_GAIN									= -0.5f;
 const float REMOTE_CHASSIS_SEP_WZ_GAIN							= -0.15f;
 const float REMOTE_CHASSIS_FOLLOW_WZ_GAIN						= 8.0f;
 const float REMOTE_CHASSIS_XTL_WZ_GAIN							= 1.0f;
-const float CHASSIS_YAW_ANGLE_OFFSET								= 87.0f;					//yaw轴初始角
+const float CHASSIS_YAW_ANGLE_OFFSET								= 36.0f;					//yaw轴初始角
 const float CHASSIS_XTL_WZ													= 100.0f;
 
 float Const_PITCH_UMAXANGLE                       = 18.0f;
 float Const_PITCH_UMAXANGLE_GRYO                  = 18.0f;  
-float Const_PITCH_DMAXANGLE                       = -42.0f;
+float Const_PITCH_DMAXANGLE                       = -48.0f;
 float Const_YAW_MAXANGLE                          = 40.0f; 
 float Const_PITCH_MOTOR_INIT_OFFSETf              = 0.0f;
 
@@ -80,11 +80,11 @@ const float Const_GimbalYawAngParam[4][5] = {
 
 
 // 射击组电机PID赋值
-const float Const_ShootLeftParam[4][5] = {
-    {0.50f, 0.0, 0.21, 20.0f, 30.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
-const float Const_ShootRightParam[4][5] = {
-    {0.50f, 0.0, 0.21, 20.0f, 30.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
- float Const_FeedAngParam[4][5] = {
+ float Const_ShootLeftParam[4][5] = {
+    {0.04f, 0.01f, 0.04, 40.0f, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
+ float Const_ShootRightParam[4][5] = {
+    {0.04f, 0.01f, 0.04, 40.0f, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
+ float const Const_FeedAngParam[4][5] = {
     {2.0f, 0, 0.2, 0, 30.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_FeedSpdParam[4][5] = {
     {1.2f, 0.06, 0, 3, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
@@ -120,3 +120,10 @@ float QuaternionEKF_P[36] = {100000,    0.1,    0.1,    0.1,    0.1,    0.1,
                                 0.1,    0.1,    0.1, 100000,    0.1,    0.1,
                                 0.1,    0.1,    0.1,    0.1,    100,    0.1,
                                 0.1,    0.1,    0.1,    0.1,    0.1,    100};
+
+																
+const float Const_PowerLimit[4] = {0.0f, 0.0f, 50.0f, 0.2f};
+
+
+
+																
