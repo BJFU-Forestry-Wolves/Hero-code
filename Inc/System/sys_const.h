@@ -91,6 +91,8 @@ extern const float Const_ChassisBackLeftAngParam[4][5];
 extern const float Const_ChassisBackRightSpdParam[4][5];
 extern const float Const_ChassisBackRightAngParam[4][5];
 
+extern const float Wz_SpeedLimit;	
+
 extern const float QuaternionEKF_F[36];                                   
 extern float QuaternionEKF_P[36];
 

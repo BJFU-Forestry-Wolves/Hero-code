@@ -35,7 +35,7 @@ const float Const_HeatCtrlSingleCount               = 10;
 const float Const_HeatCtrlStopLimit                 = 10;
 
 const float Const_ShooterSlowSpeed                  = 150.0f;
-const float Const_ShooterFastSpeed                  = 330.0f;			//默认情况下400可以在室内室温条件下打到16m/s的弹速，注意弹速会随温度变化
+const float Const_ShooterFastSpeed                  = 300.0f;			//默认情况下400可以在室内室温条件下打到16m/s的弹速，注意弹速会随温度变化
 
 //键鼠模式pitch与yaw灵敏度
 float MOUSE_PITCH_ANGLE_TO_FACT             			= 0.004f;
@@ -94,24 +94,30 @@ const float Const_FeedSpdParam[4][5] = {
     {1.2f, 0.06, 0, 3, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 
 		
-// Chassis param
+// 底盘PID参数
 const float Const_ChassisFontRightAngParam[4][5] = {
     {0.8f, 0, 0, 0, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisFontRightSpdParam[4][5] = {
-    {0.04f, 0.01f, 0.04, 30, 10.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
+    {0.04f, 0.01f, 0.04, 40, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisFontLeftAngParam[4][5] = {
     {0.8f, 0, 0, 0, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisFontLeftSpdParam[4][5] = {
-    {0.04f, 0.01f, 0.04, 30, 10.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
+    {0.04f, 0.01f, 0.04, 40, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisBackLeftAngParam[4][5] = {
     {0.8f, 0, 0, 0, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisBackLeftSpdParam[4][5] = {
-    {0.04f, 0.01f, 0.04, 30, 10.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
+    {0.04f, 0.01f, 0.04, 40, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisBackRightAngParam[4][5] = {
     {0.8f, 0, 0, 0, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisBackRightSpdParam[4][5] = {
-    {0.04f, 0.01f, 0.04, 30, 10.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
+    {0.04f, 0.01f, 0.04, 40, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 
+
+//底盘速度限制,
+const float Wz_SpeedLimit	= 170;				//旋转速度170可以防止超功率暴毙
+		
+		
+		
 const float QuaternionEKF_F[36] = {1, 0, 0, 0, 0, 0,
                                    0, 1, 0, 0, 0, 0,
                                    0, 0, 1, 0, 0, 0,

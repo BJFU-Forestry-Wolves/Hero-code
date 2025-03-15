@@ -285,24 +285,29 @@ void Remote_KeyMouseProcess() {
     float chassis_vx;  // 底盘X轴速度（前后方向）
     float chassis_vy;  // 底盘Y轴速度（左右方向）
     
-    // W/S键控制前后运动
-    if(data->key.w == 1) {         // W键按下时前进
-        chassis_vx = 200.0f;       // 设置正向速度
-    } else if(data->key.s == 1) {  // S键按下时后退
-        chassis_vx = -200.0f;      // 设置负向速度
-    } else {                       // 无按键时停止
-        chassis_vx = 0.0f;
-    }
-    
-    // A/D键控制左右平移
-    if(data->key.a == 1) {         // A键按下时左移
-        chassis_vy = -200.0f;
-    } else if(data->key.d == 1) {  // D键按下时右移
-        chassis_vy = 200.0f;
-    } else {                       // 无按键时停止
+    // 左右平移固定200（A/D键控制）//
+    if(data->key.a == 1) {         // A键左移
+        chassis_vy = -180.0f;      // 固定速度200
+    } else if(data->key.d == 1) {  // D键右移
+        chassis_vy = 180.0f;       // 固定速度200
+    } else {                       // 无操作
         chassis_vy = 0.0f;
     }
 
+    // 前后移动根据Shift变化（假设W/S键控制chassis_vx）//
+    float front_speed = 300.0f;    // 基础速度300（根据需求调整）
+    if(data->key.shift == 1) {     // 按住Shift时保持300
+        front_speed = 300.0f;      // 或改为其他加速值
+    }
+    // 这里假设存在W/S键控制逻辑
+    if(data->key.w == 1) {         // W键前移
+        chassis_vx = front_speed;
+    } else if(data->key.s == 1) {  // S键后移
+        chassis_vx = -front_speed;
+    } else {                       // 无操作
+        chassis_vx = 0.0f;
+    }
+		
     // Shift键切换底盘模式
     if(data->key.shift == 1) {
         // XTL模式（小陀螺模式）：保持底盘朝向固定角度
@@ -311,15 +316,39 @@ void Remote_KeyMouseProcess() {
         Chassis_SetChassisRef(chassis_vx, chassis_vy, CHASSIS_XTL_WZ); // 设置固定旋转速度
     } else {
         // 跟随模式：底盘跟随云台角度
-
-			Chassis_SetChassisMode(Chassis_FOLLOW);
-			// 设置底盘的参考值（前后、左右移动和偏航角度）
-			float deg = Chassis_ResetYawAngle(Motor_YawMotor.encoder.limited_angle,
-																				CHASSIS_YAW_ANGLE_OFFSET);
-			Chassis_SetChassisRef(chassis_vx, chassis_vy, deg);
-			
-
+        Chassis_SetChassisMode(Chassis_FOLLOW);
+        // 设置底盘的参考值（前后、左右移动和偏航角度）
+        float deg = Chassis_ResetYawAngle(Motor_YawMotor.encoder.limited_angle,
+                                        CHASSIS_YAW_ANGLE_OFFSET);
+        Chassis_SetChassisRef(chassis_vx, chassis_vy, deg);
     }
+		
+//    // A/D键控制左右平移
+//    if(data->key.a == 1) {         // A键按下时左移
+//        chassis_vy = -200.0f;
+//    } else if(data->key.d == 1) {  // D键按下时右移
+//        chassis_vy = 200.0f;
+//    } else {                       // 无按键时停止
+//        chassis_vy = 0.0f;
+//    }
+
+//    // Shift键切换底盘模式
+//    if(data->key.shift == 1) {
+//        // XTL模式（小陀螺模式）：保持底盘朝向固定角度
+//        Chassis_SetChassisYawAngle(Motor_YawMotor.encoder.limited_angle, CHASSIS_YAW_ANGLE_OFFSET);
+//        Chassis_SetChassisMode(Chassis_XTL);
+//        Chassis_SetChassisRef(chassis_vx, chassis_vy, CHASSIS_XTL_WZ); // 设置固定旋转速度
+//    } else {
+//        // 跟随模式：底盘跟随云台角度
+
+//			Chassis_SetChassisMode(Chassis_FOLLOW);
+//			// 设置底盘的参考值（前后、左右移动和偏航角度）
+//			float deg = Chassis_ResetYawAngle(Motor_YawMotor.encoder.limited_angle,
+//																				CHASSIS_YAW_ANGLE_OFFSET);
+//			Chassis_SetChassisRef(chassis_vx, chassis_vy, deg);
+//			
+
+//    }
 
 		//英雄有你妈的盖，精神状态极度不好！！！！
 //    // Q键控制弹药舱盖
