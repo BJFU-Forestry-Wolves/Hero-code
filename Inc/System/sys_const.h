@@ -45,7 +45,7 @@ extern const float Const_HeatCtrlStopLimit;
 extern const float Const_ShooterSlowSpeed;
 extern const float Const_ShooterFastSpeed;
 
-extern const float MOUSE_PITCH_ANGLE_TO_FACT;   
+extern float MOUSE_PITCH_ANGLE_TO_FACT;   
 extern float MOUSE_YAW_ANGLE_TO_FACT;     
 extern const float MOUSE_CHASSIS_TO_FACT;
 extern const float MOUSE_CHASSIS_ACCELERATE;        
@@ -94,7 +94,7 @@ extern const float Const_ChassisBackRightAngParam[4][5];
 extern const float QuaternionEKF_F[36];                                   
 extern float QuaternionEKF_P[36];
 
-extern const float Const_PowerLimit[4];
+extern const float Power_Limit[4];
 
 #endif
 

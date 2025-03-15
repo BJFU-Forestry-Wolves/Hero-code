@@ -40,6 +40,7 @@ gimbal_task/alg_power_limiting.o: ..\Src\Algorithm\alg_power_limiting.c \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\queue.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\semphr.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\event_groups.h \
+  ..\Inc\Periphal\periph_servo.h ..\Inc\Utility\util_pwm.h ..\Inc\tim.h \
   ..\Inc\Modules\module_chassis.h ..\Inc\Algorithm\alg_pid.h \
   ..\Inc\Algorithm\alg_math.h ..\Drivers\CMSIS\DSP\Include\arm_math.h \
   ..\Drivers\CMSIS\DSP\Include\arm_math_types.h \
@@ -64,4 +65,5 @@ gimbal_task/alg_power_limiting.o: ..\Src\Algorithm\alg_power_limiting.c \
   ..\Drivers\CMSIS\DSP\Include\dsp\quaternion_math_functions.h \
   ..\Inc\Algorithm\alg_filter.h ..\Inc\System\sys_const.h \
   ..\Inc\Periphal\periph_motor.h ..\Inc\Utility\util_can.h ..\Inc\can.h \
-  ..\Inc\Utility\util_uart.h ..\Inc\usart.h
+  ..\Inc\Utility\util_uart.h ..\Inc\usart.h \
+  ..\Inc\Periphal\periph_referee.h ..\Inc\Algorithm\alg_crc.h

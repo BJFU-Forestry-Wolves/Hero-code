@@ -136,6 +136,8 @@ void Remote_MouseShooterModeSet() {
 				Shooter_ChangeFeederMode(Feeder_SINGLE); // 触发单发模式
 			
 		}
+		
+		last_mouse_state = data->mouse.l;
 	
 }
 
@@ -309,9 +311,14 @@ void Remote_KeyMouseProcess() {
         Chassis_SetChassisRef(chassis_vx, chassis_vy, CHASSIS_XTL_WZ); // 设置固定旋转速度
     } else {
         // 跟随模式：底盘跟随云台角度
-        Chassis_SetChassisMode(Chassis_FOLLOW);
-        Chassis_SetChassisRef(chassis_vx, chassis_vy, 
-            (float)(Motor_YawMotor.encoder.limited_angle - CHASSIS_YAW_ANGLE_OFFSET));
+
+			Chassis_SetChassisMode(Chassis_FOLLOW);
+			// 设置底盘的参考值（前后、左右移动和偏航角度）
+			float deg = Chassis_ResetYawAngle(Motor_YawMotor.encoder.limited_angle,
+																				CHASSIS_YAW_ANGLE_OFFSET);
+			Chassis_SetChassisRef(chassis_vx, chassis_vy, deg);
+			
+
     }
 
 		//英雄有你妈的盖，精神状态极度不好！！！！
@@ -342,7 +349,7 @@ void Remote_KeyMouseProcess() {
 
     // 计算偏航轴目标角度（鼠标移动 + 自动瞄准补偿）
     buscomm->yaw_ref += Gimbal_LimitYaw(
-        (float)data->mouse.x * -MOUSE_YAW_ANGLE_TO_FACT + autoaim_yaw
+        (float)data->mouse.x * -MOUSE_YAW_ANGLE_TO_FACT  + autoaim_yaw
     );
     GimbalYaw_SetYawRef(buscomm->yaw_ref);
 

@@ -1,12 +1,12 @@
-#include "app_power_limit.h"
+#include "alg_power_limit.h"
 
 void powerLimitTask(void const * argument)
 {
-	PowerLimitInit();
-	for(;;)
-	{
-		ChassisPowerCalculate();
-		ChassisPowerControl();	
-		osDelay(10);
-	}
+	   Power_limiting_Init();
+     while(1){
+			Tyres_Power_Cal();
+			Chassic_Power_Control();
+		  osDelay(10);
+		 }
+
 }

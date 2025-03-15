@@ -65,4 +65,5 @@ gimbal_task/module_gimbal.o: ..\Src\Modules\module_gimbal.c \
   ..\Drivers\CMSIS\DSP\Include\dsp\filtering_functions.h \
   ..\Drivers\CMSIS\DSP\Include\dsp\quaternion_math_functions.h \
   ..\Inc\Algorithm\alg_filter.h ..\Inc\Algorithm\alg_pid.h \
-  ..\Inc\Protocol\protocol_common.h ..\Inc\Application\app_ins.h
+  ..\Inc\Protocol\protocol_common.h ..\Inc\Application\app_ins.h \
+  ..\Inc\Modules\module_shoot.h

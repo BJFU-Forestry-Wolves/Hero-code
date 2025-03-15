@@ -35,14 +35,18 @@ const float Const_HeatCtrlSingleCount               = 10;
 const float Const_HeatCtrlStopLimit                 = 10;
 
 const float Const_ShooterSlowSpeed                  = 150.0f;
-const float Const_ShooterFastSpeed                  = 350.0f;			//默认情况下400可以在室内室温条件下打到16m/s的弹速
+const float Const_ShooterFastSpeed                  = 330.0f;			//默认情况下400可以在室内室温条件下打到16m/s的弹速，注意弹速会随温度变化
 
-const float MOUSE_PITCH_ANGLE_TO_FACT             = 0.008f;
+//键鼠模式pitch与yaw灵敏度
+float MOUSE_PITCH_ANGLE_TO_FACT             			= 0.004f;
 float MOUSE_YAW_ANGLE_TO_FACT               	  	= 0.0025f;
+
 const float MOUSE_CHASSIS_TO_FACT                 = 0.00022;       
 const float MOUSE_CHASSIS_ACCELERATE              = 0.02f;
 float MOUSE_CHASSIS_MAX_SPEED               	  	= 12;
 const float MOUSE_LEG_LEN_DLEN                    = 0.00018;
+
+
 
 const float Const_WHEELLEG_REMOTE_YAW_GAIN              = 0.0003;
 const float Const_WHEELLEG_REMOTE_X_GAIN                = 0.000022;
@@ -55,7 +59,7 @@ const float REMOTE_CHASSIS_VY_GAIN									= -0.5f;
 const float REMOTE_CHASSIS_SEP_WZ_GAIN							= -0.15f;
 const float REMOTE_CHASSIS_FOLLOW_WZ_GAIN						= 8.0f;
 const float REMOTE_CHASSIS_XTL_WZ_GAIN							= 1.0f;
-const float CHASSIS_YAW_ANGLE_OFFSET								= 36.0f;					//yaw轴初始角
+const float CHASSIS_YAW_ANGLE_OFFSET								= 6.0f;					//yaw轴初始角
 const float CHASSIS_XTL_WZ													= 100.0f;
 
 float Const_PITCH_UMAXANGLE                       = 18.0f;
@@ -122,7 +126,7 @@ float QuaternionEKF_P[36] = {100000,    0.1,    0.1,    0.1,    0.1,    0.1,
                                 0.1,    0.1,    0.1,    0.1,    0.1,    100};
 
 																
-const float Const_PowerLimit[4] = {0.0f, 0.0f, 50.0f, 0.2f};
+const float Power_Limit[4] = {0.0f, 0.0f, 70.0f, 0.1f};
 
 
 

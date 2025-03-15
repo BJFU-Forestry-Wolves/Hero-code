@@ -2,6 +2,10 @@
 #include "sys_const.h"
 #include "module_chassis.h"
 
+
+#define 		PowerLimit		true
+
+
 Chassis_ChassisTypeDef Chassis_ControlData[4];
 Chassis_StatusTypeDef Chassis_StatusData;
 
@@ -201,6 +205,7 @@ void Chassis_Control()
     PID_CalcPID(&chassis[0].spdPID, &chassis[0].spdPIDParam);   
 
     Motor_SetMotorOutput(&Motor_ChassisFontRightMotor, PID_GetPIDOutput(&chassis[0].spdPID));
+//		Motor_SetMotorOutputPowerLimit(&Motor_ChassisFontRightMotor, PID_GetPIDOutput(&chassis[0].spdPID));
 		
 		//FontLeft
     PID_SetPIDRef(&chassis[1].spdPID, chassis_status->Chassis_FontLeft_Speed);
@@ -208,6 +213,7 @@ void Chassis_Control()
     PID_CalcPID(&chassis[1].spdPID, &chassis[1].spdPIDParam);   
 
     Motor_SetMotorOutput(&Motor_ChassisFontLeftMotor, PID_GetPIDOutput(&chassis[1].spdPID));
+//		Motor_SetMotorOutputPowerLimit(&Motor_ChassisFontLeftMotor, PID_GetPIDOutput(&chassis[1].spdPID));
 		
 		//BackLeft
     PID_SetPIDRef(&chassis[2].spdPID, chassis_status->Chassis_BackLeft_Speed);
@@ -215,6 +221,7 @@ void Chassis_Control()
     PID_CalcPID(&chassis[2].spdPID, &chassis[2].spdPIDParam);   
 
     Motor_SetMotorOutput(&Motor_ChassisBackLeftMotor, PID_GetPIDOutput(&chassis[2].spdPID));
+//		Motor_SetMotorOutputPowerLimit(&Motor_ChassisBackLeftMotor, PID_GetPIDOutput(&chassis[2].spdPID));
 		
 		//BackRight		
     PID_SetPIDRef(&chassis[3].spdPID, chassis_status->Chassis_BackRight_Speed);
@@ -222,7 +229,8 @@ void Chassis_Control()
     PID_CalcPID(&chassis[3].spdPID, &chassis[3].spdPIDParam);   
 
     Motor_SetMotorOutput(&Motor_ChassisBackRightMotor, PID_GetPIDOutput(&chassis[3].spdPID));
-	
+//    Motor_SetMotorOutputPowerLimit(&Motor_ChassisBackRightMotor, PID_GetPIDOutput(&chassis[3].spdPID));	
+		
 }
 
 

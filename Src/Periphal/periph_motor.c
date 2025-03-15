@@ -168,12 +168,9 @@ void Motor_SetMotorOutput(Motor_MotorTypeDef* pmotor, float output) {
   */
 void Motor_SetMotorOutputPowerLimit(Motor_MotorTypeDef* pmotor, float output)
 {
-    /* 功率限制逻辑：
-     * K=0时禁用功率限制，直接使用原始输出
-     * K≠0时输出按比例缩放，K通常取值范围为[0.0, 1.0]
-     */
-    if(chassisPowerLimit.K != 0) {
-        pmotor->output = output * chassisPowerLimit.K;  // 应用功率限制
+
+    if(Chassic_pl.K !=0) {
+        pmotor->output = output * Chassic_pl.K;  // 应用功率限制
     } else {
         pmotor->output = output;  // 直通模式
     }

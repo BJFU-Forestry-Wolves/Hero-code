@@ -14,6 +14,7 @@
 #include "module_gimbal.h"
 #include "protocol_common.h"
 #include "app_ins.h"
+#include "module_shoot.h"
 
 GimbalPitch_GimbalPitchTypeDef GimbalPitch_gimbalPitchControlData;
 GimbalYaw_GimbalYawTypeDef GimbalYaw_gimbalYawControlData;
@@ -295,9 +296,15 @@ void GimbalYaw_Control() {
 void GimbalPitch_Output() {
     GimbalPitch_GimbalPitchTypeDef *gimbalpitch = GimbalPitch_GetGimbalPitchPtr();
     GimbalYaw_GimbalYawTypeDef *gimbalyaw = GimbalYaw_GetGimbalYawPtr();
+		Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
 	
-    if (gimbalpitch->output_state != 1) return;
+    if (gimbalpitch->output_state != 1) 
+		{
+				PID_SetPIDFdb(&shooter->feedAngPID, Motor_FeedMotor.encoder.consequent_angle);
+		};
+	
 	  if (gimbalyaw->output_state != 1) return;
+	
     Motor_SendMotorGroupOutput(&Motor_PitchMotors);
 }
 ///**
