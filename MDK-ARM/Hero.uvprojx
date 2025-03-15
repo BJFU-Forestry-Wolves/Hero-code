@@ -81,7 +81,7 @@
           </BeforeMake>
           <AfterMake>
             <RunUserProg1>0</RunUserProg1>
-            <RunUserProg2>0</RunUserProg2>
+            <RunUserProg2>1</RunUserProg2>
             <UserProg1Name></UserProg1Name>
             <UserProg2Name></UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
@@ -665,9 +665,9 @@
               <FilePath>..\Src\Application\app_chassis.c</FilePath>
             </File>
             <File>
-              <FileName>app_power_limiting.c</FileName>
+              <FileName>app_powerLimit.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Src\Application\app_power_limiting.c</FilePath>
+              <FilePath>..\Src\Application\app_powerLimit.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -823,11 +823,6 @@
               <FileName>alg_quaternionEKF.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Src\Algorithm\alg_quaternionEKF.c</FilePath>
-            </File>
-            <File>
-              <FileName>alg_power_limiting.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Src\Algorithm\alg_power_limiting.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -1,5 +1,5 @@
-gimbal_task/alg_power_limiting.o: ..\Src\Algorithm\alg_power_limiting.c \
-  ..\Inc\Algorithm\alg_power_limit.h ..\Inc\main.h \
+gimbal_task/app_powerlimit.o: ..\Src\Application\app_powerLimit.c \
+  ..\Inc\Application\app_powerLimit.h ..\Inc\main.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h \
   ..\Inc\stm32f4xx_hal_conf.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc.h \
@@ -40,9 +40,10 @@ gimbal_task/alg_power_limiting.o: ..\Src\Algorithm\alg_power_limiting.c \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\queue.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\semphr.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\event_groups.h \
-  ..\Inc\Periphal\periph_servo.h ..\Inc\Utility\util_pwm.h ..\Inc\tim.h \
-  ..\Inc\Modules\module_chassis.h ..\Inc\Algorithm\alg_pid.h \
-  ..\Inc\Algorithm\alg_math.h ..\Drivers\CMSIS\DSP\Include\arm_math.h \
+  ..\Inc\Periphal\periph_remote.h ..\Inc\Utility\util_uart.h \
+  ..\Inc\usart.h ..\Inc\Periphal\periph_motor.h \
+  ..\Inc\Utility\util_can.h ..\Inc\can.h ..\Inc\Algorithm\alg_math.h \
+  ..\Drivers\CMSIS\DSP\Include\arm_math.h \
   ..\Drivers\CMSIS\DSP\Include\arm_math_types.h \
   ..\Drivers\CMSIS\Include\cmsis_compiler.h \
   ..\Drivers\CMSIS\DSP\Include\arm_math_memory.h \
@@ -63,7 +64,4 @@ gimbal_task/alg_power_limiting.o: ..\Src\Algorithm\alg_power_limiting.c \
   ..\Drivers\CMSIS\DSP\Include\dsp\transform_functions.h \
   ..\Drivers\CMSIS\DSP\Include\dsp\filtering_functions.h \
   ..\Drivers\CMSIS\DSP\Include\dsp\quaternion_math_functions.h \
-  ..\Inc\Algorithm\alg_filter.h ..\Inc\System\sys_const.h \
-  ..\Inc\Periphal\periph_motor.h ..\Inc\Utility\util_can.h ..\Inc\can.h \
-  ..\Inc\Utility\util_uart.h ..\Inc\usart.h \
-  ..\Inc\Periphal\periph_referee.h ..\Inc\Algorithm\alg_crc.h
+  ..\Inc\Algorithm\alg_filter.h

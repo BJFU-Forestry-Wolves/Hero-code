@@ -62,8 +62,4 @@ gimbal_task/periph_motor.o: ..\Src\Periphal\periph_motor.c \
   ..\Drivers\CMSIS\DSP\Include\dsp\transform_functions.h \
   ..\Drivers\CMSIS\DSP\Include\dsp\filtering_functions.h \
   ..\Drivers\CMSIS\DSP\Include\dsp\quaternion_math_functions.h \
-  ..\Inc\Algorithm\alg_filter.h ..\Inc\System\sys_const.h \
-  ..\Inc\Algorithm\alg_power_limit.h ..\Inc\Periphal\periph_servo.h \
-  ..\Inc\Utility\util_pwm.h ..\Inc\tim.h ..\Inc\Modules\module_chassis.h \
-  ..\Inc\Algorithm\alg_pid.h ..\Inc\Periphal\periph_referee.h \
-  ..\Inc\Algorithm\alg_crc.h
+  ..\Inc\Algorithm\alg_filter.h ..\Inc\System\sys_const.h

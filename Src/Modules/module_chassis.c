@@ -3,7 +3,7 @@
 #include "module_chassis.h"
 
 
-#define 		PowerLimit		true
+#define 		SpeedLimit		170
 
 
 Chassis_ChassisTypeDef Chassis_ControlData[4];
@@ -121,6 +121,7 @@ float Chassis_ResetYawAngle(float yaw_angle,float yaw_angle_offset){
 
 
 void Chassis_SetChassisRef(float RC_Vx,float RC_Vy,float RC_Wz){
+	
 		Chassis_StatusTypeDef *chassis_status = Chassis_StatusPtr();
 	
 		switch(chassis_status->chassis_mode)
@@ -149,6 +150,12 @@ void Chassis_SetChassisRef(float RC_Vx,float RC_Vy,float RC_Wz){
 	      	chassis_status->Chassis_Vx = RC_Vx * REMOTE_CHASSIS_VX_GAIN;
 	      	chassis_status->Chassis_Vy = RC_Vy * REMOTE_CHASSIS_VY_GAIN;
 					chassis_status->Chassis_Wz = RC_Wz * REMOTE_CHASSIS_FOLLOW_WZ_GAIN;
+					
+					if(chassis_status->Chassis_Wz > SpeedLimit)
+						chassis_status->Chassis_Wz = SpeedLimit;
+					if(chassis_status->Chassis_Wz < -SpeedLimit)
+						chassis_status->Chassis_Wz = -SpeedLimit;
+						
 				  chassis_status->Chassis_FontRight_Speed = -chassis_status->Chassis_Vx -chassis_status->Chassis_Vy -chassis_status->Chassis_Wz;
 				  chassis_status->Chassis_FontLeft_Speed  =  chassis_status->Chassis_Vx -chassis_status->Chassis_Vy -chassis_status->Chassis_Wz;
 				  chassis_status->Chassis_BackLeft_Speed  =  chassis_status->Chassis_Vx +chassis_status->Chassis_Vy -chassis_status->Chassis_Wz;

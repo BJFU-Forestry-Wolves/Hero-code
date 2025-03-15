@@ -13,7 +13,7 @@
 #include "sys_const.h"
 #include "stdio.h"
 #include "stdlib.h"
-#include "alg_power_limit.h"
+
 
 /********** VOLATILE USER CODE **********/
 
@@ -158,23 +158,23 @@ void Motor_SetMotorOutput(Motor_MotorTypeDef* pmotor, float output) {
 }
 
 
-/**
-  * @brief      设置带功率限制的电机输出
-  * @details    根据底盘功率限制系数对输出值进行动态调整
-  *             当功率限制系数K有效时（K≠0），输出值会按比例缩放
-  * @param      pmotor: 电机对象指针
-  * @param      output: 原始输出值（预限制值）
-  * @retval     NULL
-  */
-void Motor_SetMotorOutputPowerLimit(Motor_MotorTypeDef* pmotor, float output)
-{
+///**
+//  * @brief      设置带功率限制的电机输出
+//  * @details    根据底盘功率限制系数对输出值进行动态调整
+//  *             当功率限制系数K有效时（K≠0），输出值会按比例缩放
+//  * @param      pmotor: 电机对象指针
+//  * @param      output: 原始输出值（预限制值）
+//  * @retval     NULL
+//  */
+//void Motor_SetMotorOutputPowerLimit(Motor_MotorTypeDef* pmotor, float output)
+//{
 
-    if(Chassic_pl.K !=0) {
-        pmotor->output = output * Chassic_pl.K;  // 应用功率限制
-    } else {
-        pmotor->output = output;  // 直通模式
-    }
-}
+//    if(Chassic_pl.K !=0) {
+//        pmotor->output = output * Chassic_pl.K;  // 应用功率限制
+//    } else {
+//        pmotor->output = output;  // 直通模式
+//    }
+//}
 
 /**
   * @brief      Get motor output value

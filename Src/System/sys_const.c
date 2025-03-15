@@ -93,23 +93,24 @@ const float Const_GimbalYawAngParam[4][5] = {
 const float Const_FeedSpdParam[4][5] = {
     {1.2f, 0.06, 0, 3, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 
+		
 // Chassis param
 const float Const_ChassisFontRightAngParam[4][5] = {
     {0.8f, 0, 0, 0, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisFontRightSpdParam[4][5] = {
-    {0.04f, 0.01f, 0.04, 40, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
+    {0.04f, 0.01f, 0.04, 30, 10.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisFontLeftAngParam[4][5] = {
     {0.8f, 0, 0, 0, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisFontLeftSpdParam[4][5] = {
-    {0.04f, 0.01f, 0.04, 40, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
+    {0.04f, 0.01f, 0.04, 30, 10.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisBackLeftAngParam[4][5] = {
     {0.8f, 0, 0, 0, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisBackLeftSpdParam[4][5] = {
-    {0.04f, 0.01f, 0.04, 40, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
+    {0.04f, 0.01f, 0.04, 30, 10.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisBackRightAngParam[4][5] = {
     {0.8f, 0, 0, 0, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisBackRightSpdParam[4][5] = {
-    {0.04f, 0.01f, 0.04, 40, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
+    {0.04f, 0.01f, 0.04, 30, 10.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 
 const float QuaternionEKF_F[36] = {1, 0, 0, 0, 0, 0,
                                    0, 1, 0, 0, 0, 0,
@@ -125,8 +126,6 @@ float QuaternionEKF_P[36] = {100000,    0.1,    0.1,    0.1,    0.1,    0.1,
                                 0.1,    0.1,    0.1,    0.1,    100,    0.1,
                                 0.1,    0.1,    0.1,    0.1,    0.1,    100};
 
-																
-const float Power_Limit[4] = {0.0f, 0.0f, 70.0f, 0.1f};
 
 
 
