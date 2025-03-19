@@ -28,6 +28,7 @@ void Uart_RxIdleCallback(UART_HandleTypeDef* huart) {
 }
 
 
+
 /********** VOLATILE USER CODE END **********/
 
 
@@ -174,4 +175,7 @@ void Uart_ReceiveHandler(UART_HandleTypeDef *huart) {
         /* handle received data in idle interrupt */
         Uart_RxIdleCallback(huart);
     }
+				else {
+		    __HAL_UART_CLEAR_FLAG(huart,UART_FLAG_RXNE);
+		}
 }

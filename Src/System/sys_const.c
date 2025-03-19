@@ -59,7 +59,7 @@ const float REMOTE_CHASSIS_VY_GAIN									= -0.5f;
 const float REMOTE_CHASSIS_SEP_WZ_GAIN							= -0.15f;
 const float REMOTE_CHASSIS_FOLLOW_WZ_GAIN						= 8.0f;
 const float REMOTE_CHASSIS_XTL_WZ_GAIN							= 1.0f;
-const float CHASSIS_YAW_ANGLE_OFFSET								= 6.0f;					//yaw÷·≥ı ºΩ«
+const float CHASSIS_YAW_ANGLE_OFFSET								= 157.0f;					//yaw÷·≥ı ºΩ«
 const float CHASSIS_XTL_WZ													= 100.0f;
 
 float Const_PITCH_UMAXANGLE                       = 18.0f;

@@ -121,6 +121,15 @@ typedef struct __attribute__((packed)) {
     uint8_t mains_power_shooter_output : 1;
 } ext_game_robot_status_t;
 
+
+typedef struct {
+    uint16_t chass_power;
+	  float init_speed;
+		uint8_t robot_id;
+
+}lqw_bref_data;
+
+
 typedef struct __attribute__((packed)) {
     uint16_t chassis_volt; 
     uint16_t chassis_current; 
@@ -451,6 +460,7 @@ uint8_t Referee_ParseRefereeCmd(uint16_t cmd_id, uint8_t* data, uint16_t data_le
 void Referee_DecodeRefereeData(uint8_t* buff, uint16_t rxdatalen);
 void Referee_RXCallback(UART_HandleTypeDef* huart);
 
+void lqw_update_referee(uint16_t cmd_id,uint16_t data_lengh,uint8_t * data_buffer );
 
 #endif
 

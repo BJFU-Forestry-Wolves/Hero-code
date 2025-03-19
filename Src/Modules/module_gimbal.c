@@ -300,7 +300,8 @@ void GimbalPitch_Output() {
 	
     if (gimbalpitch->output_state != 1) 
 		{
-				PID_SetPIDFdb(&shooter->feedAngPID, Motor_FeedMotor.encoder.consequent_angle);
+				return;
+//				PID_SetPIDFdb(&shooter->feedAngPID, Motor_FeedMotor.encoder.consequent_angle);
 		};
 	
 	  if (gimbalyaw->output_state != 1) return;
