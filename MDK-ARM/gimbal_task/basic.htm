@@ -3,7 +3,7 @@
 <title>Static Call Graph - [gimbal_task\basic.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image gimbal_task\basic.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6220000: Last Updated: Thu Mar 20 00:15:40 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6220000: Last Updated: Thu Mar 20 00:52:32 2025
 <BR><P>
 <H3>Maximum Stack Usage =        576 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -440,6 +440,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[7e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_double_epilogue
 </UL>
 <BR>[Called By]<UL><LI><a href="#[193]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Referee_SetupCapState
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tidy_send_vision
 </UL>
 
 <P><STRONG><a name="[7f]"></a>__aeabi_ddiv</STRONG> (Thumb, 222 bytes, Stack size 32 bytes, ddiv.o(.text))
@@ -483,11 +484,13 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_llsr
 </UL>
 <BR>[Called By]<UL><LI><a href="#[193]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Referee_SetupCapState
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tidy_send_vision
 </UL>
 
 <P><STRONG><a name="[1a4]"></a>__aeabi_f2d</STRONG> (Thumb, 38 bytes, Stack size 0 bytes, f2d.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[1b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Shooter_FeederMotorLockedJudge
 <LI><a href="#[19a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Remote_MouseShooterModeSet
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Tidy_send_vision
 </UL>
 
 <P><STRONG><a name="[79]"></a>__aeabi_llsl</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, llshl.o(.text))
@@ -521,8 +524,8 @@ Global Symbols
 <LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_llsl
 <LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_double_round
 </UL>
-<BR>[Called By]<UL><LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_dmul
-<LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_i2d
+<BR>[Called By]<UL><LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_i2d
+<LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_dmul
 </UL>
 
 <P><STRONG><a name="[76]"></a>__scatterload</STRONG> (Thumb, 38 bytes, Stack size 0 bytes, init.o(.text))
@@ -2558,11 +2561,11 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 536<LI>Call Chain = Referee_SetupCapState &rArr; Draw_AddArc &rArr; Referee_DrawingBufferPush &rArr; Referee_DrawingBufferFlush &rArr; Referee_SendDrawingCmd &rArr; Referee_SendInteractiveData &rArr; Uart_SendMessage &rArr; HAL_UART_Transmit &rArr; UART_WaitOnFlagUntilTimeout &rArr; UART_EndRxTransfer
 </UL>
 <BR>[Calls]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Draw_AddArc
-<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_d2iz
 <LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_ddiv
-<LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_dmul
 <LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_i2d
 <LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Draw_AddCircle
+<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_d2iz
+<LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_dmul
 </UL>
 <BR>[Called By]<UL><LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Referee_Setup
 </UL>
@@ -3169,10 +3172,13 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[122]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_TIM_PWM_ConfigChannel
 </UL>
 
-<P><STRONG><a name="[db]"></a>Tidy_send_vision</STRONG> (Thumb, 188 bytes, Stack size 16 bytes, app_autoaim.o(.text.Tidy_send_vision))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = Tidy_send_vision
+<P><STRONG><a name="[db]"></a>Tidy_send_vision</STRONG> (Thumb, 240 bytes, Stack size 16 bytes, app_autoaim.o(.text.Tidy_send_vision))
+<BR><BR>[Stack]<UL><LI>Max Depth = 104<LI>Call Chain = Tidy_send_vision &rArr; __aeabi_dmul &rArr; _double_epilogue &rArr; _double_round
 </UL>
-<BR>[Calls]<UL><LI><a href="#[1bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Referee_GetRefereeDataPtr
+<BR>[Calls]<UL><LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_d2iz
+<LI><a href="#[7d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_dmul
+<LI><a href="#[1bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Referee_GetRefereeDataPtr
+<LI><a href="#[1a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_f2d
 </UL>
 <BR>[Called By]<UL><LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Gimbal_Task
 </UL>
@@ -3339,7 +3345,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> periph_motor.o(.text.Motor_InitAllMotors)
 </UL>
-<P><STRONG><a name="[182]"></a>lqw_update_referee</STRONG> (Thumb, 88 bytes, Stack size 12 bytes, periph_referee.o(.text.lqw_update_referee))
+<P><STRONG><a name="[182]"></a>lqw_update_referee</STRONG> (Thumb, 86 bytes, Stack size 12 bytes, periph_referee.o(.text.lqw_update_referee))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = lqw_update_referee
 </UL>
 <BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Referee_DecodeRefereeData

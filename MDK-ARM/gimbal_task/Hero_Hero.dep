@@ -398,7 +398,7 @@ I (..\Inc\usart.h)(0x67D2DB90)
 I (..\Inc\Application\app_autoaim.h)(0x67AC9FA4)
 I (..\Inc\Periphal\periph_autoaim.h)(0x67AC9FA4)
 I (..\Inc\struct_typedef.h)(0x67AC9FA4)
-I (..\Inc\Periphal\periph_referee.h)(0x67DAEB09)
+I (..\Inc\Periphal\periph_referee.h)(0x67DAF64A)
 I (..\Inc\Algorithm\alg_crc.h)(0x67AC9FA4)
 I (..\Inc\Application\app_ins.h)(0x67AC9FA4)
 F (../Src/stm32f4xx_hal_msp.c)(0x67D2DB90)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Inc/Algorithm -I ../Inc/Application -I ../Inc/etc -I ../Inc/Library -I ../Inc/Modules -I ../Inc/Periphal -I ../Inc/Protocol -I ../Inc/System -I ../Inc/Utility -I ../Drivers/CMSIS/DSP/Include-I./RTE/_Hero-ID:/Keil5/ARM/CMSIS/6.1.0/CMSIS/Core/Include-ID:/Keil5/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="540" -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -D__TARGET_FPU_VFP -DARM_MATH_CM4-o gimbal_task/stm32f4xx_hal_msp.o -MMD)
@@ -1224,7 +1224,7 @@ I (..\Inc\Utility\util_gpio.h)(0x67AC9FA4)
 I (..\Inc\gpio.h)(0x67D2DB8D)
 I (..\Inc\etc\reg_bmi088.h)(0x67AC9FA4)
 I (..\Inc\Periphal\periph_remote.h)(0x67AC9FA4)
-I (..\Inc\Periphal\periph_referee.h)(0x67DAEB09)
+I (..\Inc\Periphal\periph_referee.h)(0x67DAF64A)
 I (..\Inc\Algorithm\alg_crc.h)(0x67AC9FA4)
 I (..\Inc\Periphal\periph_servo.h)(0x67AC9FA4)
 I (..\Inc\Utility\util_pwm.h)(0x67AC9FA4)
@@ -1316,7 +1316,7 @@ I (..\Inc\Algorithm\alg_pid.h)(0x67AC9FA4)
 I (..\Inc\Application\app_autoaim.h)(0x67AC9FA4)
 I (..\Inc\Periphal\periph_autoaim.h)(0x67AC9FA4)
 I (..\Inc\struct_typedef.h)(0x67AC9FA4)
-I (..\Inc\Periphal\periph_referee.h)(0x67DAEB09)
+I (..\Inc\Periphal\periph_referee.h)(0x67DAF64A)
 I (..\Inc\Algorithm\alg_crc.h)(0x67AC9FA4)
 I (..\Inc\Application\app_ins.h)(0x67AC9FA4)
 I (..\Inc\Modules\module_shoot.h)(0x67D2F31E)
@@ -1561,7 +1561,7 @@ I (..\Inc\Modules\module_referee.h)(0x67AC9FA4)
 I (..\Inc\Application\app_autoaim.h)(0x67AC9FA4)
 I (..\Inc\Periphal\periph_autoaim.h)(0x67AC9FA4)
 I (..\Inc\struct_typedef.h)(0x67AC9FA4)
-I (..\Inc\Periphal\periph_referee.h)(0x67DAEB09)
+I (..\Inc\Periphal\periph_referee.h)(0x67DAF64A)
 I (..\Inc\Algorithm\alg_crc.h)(0x67AC9FA4)
 I (..\Inc\Application\app_ins.h)(0x67AC9FA4)
 F (..\Src\Application\app_shoot.c)(0x67AC9FA4)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Inc/Algorithm -I ../Inc/Application -I ../Inc/etc -I ../Inc/Library -I ../Inc/Modules -I ../Inc/Periphal -I ../Inc/Protocol -I ../Inc/System -I ../Inc/Utility -I ../Drivers/CMSIS/DSP/Include-I./RTE/_Hero-ID:/Keil5/ARM/CMSIS/6.1.0/CMSIS/Core/Include-ID:/Keil5/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="540" -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -D__TARGET_FPU_VFP -DARM_MATH_CM4-o gimbal_task/app_shoot.o -MMD)
@@ -1681,7 +1681,7 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h)(0x65D9AEFA)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x65D9AEFA)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x65D9AEFA)
 I (..\Inc\Modules\module_referee.h)(0x67AC9FA4)
-F (..\Src\Application\app_autoaim.c)(0x67AE1A85)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Inc/Algorithm -I ../Inc/Application -I ../Inc/etc -I ../Inc/Library -I ../Inc/Modules -I ../Inc/Periphal -I ../Inc/Protocol -I ../Inc/System -I ../Inc/Utility -I ../Drivers/CMSIS/DSP/Include-I./RTE/_Hero-ID:/Keil5/ARM/CMSIS/6.1.0/CMSIS/Core/Include-ID:/Keil5/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="540" -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -D__TARGET_FPU_VFP -DARM_MATH_CM4-o gimbal_task/app_autoaim.o -MMD)
+F (..\Src\Application\app_autoaim.c)(0x67DAF64E)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Inc/Algorithm -I ../Inc/Application -I ../Inc/etc -I ../Inc/Library -I ../Inc/Modules -I ../Inc/Periphal -I ../Inc/Protocol -I ../Inc/System -I ../Inc/Utility -I ../Drivers/CMSIS/DSP/Include-I./RTE/_Hero-ID:/Keil5/ARM/CMSIS/6.1.0/CMSIS/Core/Include-ID:/Keil5/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="540" -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -D__TARGET_FPU_VFP -DARM_MATH_CM4-o gimbal_task/app_autoaim.o -MMD)
 I (..\Inc\Application\app_autoaim.h)(0x67AC9FA4)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS\cmsis_os.h)(0x65D9AEFD)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\FreeRTOS.h)(0x65D9AEFD)
@@ -1725,7 +1725,7 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_spi.h)(0x65D9AEFA)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h)(0x65D9AEFA)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x65D9AEFA)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x65D9AEFA)
-I (..\Inc\Periphal\periph_referee.h)(0x67DAEB09)
+I (..\Inc\Periphal\periph_referee.h)(0x67DAF64A)
 I (..\Inc\Utility\util_uart.h)(0x67AC9FA4)
 I (..\Inc\usart.h)(0x67D2DB90)
 I (..\Inc\main.h)(0x67D2DB91)
@@ -1981,7 +1981,7 @@ I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_spi.h)(0x65D9AEFA)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h)(0x65D9AEFA)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x65D9AEFA)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x65D9AEFA)
-I (..\Inc\Periphal\periph_referee.h)(0x67DAEB09)
+I (..\Inc\Periphal\periph_referee.h)(0x67DAF64A)
 I (..\Inc\Utility\util_uart.h)(0x67AC9FA4)
 I (..\Inc\usart.h)(0x67D2DB90)
 I (..\Inc\main.h)(0x67D2DB91)
@@ -2073,7 +2073,7 @@ I (..\Inc\can.h)(0x67D2DB8F)
 I (..\Inc\Utility\util_uart.h)(0x67AC9FA4)
 I (..\Inc\usart.h)(0x67D2DB90)
 I (..\Inc\System\sys_const.h)(0x67D565F0)
-I (..\Inc\Periphal\periph_referee.h)(0x67DAEB09)
+I (..\Inc\Periphal\periph_referee.h)(0x67DAF64A)
 I (..\Inc\Algorithm\alg_crc.h)(0x67AC9FA4)
 I (..\Inc\Utility\util_gpio.h)(0x67AC9FA4)
 I (..\Inc\gpio.h)(0x67D2DB8D)
@@ -2297,8 +2297,8 @@ I (..\Drivers\CMSIS\DSP\Include\dsp\filtering_functions.h)(0x65D9AEF9)
 I (..\Drivers\CMSIS\DSP\Include\dsp\quaternion_math_functions.h)(0x65D9AEF9)
 I (..\Inc\Algorithm\alg_filter.h)(0x67AC9FA4)
 I (..\Inc\System\sys_const.h)(0x67D565F0)
-F (..\Src\Periphal\periph_referee.c)(0x67DAEB3F)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Inc/Algorithm -I ../Inc/Application -I ../Inc/etc -I ../Inc/Library -I ../Inc/Modules -I ../Inc/Periphal -I ../Inc/Protocol -I ../Inc/System -I ../Inc/Utility -I ../Drivers/CMSIS/DSP/Include-I./RTE/_Hero-ID:/Keil5/ARM/CMSIS/6.1.0/CMSIS/Core/Include-ID:/Keil5/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="540" -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -D__TARGET_FPU_VFP -DARM_MATH_CM4-o gimbal_task/periph_referee.o -MMD)
-I (..\Inc\Periphal\periph_referee.h)(0x67DAEB09)
+F (..\Src\Periphal\periph_referee.c)(0x67DAF1D0)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Inc/Algorithm -I ../Inc/Application -I ../Inc/etc -I ../Inc/Library -I ../Inc/Modules -I ../Inc/Periphal -I ../Inc/Protocol -I ../Inc/System -I ../Inc/Utility -I ../Drivers/CMSIS/DSP/Include-I./RTE/_Hero-ID:/Keil5/ARM/CMSIS/6.1.0/CMSIS/Core/Include-ID:/Keil5/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="540" -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -D__TARGET_FPU_VFP -DARM_MATH_CM4-o gimbal_task/periph_referee.o -MMD)
+I (..\Inc\Periphal\periph_referee.h)(0x67DAF64A)
 I (..\Inc\Utility\util_uart.h)(0x67AC9FA4)
 I (..\Inc\usart.h)(0x67D2DB90)
 I (..\Inc\main.h)(0x67D2DB91)
@@ -2452,7 +2452,7 @@ I (..\Middlewares\Third_Party\FreeRTOS\Source\include\timers.h)(0x65D9AEFD)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\queue.h)(0x65D9AEFD)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\semphr.h)(0x65D9AEFD)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\event_groups.h)(0x65D9AEFD)
-I (..\Inc\Periphal\periph_referee.h)(0x67DAEB09)
+I (..\Inc\Periphal\periph_referee.h)(0x67DAF64A)
 I (..\Inc\Utility\util_uart.h)(0x67AC9FA4)
 I (..\Inc\usart.h)(0x67D2DB90)
 I (..\Inc\main.h)(0x67D2DB91)
@@ -2761,7 +2761,7 @@ I (..\Middlewares\Third_Party\FreeRTOS\Source\include\queue.h)(0x65D9AEFD)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\semphr.h)(0x65D9AEFD)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\event_groups.h)(0x65D9AEFD)
 I (..\Inc\Periphal\periph_remote.h)(0x67AC9FA4)
-I (..\Inc\Periphal\periph_referee.h)(0x67DAEB09)
+I (..\Inc\Periphal\periph_referee.h)(0x67DAF64A)
 I (..\Inc\Algorithm\alg_crc.h)(0x67AC9FA4)
 F (..\Src\Utility\util_debug.c)(0x67ADA4AF)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Inc/Algorithm -I ../Inc/Application -I ../Inc/etc -I ../Inc/Library -I ../Inc/Modules -I ../Inc/Periphal -I ../Inc/Protocol -I ../Inc/System -I ../Inc/Utility -I ../Drivers/CMSIS/DSP/Include-I./RTE/_Hero-ID:/Keil5/ARM/CMSIS/6.1.0/CMSIS/Core/Include-ID:/Keil5/Keil/STM32F4xx_DFP/2.17.1/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="540" -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -D__TARGET_FPU_VFP -DARM_MATH_CM4-o gimbal_task/util_debug.o -MMD)
 I (..\Inc\Utility\util_debug.h)(0x67AC9FA4)

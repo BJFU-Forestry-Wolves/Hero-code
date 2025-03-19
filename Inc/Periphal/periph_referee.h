@@ -460,6 +460,8 @@ uint8_t Referee_ParseRefereeCmd(uint16_t cmd_id, uint8_t* data, uint16_t data_le
 void Referee_DecodeRefereeData(uint8_t* buff, uint16_t rxdatalen);
 void Referee_RXCallback(UART_HandleTypeDef* huart);
 
+extern lqw_bref_data bref_data;
+
 void lqw_update_referee(uint16_t cmd_id,uint16_t data_lengh,uint8_t * data_buffer );
 
 #endif

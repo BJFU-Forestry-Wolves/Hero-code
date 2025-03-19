@@ -1068,7 +1068,7 @@ void lqw_update_referee(uint16_t cmd_id,uint16_t data_lengh,uint8_t * data_buffe
 			memcpy(&bref_data.init_speed, &data_buffer[3], sizeof(float));
 		}
 		case 0x201:{
-			memcpy(&bref_data.robot_id ,&data_buffer[1],sizeof(uint16_t));
+			memcpy(&bref_data.robot_id ,&data_buffer[0],sizeof(uint8_t));
 		  memcpy(&bref_data.chass_power,&data_buffer[10],sizeof(uint16_t));
 		}
 	}
