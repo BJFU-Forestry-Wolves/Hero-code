@@ -178,7 +178,7 @@ void Remote_RemoteShooterModeSet() {
     }
 
 		
-		Chassis_Follow();
+//		Chassis_Follow();
 		
     GimbalPitch_GimbalPitchTypeDef *gimbalpitch = GimbalPitch_GetGimbalPitchPtr();
     GimbalYaw_GimbalYawTypeDef *gimbalyaw = GimbalYaw_GetGimbalYawPtr();
@@ -186,7 +186,7 @@ void Remote_RemoteShooterModeSet() {
 		gimbalyaw->output_state = 1;
     Protocol_DataTypeDef *buscomm = Protocol_GetBusDataPtr();
     buscomm->yaw_ref += Gimbal_LimitYaw((float)data->remote.ch[2] * -Const_WHEELLEG_REMOTE_YAW_GAIN 
-													+ (float)visionDataGet.yaw_angle.yaw_predict *0.01f*0.004f);
+													+ (float)visionDataGet.yaw_angle.yaw_predict *0.005f*0.004f);
 		GimbalYaw_SetYawRef(buscomm->yaw_ref);
 
 		float pitch_ref;
@@ -314,7 +314,9 @@ void Remote_KeyMouseProcess() {
         Chassis_SetChassisYawAngle(Motor_YawMotor.encoder.limited_angle, CHASSIS_YAW_ANGLE_OFFSET);
         Chassis_SetChassisMode(Chassis_XTL);
         Chassis_SetChassisRef(chassis_vx, chassis_vy, CHASSIS_XTL_WZ); // 设置固定旋转速度
-    } else {
+    } 
+		else if(data->mouse.r != 1)
+			{
         // 跟随模式：底盘跟随云台角度
         Chassis_SetChassisMode(Chassis_FOLLOW);
         // 设置底盘的参考值（前后、左右移动和偏航角度）
@@ -322,6 +324,11 @@ void Remote_KeyMouseProcess() {
                                         CHASSIS_YAW_ANGLE_OFFSET);
         Chassis_SetChassisRef(chassis_vx, chassis_vy, deg);
     }
+		
+		
+		
+		
+		
 		
 //    // A/D键控制左右平移
 //    if(data->key.a == 1) {         // A键按下时左移
@@ -363,8 +370,9 @@ void Remote_KeyMouseProcess() {
     float autoaim_pitch;  // 自动瞄准pitch轴补偿
     if(data->mouse.r == 1) {  // 鼠标右键按下时启用自动瞄准
         // 从视觉数据获取预测角度并进行单位转换
-        autoaim_yaw = (float)visionDataGet.yaw_angle.yaw_predict * 0.01f * 0.004f;
+        autoaim_yaw = (float)visionDataGet.yaw_angle.yaw_predict *0.005f*0.004f;
         autoaim_pitch = (float)visionDataGet.pitch_angle.pitch_predict * 0.01f * 0.002f;
+				
     } else {                   // 未启用自动瞄准
         autoaim_yaw = 0.0f;
         autoaim_pitch = 0.0f;

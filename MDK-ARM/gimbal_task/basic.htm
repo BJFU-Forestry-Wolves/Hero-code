@@ -3,7 +3,7 @@
 <title>Static Call Graph - [gimbal_task\basic.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image gimbal_task\basic.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6220000: Last Updated: Thu Mar 20 00:52:32 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6220000: Last Updated: Thu Mar 20 15:54:53 2025
 <BR><P>
 <H3>Maximum Stack Usage =        576 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -726,8 +726,7 @@ Global Symbols
 <LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Chassis_SetChassisMode
 <LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Remote_GetRemoteDataPtr
 </UL>
-<BR>[Called By]<UL><LI><a href="#[198]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Remote_RemoteShooterModeSet
-<LI><a href="#[197]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Remote_RemoteProcess
+<BR>[Called By]<UL><LI><a href="#[197]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Remote_RemoteProcess
 </UL>
 
 <P><STRONG><a name="[b0]"></a>Chassis_InitChassis</STRONG> (Thumb, 596 bytes, Stack size 24 bytes, module_chassis.o(.text.Chassis_InitChassis))
@@ -2680,7 +2679,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[19b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Remote_DecodeRemoteData
 </UL>
 
-<P><STRONG><a name="[199]"></a>Remote_KeyMouseProcess</STRONG> (Thumb, 576 bytes, Stack size 72 bytes, app_remote.o(.text.Remote_KeyMouseProcess))
+<P><STRONG><a name="[199]"></a>Remote_KeyMouseProcess</STRONG> (Thumb, 592 bytes, Stack size 72 bytes, app_remote.o(.text.Remote_KeyMouseProcess))
 <BR><BR>[Stack]<UL><LI>Max Depth = 216<LI>Call Chain = Remote_KeyMouseProcess &rArr; Chassis_SetChassisRef
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Chassis_ResetYawAngle
@@ -2746,8 +2745,8 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[195]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Remote_ControlCom
 </UL>
 
-<P><STRONG><a name="[198]"></a>Remote_RemoteShooterModeSet</STRONG> (Thumb, 328 bytes, Stack size 56 bytes, app_remote.o(.text.Remote_RemoteShooterModeSet))
-<BR><BR>[Stack]<UL><LI>Max Depth = 216<LI>Call Chain = Remote_RemoteShooterModeSet &rArr; Chassis_Follow &rArr; Chassis_SetChassisRef
+<P><STRONG><a name="[198]"></a>Remote_RemoteShooterModeSet</STRONG> (Thumb, 320 bytes, Stack size 48 bytes, app_remote.o(.text.Remote_RemoteShooterModeSet))
+<BR><BR>[Stack]<UL><LI>Max Depth = 84<LI>Call Chain = Remote_RemoteShooterModeSet &rArr; Gimbal_LimitPitch &rArr; PID_GetPIDRef
 </UL>
 <BR>[Calls]<UL><LI><a href="#[1a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Remote_FeedStateJudge
 <LI><a href="#[1a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Shooter_ChangeFeederMode
@@ -2756,7 +2755,6 @@ Global Symbols
 <LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Gimbal_LimitPitch
 <LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GimbalYaw_SetYawRef
 <LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Gimbal_LimitYaw
-<LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Chassis_Follow
 <LI><a href="#[1a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Shooter_ChangeShooterMode
 <LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GimbalYaw_GetGimbalYawPtr
 <LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GimbalPitch_GetGimbalPitchPtr
