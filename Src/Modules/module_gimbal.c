@@ -18,6 +18,10 @@
 
 GimbalPitch_GimbalPitchTypeDef GimbalPitch_gimbalPitchControlData;
 GimbalYaw_GimbalYawTypeDef GimbalYaw_gimbalYawControlData;
+
+
+
+
 /**
   * @brief      Gimbal pitch control initialization
   * @param      NULL
@@ -308,6 +312,34 @@ void GimbalPitch_Output() {
 	
     Motor_SendMotorGroupOutput(&Motor_PitchMotors);
 }
+
+
+void yaw_reset_offset()
+{
+		GimbalYaw_GimbalYawTypeDef *yaw = GimbalYaw_GetGimbalYawPtr();
+	
+		if (yaw->yaw_offset == Offset_Nomal)
+			CHASSIS_YAW_ANGLE_OFFSET += 0;
+		
+		if(yaw->yaw_offset == Offset_Add)
+			CHASSIS_YAW_ANGLE_OFFSET += 0.01;
+		
+		if(yaw->yaw_offset == Offset_Back)
+			CHASSIS_YAW_ANGLE_OFFSET -= 0.01;
+		
+		if(CHASSIS_YAW_ANGLE_OFFSET > 360)
+		{
+				CHASSIS_YAW_ANGLE_OFFSET = 0;
+		}
+		else if (CHASSIS_YAW_ANGLE_OFFSET < 0)
+		{
+				CHASSIS_YAW_ANGLE_OFFSET = 360;
+		}
+}
+
+
+
+
 ///**
 //  * @brief      Gimbal yaw output function
 //  * @param      NULL

@@ -469,14 +469,14 @@ void Shooter_FeederControl() {
 								Shooter_SingleShootReset();		//重置标志位
 								Shooter_FeederReady();				//本函数用于解决里程累计BUG
 								break;
-						case Feeder_Add:
-								current_pid_num = 1;
-								Shooter_SetFeederSpeed(20);
-								break;
-						case Feeder_Back:
-								current_pid_num = 1;
-								Shooter_SetFeederSpeed(-10);
-								break;
+//						case Feeder_Add:
+//								current_pid_num = 1;
+//								Shooter_SetFeederSpeed(20);
+//								break;
+//						case Feeder_Back:
+//								current_pid_num = 1;
+//								Shooter_SetFeederSpeed(-10);
+//								break;
 						default:
 								Shooter_FeederReady();				//本函数用于解决里程累计BUG
 								break;

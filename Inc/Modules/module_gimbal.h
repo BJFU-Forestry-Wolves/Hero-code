@@ -35,6 +35,12 @@ typedef struct {
 
 } GimbalPitch_GimbalPitchTypeDef;
 
+typedef enum{
+		Offset_Nomal							=	0,			//不执行任何操作
+		Offset_Add								= 1,			
+		Offset_Back								=	2
+}	Yaw_GimbalYawOffsetTypeDef;			//供弹电机连续供弹/退弹状态
+
 typedef struct {
     float yaw_ref;                                  // Gimbal Yaw angle target value 
     float yaw_position_fdb;                         // Gimbal Yaw IMU angle feedback value 
@@ -42,6 +48,8 @@ typedef struct {
     uint8_t yaw_ref_limit_status;                   // Gimbal Yaw limit status 
     uint8_t yaw_count;
 
+		Yaw_GimbalYawOffsetTypeDef	yaw_offset;
+	
     uint8_t control_state;                          // Whether to enable control 1 Yes 0 No 
     uint8_t output_state;                           // Whether to enable output 1 Yes 0 No 
     uint8_t pending_state;                          // Gimbal Yaw Occupy Lock 1 Yes 0 No 
@@ -79,6 +87,8 @@ void GimbalYaw_SetIMUYawPositionFdb(float imu_yaw_position_fdb);
 void GimbalYaw_SetIMUYawSpeedFdb(float imu_yaw_speed_fdb);
 void GimbalYaw_Control(void);
 void GimbalYaw_Output(void);
+void yaw_reset_offset();
+
 
 #endif
 

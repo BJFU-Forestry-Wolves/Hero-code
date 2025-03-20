@@ -232,6 +232,9 @@ void Remote_RemoteProcess() {
             gimbalpitch->output_state = 1;
             gimbalyaw->output_state = 1;
 						Chassis_Follow();
+					
+						Remote_YawStateJudge();
+						yaw_reset_offset();
 
             break;
         }
@@ -273,6 +276,8 @@ void Remote_RemoteProcess() {
 * @param      NULL
 * @retval     NULL
 */
+
+
 void Remote_KeyMouseProcess() { 
     // 获取各模块数据指针
     Remote_RemoteDataTypeDef *data = Remote_GetRemoteDataPtr();        					// 遥控器原始数据
@@ -282,28 +287,33 @@ void Remote_KeyMouseProcess() {
     Protocol_DataTypeDef *buscomm = Protocol_GetBusDataPtr();          					// 总线通信数据
 
     /*----------------------- 底盘控制 -----------------------*/
-    float chassis_vx;  // 底盘X轴速度（前后方向）
-    float chassis_vy;  // 底盘Y轴速度（左右方向）
-    
+    static float chassis_vx;  // 底盘X轴速度（前后方向）
+    static float chassis_vy;  // 底盘Y轴速度（左右方向）
+    static float chassis_wz;
+	
     // 左右平移固定200（A/D键控制）//
+    float right_speed = 180.0f;    // 
+		float right_speed_step = 10.0f;
     if(data->key.a == 1) {         // A键左移
-        chassis_vy = -180.0f;      // 固定速度200
+        chassis_vy -= right_speed_step;
+				if(chassis_vy <= -right_speed) chassis_vy = - right_speed;
     } else if(data->key.d == 1) {  // D键右移
-        chassis_vy = 180.0f;       // 固定速度200
+				chassis_vy += right_speed_step;
+				if(chassis_vy >= right_speed_step) chassis_vy = right_speed;
     } else {                       // 无操作
         chassis_vy = 0.0f;
     }
 
     // 前后移动根据Shift变化（假设W/S键控制chassis_vx）//
     float front_speed = 300.0f;    // 基础速度300（根据需求调整）
-    if(data->key.shift == 1) {     // 按住Shift时保持300
-        front_speed = 300.0f;      // 或改为其他加速值
-    }
-    // 这里假设存在W/S键控制逻辑
+		float front_speed_step = 10.0f;
+
     if(data->key.w == 1) {         // W键前移
-        chassis_vx = front_speed;
+        chassis_vx += front_speed_step;
+				if(chassis_vx >= front_speed) chassis_vx = front_speed;
     } else if(data->key.s == 1) {  // S键后移
-        chassis_vx = -front_speed;
+				chassis_vx -= front_speed_step;
+				if(chassis_vx <= -front_speed) chassis_vx = -front_speed;
     } else {                       // 无操作
         chassis_vx = 0.0f;
     }
@@ -311,12 +321,15 @@ void Remote_KeyMouseProcess() {
     // Shift键切换底盘模式
     if(data->key.shift == 1) {
         // XTL模式（小陀螺模式）：保持底盘朝向固定角度
+				chassis_wz += 8.0f;
+				if(chassis_wz >= CHASSIS_XTL_WZ) chassis_wz = CHASSIS_XTL_WZ;
+				
         Chassis_SetChassisYawAngle(Motor_YawMotor.encoder.limited_angle, CHASSIS_YAW_ANGLE_OFFSET);
         Chassis_SetChassisMode(Chassis_XTL);
         Chassis_SetChassisRef(chassis_vx, chassis_vy, CHASSIS_XTL_WZ); // 设置固定旋转速度
     } 
 		else if(data->mouse.r != 1)
-			{
+		{
         // 跟随模式：底盘跟随云台角度
         Chassis_SetChassisMode(Chassis_FOLLOW);
         // 设置底盘的参考值（前后、左右移动和偏航角度）
@@ -356,14 +369,23 @@ void Remote_KeyMouseProcess() {
 //			
 
 //    }
-
-		//英雄有你妈的盖，精神状态极度不好！！！！
-//    // Q键控制弹药舱盖
-//    if(data->key.q == 1) {
-//        Servo_SetServoAngle(&Servo_ammoContainerCapServo, 90);  // 打开舱盖
-//    } else {
-//        Servo_SetServoAngle(&Servo_ammoContainerCapServo, 0);   // 关闭舱盖
-//    }
+		static uint8_t last_key_q_state = 0;  // 上次鼠标状态 0:释放 1:按下
+		
+    // Q键控制弹药舱盖
+    if(data->key.q == 1  &&  last_key_q_state == 0) {
+				GimbalYaw_GimbalYawTypeDef *yaw = GimbalYaw_GetGimbalYawPtr();
+				
+				CHASSIS_YAW_ANGLE_OFFSET -= 1;
+			
+				if(CHASSIS_YAW_ANGLE_OFFSET > 360)
+						CHASSIS_YAW_ANGLE_OFFSET = 0;
+				
+				else if (CHASSIS_YAW_ANGLE_OFFSET < 0)
+						CHASSIS_YAW_ANGLE_OFFSET = 360;	
+    } 
+		
+		last_key_q_state = data->key.q;
+		
 
     /*--------------------- 自动瞄准控制 ---------------------*/
     float autoaim_yaw;    // 自动瞄准yaw轴补偿
@@ -454,5 +476,30 @@ void Remote_FeedStateJudge()
 		else if(data->remote.ch[4] < 0)
 		{
 				shooter->feeder_state = Feeder_Add;
+		}
+}
+
+
+/**
+* @brief      云台补偿状态
+* @param      NULL
+* @retval     NULL
+*/
+void Remote_YawStateJudge()
+{
+		Remote_RemoteDataTypeDef *data = Remote_GetRemoteDataPtr();
+		GimbalYaw_GimbalYawTypeDef *yaw = GimbalYaw_GetGimbalYawPtr();
+	
+		if(data->remote.ch[4] == 0)
+		{
+			yaw->yaw_offset = Offset_Nomal;
+		}
+		else if(data->remote.ch[4] > 0)
+		{
+			yaw->yaw_offset = Offset_Add;
+		}
+		else if(data->remote.ch[4] < 0)
+		{
+			yaw->yaw_offset = Offset_Back;
 		}
 }

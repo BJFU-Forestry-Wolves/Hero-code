@@ -36,6 +36,7 @@ void Remote_RemoteProcess(void);
 void Remote_KeyMouseProcess(void);
 void Chassis_Follow();
 void Remote_FeedStateJudge();
+void Remote_YawStateJudge();
 
 #endif
 

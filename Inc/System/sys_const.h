@@ -63,7 +63,7 @@ extern const float REMOTE_CHASSIS_VY_GAIN;
 extern const float REMOTE_CHASSIS_SEP_WZ_GAIN;
 extern const float REMOTE_CHASSIS_FOLLOW_WZ_GAIN;
 extern const float REMOTE_CHASSIS_XTL_WZ_GAIN;
-extern const float CHASSIS_YAW_ANGLE_OFFSET;
+extern float CHASSIS_YAW_ANGLE_OFFSET;
 extern const float CHASSIS_XTL_WZ;
 
 extern float Const_PITCH_UMAXANGLE;         

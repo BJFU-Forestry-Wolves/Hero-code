@@ -57,10 +57,10 @@ const float REMOTE_PITCH_ANGLE_TO_REF                   = -0.0005f;
 const float REMOTE_CHASSIS_VX_GAIN                  = 0.5f;
 const float REMOTE_CHASSIS_VY_GAIN									= -0.5f;
 const float REMOTE_CHASSIS_SEP_WZ_GAIN							= -0.1f;
-const float REMOTE_CHASSIS_FOLLOW_WZ_GAIN						= 4.0f;
+const float REMOTE_CHASSIS_FOLLOW_WZ_GAIN						= 8.0f;
 const float REMOTE_CHASSIS_XTL_WZ_GAIN							= 1.0f;
-const float CHASSIS_YAW_ANGLE_OFFSET								= 142.3f;					//yaw轴初始角
-const float CHASSIS_XTL_WZ													= 100.0f;
+float CHASSIS_YAW_ANGLE_OFFSET											= 52.8f;					//yaw轴初始角,可以通过程序调整
+const float CHASSIS_XTL_WZ													= 180.0f;
 
 float Const_PITCH_UMAXANGLE                       = 18.0f;
 float Const_PITCH_UMAXANGLE_GRYO                  = 18.0f;  
