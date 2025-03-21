@@ -406,16 +406,19 @@ void Shooter_SingleShootCtrl() {
     Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
     
 
-					if (shooter->single_shoot_done == 0) {   // 检查是否已完成单次射击
+		if (shooter->single_shoot_done == 0) {   // 检查是否已完成单次射击
 					// 设置供弹电机的角度环，注意更改这里实现对转盘转动角度的控制
-					PID_AddPIDRef(&shooter->feedAngPID, 60.0f);
+			PID_AddPIDRef(&shooter->feedAngPID, 60.0f);
 				
-					shooter->single_shoot_done = 1;
+			shooter->single_shoot_done = 1;
 
-					PID_SetPIDFdb(&shooter->feedAngPID, Motor_FeedMotor.encoder.consequent_angle);
-				
-			}	
-			PID_SetPIDFdb(&shooter->feedAngPID, Motor_FeedMotor.encoder.consequent_angle);
+			PID_SetPIDFdb(&shooter->feedAngPID, Motor_FeedMotor.encoder.consequent_angle);	
+		}	
+		
+		PID_SetPIDFdb(&shooter->feedAngPID, Motor_FeedMotor.encoder.consequent_angle);
+		
+		
+
 }
 
 
@@ -454,7 +457,7 @@ void Shooter_FeederReady()
   */
 void Shooter_FeederControl() {
     Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
-
+		static uint32_t feed_update_time;
     int current_pid_num = 0;
     switch (shooter->feeder_mode) {
       case Feeder_NULL:
@@ -493,7 +496,12 @@ void Shooter_FeederControl() {
       default:
           break;
     }
-
+		
+		if(feed_update_time == Motor_FeedMotor.last_update_time)
+		{
+			PID_SetPIDRef(&shooter->feedAngPID, Motor_FeedMotor.encoder.consequent_angle);
+		}
+		feed_update_time = Motor_FeedMotor.last_update_time;
 		// 根据当前 PID 模式进行 PID 计算和输出
     if (current_pid_num == 1) {
 			Motor_SetMotorOutput(&Motor_FeedMotor, 0);

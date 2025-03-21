@@ -19,6 +19,7 @@ extern "C" {
 #include "alg_math.h"
 #include "alg_filter.h"
 
+
 #define MOTOR_GROUP_NUM 3
 
 typedef enum {      
@@ -96,6 +97,7 @@ void Motor_SetMotorOutput(Motor_MotorTypeDef* pmotor, float output);
 void Motor_SetMotorOutputPowerLimit(Motor_MotorTypeDef* pmotor, float output);
 uint16_t Motor_GetMotorOutput(Motor_MotorTypeDef* pmotor);
 void Motor_SendMotorGroupOutput(Motor_MotorGroupTypeDef *pgroup);
+void Motor_SetMotorOutputPowerLimit(Motor_MotorTypeDef* pmotor, float output);
 void Motor_feed_Shoot_MotorGroupOutput(Motor_MotorGroupTypeDef *pgroup);
 void Motor_SendMotorGroupsOutput(void);
 uint8_t Motor_IsAnyMotorOffline(void);

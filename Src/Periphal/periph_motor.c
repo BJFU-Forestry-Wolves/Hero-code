@@ -14,7 +14,7 @@
 #include "stdio.h"
 #include "stdlib.h"
 
-
+#include "alg_power_limit.h"
 /********** VOLATILE USER CODE **********/
 
 const uint32_t Const_Motor_MOTOR_OFFLINE_TIME = 200;
@@ -157,7 +157,11 @@ void Motor_SetMotorOutput(Motor_MotorTypeDef* pmotor, float output) {
     pmotor->output = output;
 }
 
-
+void Motor_SetMotorOutputPowerLimit(Motor_MotorTypeDef* pmotor, float output)
+{
+	if(chassisPowerLimit.K != 0)	pmotor->output = output * chassisPowerLimit.K;
+	else 													pmotor->output = output;
+}
 ///**
 //  * @brief      设置带功率限制的电机输出
 //  * @details    根据底盘功率限制系数对输出值进行动态调整

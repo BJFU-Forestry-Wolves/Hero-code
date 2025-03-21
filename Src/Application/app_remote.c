@@ -90,6 +90,7 @@ void Remote_ControlCom() {
             // 左侧开关向下时进入键鼠模式
             Remote_KeyMouseProcess();
             Remote_MouseShooterModeSet();
+						shooter_control();
             break;
         }
         default:
@@ -97,6 +98,34 @@ void Remote_ControlCom() {
     }
 
     control_data->pending = 0;// 任务处理完成，清除标记
+}
+
+
+void shooter_control()
+{
+			Remote_RemoteDataTypeDef *data = Remote_GetRemoteDataPtr();
+//	Shoot_StatusTypeDef* shooter = Shooter_GetShooterControlPtr();
+	   switch (data->remote.s[1]) {
+        case Remote_SWITCH_UP: {
+            // 左侧开关向上时进入普通模式
+            
+            break;
+        }
+        case Remote_SWITCH_MIDDLE: {
+            // 左侧开关中间时进入射击模式
+            Shooter_ChangeShooterMode(Shoot_FAST);
+            break;
+        }
+        case Remote_SWITCH_DOWN: {
+
+						
+            break;
+        }
+        default:
+            break;
+    }
+
+
 }
 
 
@@ -113,9 +142,7 @@ void Remote_MouseShooterModeSet() {
     Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr(); // 射击系统状态
 
     /*---------------- 摩擦轮安全检查 ----------------*/
-    // 原始包含裁判系统状态检查的代码已被注释（保留作参考）
-    // if ((shooter->shooter_mode != Shoot_REFEREE) || (fabs(...))){
-    
+  
     // 当前生效的安全检查：当左右摩擦轮转速均低于30时停止供弹
     if ((fabs(Motor_ShootLeftMotor.encoder.speed) <= 30) || 
         (fabs(Motor_ShootRightMotor.encoder.speed) <= 30)) 
@@ -132,6 +159,7 @@ void Remote_MouseShooterModeSet() {
 		if (data->mouse.l == 1 && last_mouse_state == 0) 
 		{
 				// 执行单发射击逻辑
+				Shooter_FeederReady();
 				Shooter_SingleShootReset();         // 重置单发状态机
 				Shooter_ChangeFeederMode(Feeder_SINGLE); // 触发单发模式
 			
@@ -292,8 +320,8 @@ void Remote_KeyMouseProcess() {
     static float chassis_wz;
 	
     // 左右平移固定200（A/D键控制）//
-    float right_speed = 180.0f;    // 
-		float right_speed_step = 10.0f;
+    float right_speed = 250.0f;    // 
+		float right_speed_step = 13.0f;
     if(data->key.a == 1) {         // A键左移
         chassis_vy -= right_speed_step;
 				if(chassis_vy <= -right_speed) chassis_vy = - right_speed;
@@ -338,40 +366,9 @@ void Remote_KeyMouseProcess() {
         Chassis_SetChassisRef(chassis_vx, chassis_vy, deg);
     }
 		
-		
-		
-		
-		
-		
-//    // A/D键控制左右平移
-//    if(data->key.a == 1) {         // A键按下时左移
-//        chassis_vy = -200.0f;
-//    } else if(data->key.d == 1) {  // D键按下时右移
-//        chassis_vy = 200.0f;
-//    } else {                       // 无按键时停止
-//        chassis_vy = 0.0f;
-//    }
-
-//    // Shift键切换底盘模式
-//    if(data->key.shift == 1) {
-//        // XTL模式（小陀螺模式）：保持底盘朝向固定角度
-//        Chassis_SetChassisYawAngle(Motor_YawMotor.encoder.limited_angle, CHASSIS_YAW_ANGLE_OFFSET);
-//        Chassis_SetChassisMode(Chassis_XTL);
-//        Chassis_SetChassisRef(chassis_vx, chassis_vy, CHASSIS_XTL_WZ); // 设置固定旋转速度
-//    } else {
-//        // 跟随模式：底盘跟随云台角度
-
-//			Chassis_SetChassisMode(Chassis_FOLLOW);
-//			// 设置底盘的参考值（前后、左右移动和偏航角度）
-//			float deg = Chassis_ResetYawAngle(Motor_YawMotor.encoder.limited_angle,
-//																				CHASSIS_YAW_ANGLE_OFFSET);
-//			Chassis_SetChassisRef(chassis_vx, chassis_vy, deg);
-//			
-
-//    }
 		static uint8_t last_key_q_state = 0;  // 上次鼠标状态 0:释放 1:按下
 		
-    // Q键控制弹药舱盖
+    // Q给英雄YAW轴零点校准
     if(data->key.q == 1  &&  last_key_q_state == 0) {
 				GimbalYaw_GimbalYawTypeDef *yaw = GimbalYaw_GetGimbalYawPtr();
 				
@@ -413,7 +410,7 @@ void Remote_KeyMouseProcess() {
     GimbalYaw_SetYawRef(buscomm->yaw_ref);
 
     // 计算俯仰轴目标角度（鼠标移动 + 自动瞄准补偿）
-    float pitch_ref = ((float)data->mouse.y * -MOUSE_PITCH_ANGLE_TO_FACT - autoaim_pitch);
+    float pitch_ref = ((float)data->mouse.y * -MOUSE_PITCH_ANGLE_TO_FACT + autoaim_pitch);
     GimbalPitch_SetPitchRef(Gimbal_LimitPitch(-pitch_ref));  // 设置俯仰角度并限制范围
 
     /*---------------------- 射击控制 -----------------------*/

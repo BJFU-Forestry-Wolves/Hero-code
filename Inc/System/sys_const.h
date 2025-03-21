@@ -97,7 +97,7 @@ extern const float QuaternionEKF_F[36];
 extern float QuaternionEKF_P[36];
 
 extern const float Power_Limit[4];
-
+extern const float Const_PowerLimit[4];
 #endif
 
 #ifdef __cplusplus

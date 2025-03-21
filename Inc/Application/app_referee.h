@@ -8,6 +8,7 @@ extern "C" {
 #include "cmsis_os.h"
 #include "FreeRTOS.h"
 #include "main.h"
+#include "alg_power_limit.h"
 
 void Referee_Task(void const * argument);
 void Referee_ResetSetup(void);

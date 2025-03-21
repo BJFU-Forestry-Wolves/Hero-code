@@ -38,6 +38,9 @@ void Chassis_Follow();
 void Remote_FeedStateJudge();
 void Remote_YawStateJudge();
 
+void shooter_control();//º±º±»Á¬…¡Ó
+
+
 #endif
 
 #ifdef __cplusplus

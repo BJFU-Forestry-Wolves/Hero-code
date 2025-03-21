@@ -665,9 +665,9 @@
               <FilePath>..\Src\Application\app_chassis.c</FilePath>
             </File>
             <File>
-              <FileName>app_powerLimit.c</FileName>
+              <FileName>app_power_limit.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Src\Application\app_powerLimit.c</FilePath>
+              <FilePath>..\Src\Application\app_power_limit.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -675,14 +675,14 @@
           <GroupName>Modules</GroupName>
           <Files>
             <File>
-              <FileName>module_gimbal.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Src\Modules\module_gimbal.c</FilePath>
-            </File>
-            <File>
               <FileName>module_referee.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Src\Modules\module_referee.c</FilePath>
+            </File>
+            <File>
+              <FileName>module_gimbal.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\Modules\module_gimbal.c</FilePath>
             </File>
             <File>
               <FileName>module_shoot.c</FileName>
@@ -823,6 +823,11 @@
               <FileName>alg_quaternionEKF.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Src\Algorithm\alg_quaternionEKF.c</FilePath>
+            </File>
+            <File>
+              <FileName>alg_power_limit.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Src\Algorithm\alg_power_limit.c</FilePath>
             </File>
           </Files>
         </Group>

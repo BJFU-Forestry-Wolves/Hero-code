@@ -45,7 +45,7 @@
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN Variables */
-
+osThreadId PowerlimitTaskHandle;
 /* USER CODE END Variables */
 osThreadId Init_TaskHandleHandle;
 osThreadId Comm_TaskHandleHandle;
@@ -56,11 +56,12 @@ osThreadId Remote_TaskHandHandle;
 osThreadId Gimbal_TaskHandHandle;
 osThreadId Referee_TaskHaHandle;
 osThreadId Chassis_TaskHanHandle;
+
 osTimerId SoftTimerHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
-
+void PowerlimitTask(void const* argument);
 /* USER CODE END FunctionPrototypes */
 
 void Init_Task(void const * argument);
@@ -72,6 +73,7 @@ void Remote_Task(void const * argument);
 void Gimbal_Task(void const * argument);
 void Referee_Task(void const * argument);
 void Chassis_Task(void const * argument);
+
 void SoftTimerCallback(void const * argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
@@ -177,6 +179,8 @@ void MX_FREERTOS_Init(void) {
   Chassis_TaskHanHandle = osThreadCreate(osThread(Chassis_TaskHan), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
+  osThreadDef(powerlimitTask, PowerlimitTask, osPriorityRealtime, 0, 128);
+  PowerlimitTaskHandle = osThreadCreate(osThread(powerlimitTask), NULL);
   /* add threads, ... */
   /* USER CODE END RTOS_THREADS */
 
@@ -354,5 +358,13 @@ __weak void SoftTimerCallback(void const * argument)
 
 /* Private application code --------------------------------------------------*/
 /* USER CODE BEGIN Application */
+__weak void PowerlimitTask(void const * argument)
+{
 
+  for(;;)
+  {
+    osDelay(1);
+  }
+
+}
 /* USER CODE END Application */

@@ -59,12 +59,12 @@ const float REMOTE_CHASSIS_VY_GAIN									= -0.5f;
 const float REMOTE_CHASSIS_SEP_WZ_GAIN							= -0.1f;
 const float REMOTE_CHASSIS_FOLLOW_WZ_GAIN						= 8.0f;
 const float REMOTE_CHASSIS_XTL_WZ_GAIN							= 1.0f;
-float CHASSIS_YAW_ANGLE_OFFSET											= 52.8f;					//yaw轴初始角,可以通过程序调整
+float CHASSIS_YAW_ANGLE_OFFSET											= 297.64f;					//yaw轴初始角,可以通过程序调整
 const float CHASSIS_XTL_WZ													= 180.0f;
 
-float Const_PITCH_UMAXANGLE                       = 18.0f;
+float Const_PITCH_UMAXANGLE                       = 24.0f;
 float Const_PITCH_UMAXANGLE_GRYO                  = 18.0f;  
-float Const_PITCH_DMAXANGLE                       = -48.0f;
+float Const_PITCH_DMAXANGLE                       = -35.0f;
 float Const_YAW_MAXANGLE                          = 40.0f; 
 float Const_PITCH_MOTOR_INIT_OFFSETf              = 0.0f;
 
@@ -116,7 +116,7 @@ const float Const_ChassisBackRightSpdParam[4][5] = {
 //底盘速度限制,
 const float Wz_SpeedLimit	= 170;				//旋转速度170可以防止超功率暴毙
 		
-		
+const float Const_PowerLimit[4] = {0.0f, 0.0f, 50.0f, 0.2f};
 		
 const float QuaternionEKF_F[36] = {1, 0, 0, 0, 0, 0,
                                    0, 1, 0, 0, 0, 0,

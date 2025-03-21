@@ -65,11 +65,11 @@ gimbal_task/app_remote.o: ..\Src\Application\app_remote.c \
   ..\Drivers\CMSIS\DSP\Include\dsp\transform_functions.h \
   ..\Drivers\CMSIS\DSP\Include\dsp\filtering_functions.h \
   ..\Drivers\CMSIS\DSP\Include\dsp\quaternion_math_functions.h \
-  ..\Inc\Application\app_referee.h ..\Inc\Modules\module_shoot.h \
-  ..\Inc\Algorithm\alg_pid.h ..\Inc\Algorithm\alg_filter.h \
-  ..\Inc\Periphal\periph_motor.h ..\Inc\Utility\util_can.h ..\Inc\can.h \
-  ..\Inc\Modules\module_gimbal.h ..\Inc\Modules\module_chassis.h \
-  ..\Inc\Modules\module_referee.h ..\Inc\Application\app_autoaim.h \
-  ..\Inc\Periphal\periph_autoaim.h ..\Inc\struct_typedef.h \
-  ..\Inc\Periphal\periph_referee.h ..\Inc\Algorithm\alg_crc.h \
-  ..\Inc\Application\app_ins.h
+  ..\Inc\Application\app_referee.h ..\Inc\Algorithm\alg_power_limit.h \
+  ..\Inc\Modules\module_chassis.h ..\Inc\Algorithm\alg_pid.h \
+  ..\Inc\Algorithm\alg_filter.h ..\Inc\Periphal\periph_motor.h \
+  ..\Inc\Utility\util_can.h ..\Inc\can.h ..\Inc\Modules\module_shoot.h \
+  ..\Inc\Modules\module_gimbal.h ..\Inc\Modules\module_referee.h \
+  ..\Inc\Application\app_autoaim.h ..\Inc\Periphal\periph_autoaim.h \
+  ..\Inc\struct_typedef.h ..\Inc\Periphal\periph_referee.h \
+  ..\Inc\Algorithm\alg_crc.h ..\Inc\Application\app_ins.h
