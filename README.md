@@ -27,10 +27,8 @@
 ## 构建与调试（快速指南）
 1. 克隆仓库并进入目录：
 
-```bash
 git clone <仓库地址>
 cd Hero-code
-```
 
 2. 打开 Keil MDK：
    - 打开 `MDK-ARM/Hero.uvprojx`，选择合适的目标（Debug/Release）与编译器工具链，点击 Build。
@@ -40,12 +38,10 @@ cd Hero-code
 
 4. 清理已被跟踪的构建产物（如果仓库中已有编译产物被提交过）：
 
-```bash
 # 小心使用：此命令会从 git 索引中移除所有被忽略的文件（但保留在本地）
 git rm -r --cached .
 git add .
 git commit -m "chore: remove build artifacts from tracking"
-```
 
 ---
 
