@@ -9,6 +9,32 @@
 *.vcxproj.user    # Visual Studio 用户特定项目文件
 *.suo             # Visual Studio Solution 用户选项
 
+# Keil 编译产生的中间文件夹
+Objects/
+Listings/
+
+# 编译产生的各类中间文件（防止散落在根目录）
+*.o
+*.d
+*.crf
+*.dep
+*.axf
+*.hex
+*.htm
+*.map
+*.lst
+*.bak
+*.sct
+*.iex
+*.lnp
+
+# Keil 的用户配置和调试文件（这些每个人电脑都不一样，不需要同步）
+*.uvguix.*
+*.uvoptx
+*.scvd
+JLinkLog.txt
+
+
 # Keil/MDK 编译产生的二进制与中间文件
 # 例如：axf（ELF 可执行），elf/hex/bin（固件），o/obj（目标文件），map/lst 链接/列表文件等
 *.axf
