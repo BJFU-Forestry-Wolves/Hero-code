@@ -80,7 +80,7 @@ void Uart_SendMessage_IT(UART_HandleTypeDef* huart, uint8_t txdata[], uint16_t s
 
 
 /**
-  * @brief      Sending information to UART (Non blocking mode)��force waiting��may cause delay
+  * @brief      Sending information to UART (Non blocking mode)锟斤拷force waiting锟斤拷may cause delay
   * @param      huart: UART handle
   * @param      txdata: The message to send
   * @param      size: The message length

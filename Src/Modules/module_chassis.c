@@ -103,7 +103,7 @@ void Chassis_SetChassisYawAngle(float yaw_angle,float yaw_angle_offset){
 
 
 /**
-* @brief ÖØĞÂ¹æ»®YawÖá½Ç¶È£¬½«½Ç¶È·¶Î§ÏŞÖÆÔÚ-180µ½180Ö®¼ä
+* @brief é‡æ–°è§„åˆ’Yawè½´è§’åº¦ï¼Œå°†è§’åº¦èŒƒå›´é™åˆ¶åœ¨-180åˆ°180ä¹‹é—´
 * @param 
 * @retval reset_yaw
 */

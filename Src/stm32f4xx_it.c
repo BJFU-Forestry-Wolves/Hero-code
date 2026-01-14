@@ -260,7 +260,7 @@ void SPI1_IRQHandler(void)
 void USART1_IRQHandler(void)
 {
   /* USER CODE BEGIN USART1_IRQn 0 */
-	 if(huart1.Instance->SR & UART_FLAG_RXNE)//½ÓÊÕµ½Êý¾Ý
+	 if(huart1.Instance->SR & UART_FLAG_RXNE)//æŽ¥æ”¶åˆ°æ•°æ®
     {
         __HAL_UART_CLEAR_PEFLAG(&huart1);
     }
@@ -276,24 +276,24 @@ void USART1_IRQHandler(void)
             /* Current memory buffer used is Memory 0 */
 
             //disable DMA
-            //Ê§Ð§DMA
+            //å¤±æ•ˆDMA
             __HAL_DMA_DISABLE(&hdma_usart1_rx);
 
             //get receive data length, length = set_data_length - remain_length
-            //»ñÈ¡½ÓÊÕÊý¾Ý³¤¶È,³¤¶È = Éè¶¨³¤¶È - Ê£Óà³¤¶È
-            this_time_rx_len = ChariotRecognition_data_dma_buf_len - hdma_usart1_rx.Instance->NDTR;//NDTR=15 buf_len =27,rxlen=12 È»ºó¾Í²»½ÓÊÕÁË Ó¦¸Ã°Ñbuf¸Ä³É30
+            //èŽ·å–æŽ¥æ”¶æ•°æ®é•¿åº¦,é•¿åº¦ = è®¾å®šé•¿åº¦ - å‰©ä½™é•¿åº¦
+            this_time_rx_len = ChariotRecognition_data_dma_buf_len - hdma_usart1_rx.Instance->NDTR;//NDTR=15 buf_len =27,rxlen=12 ç„¶åŽå°±ä¸æŽ¥æ”¶äº† åº”è¯¥æŠŠbufæ”¹æˆ30
 
 
             //reset set_data_lenght
-            //ÖØÐÂÉè¶¨Êý¾Ý³¤¶È
+            //é‡æ–°è®¾å®šæ•°æ®é•¿åº¦
             hdma_usart1_rx.Instance->NDTR = (uint16_t)ChariotRecognition_data_dma_buf_len;
 
             //set memory buffer 1
-            //Éè¶¨»º³åÇø1
+            //è®¾å®šç¼“å†²åŒº1
             hdma_usart1_rx.Instance->CR |= DMA_SxCR_CT;
             
             //enable DMA
-            //Ê¹ÄÜDMA
+            //ä½¿èƒ½DMA
             __HAL_DMA_ENABLE(&hdma_usart1_rx);
 	   
             if(this_time_rx_len == ChariotRecognition_data_len )
@@ -305,23 +305,23 @@ void USART1_IRQHandler(void)
         {
             /* Current memory buffer used is Memory 1 */
             //disable DMA
-            //Ê§Ð§DMA
+            //å¤±æ•ˆDMA
             __HAL_DMA_DISABLE(&hdma_usart1_rx);
 
             //get receive data length, length = set_data_length - remain_length
-            //»ñÈ¡½ÓÊÕÊý¾Ý³¤¶È,³¤¶È = Éè¶¨³¤¶È - Ê£Óà³¤¶È
+            //èŽ·å–æŽ¥æ”¶æ•°æ®é•¿åº¦,é•¿åº¦ = è®¾å®šé•¿åº¦ - å‰©ä½™é•¿åº¦
             this_time_rx_len = ChariotRecognition_data_dma_buf_len - hdma_usart1_rx.Instance->NDTR;//NDTR=21 
 
             //reset set_data_lenght
-            //ÖØÐÂÉè¶¨Êý¾Ý³¤¶È
+            //é‡æ–°è®¾å®šæ•°æ®é•¿åº¦
            hdma_usart1_rx.Instance->NDTR = (uint16_t)ChariotRecognition_data_dma_buf_len;
 
             //set memory buffer 0
-            //Éè¶¨»º³åÇø0
+            //è®¾å®šç¼“å†²åŒº0
             hdma_usart1_rx.Instance->CR &= ~(DMA_SxCR_CT);
             
             //enable DMA
-            //Ê¹ÄÜDMA
+            //ä½¿èƒ½DMA
             __HAL_DMA_ENABLE(&hdma_usart1_rx);
 
             if(this_time_rx_len == ChariotRecognition_data_len)

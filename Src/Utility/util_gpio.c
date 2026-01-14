@@ -47,9 +47,9 @@ void GPIO_Set(GPIO_GPIOTypeDef *gpio) {
 
 
 /**
- * @brief        : ¸´Î» GPIO Òý½Å
- * @param         [GPIO_GPIOTypeDef] *gpio  Ö¸Ïò GPIO ½á¹¹ÌåµÄÖ¸Õë
- * @return        [void]  ÎÞ·µ»ØÖµ
+ * @brief        : å¤ä½ GPIO å¼•è„š
+ * @param         [GPIO_GPIOTypeDef] *gpio  æŒ‡å‘ GPIO ç»“æž„ä½“çš„æŒ‡é’ˆ
+ * @return        [void]  æ— è¿”å›žå€¼
  */
 void GPIO_Reset(GPIO_GPIOTypeDef *gpio) {
     gpio->tick = HAL_GetTick();

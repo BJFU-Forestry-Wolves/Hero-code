@@ -40,7 +40,7 @@ const uint8_t CRC8_TAB[256] = {
 
 /**
   * @brief :  The calibration data of CRC8 is calculated according to the data
-  * @param :  pchMessage��A more accurate array pointer is required  dwLength��data length
+  * @param :  pchMessage锟斤拷A more accurate array pointer is required  dwLength锟斤拷data length
   * @retval:  NULL
   * @note  :  NULL
   */
@@ -123,7 +123,7 @@ const uint16_t CRC16_Table[256] = {
 
 /**
   * @brief :  The calibration data of CRC16 is calculated according to the data
-  * @param :  pchMessage��A more accurate array pointer is required  dwLength��data length
+  * @param :  pchMessage锟斤拷A more accurate array pointer is required  dwLength锟斤拷data length
   * @retval:  NULL
   * @note  :  NULL
   */

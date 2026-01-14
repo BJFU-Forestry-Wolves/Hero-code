@@ -59,21 +59,21 @@ void Shooter_InitShooter() {
 
 
 /**
-  * @brief      Éä»÷Ïß³Ì¿ØÖÆº¯Êı
-  * @param      NULL  Ã»ÓĞÊäÈë²ÎÊı
-  * @retval     NULL  Ã»ÓĞ·µ»ØÖµ
+  * @brief      å°„å‡»çº¿ç¨‹æ§åˆ¶å‡½æ•°
+  * @param      NULL  æ²¡æœ‰è¾“å…¥å‚æ•°
+  * @retval     NULL  æ²¡æœ‰è¿”å›å€¼
   */
 void Shooter_Control() {
-		// ¸üĞÂÊı¾İ
+		// æ›´æ–°æ•°æ®
     Shooter_UpdataControlData();
 
-		// ¿ØÖÆÄ¦²ÁÂÖ
+		// æ§åˆ¶æ‘©æ“¦è½®
     Shooter_ShootControl();
     
-		// ¿ØÖÆ²¦ÅÌ
+		// æ§åˆ¶æ‹¨ç›˜
 //    Shooter_FeederControl();		
 
-		// µç»úÊä³ö¿ØÖÆ
+		// ç”µæœºè¾“å‡ºæ§åˆ¶
     Shooter_ShooterMotorOutput();
 }
 
@@ -120,12 +120,12 @@ float Shooter_GetShootSpeedOffset() {
 
 
 /**
-  * @brief      ¸ü¸ÄÉä»÷Æ÷µÄÉä»÷Ä£Ê½
-  * @param      mode: Éä»÷Ä£Ê½µÄÃ¶¾ÙÖµ
+  * @brief      æ›´æ”¹å°„å‡»å™¨çš„å°„å‡»æ¨¡å¼
+  * @param      mode: å°„å‡»æ¨¡å¼çš„æšä¸¾å€¼
   * @retval     NULL
   */
 void Shooter_ChangeShooterMode(Shoot_ShooterModeEnum mode) {
-		// »ñÈ¡Éä»÷Æ÷×´Ì¬½á¹¹ÌåµÄÖ¸Õë
+		// è·å–å°„å‡»å™¨çŠ¶æ€ç»“æ„ä½“çš„æŒ‡é’ˆ
     Shoot_StatusTypeDef* shooter = Shooter_GetShooterControlPtr();
 //    Referee_RefereeDataTypeDef *referee = Referee_GetRefereeDataPtr();
 //    
@@ -138,21 +138,21 @@ void Shooter_ChangeShooterMode(Shoot_ShooterModeEnum mode) {
 
 
 /**
-  * @brief      ¸ü¸ÄÉä»÷Æ÷µÄ¹©µ¯Ä£Ê½
-  * @param      mode: ¹©µ¯Ä£Ê½µÄÃ¶¾ÙÖµ
+  * @brief      æ›´æ”¹å°„å‡»å™¨çš„ä¾›å¼¹æ¨¡å¼
+  * @param      mode: ä¾›å¼¹æ¨¡å¼çš„æšä¸¾å€¼
   * @retval     NULL
   */
 void Shooter_ChangeFeederMode(Shoot_FeederModeEnum mode) {
-    // »ñÈ¡Éä»÷Æ÷×´Ì¬½á¹¹ÌåµÄÖ¸Õë
+    // è·å–å°„å‡»å™¨çŠ¶æ€ç»“æ„ä½“çš„æŒ‡é’ˆ
     Shoot_StatusTypeDef* shooter = Shooter_GetShooterControlPtr();
 
-    // Èç¹ûµ±Ç°¹©µ¯Ä£Ê½ÎªËø¶¨×´Ì¬£¬Ôò²»½øĞĞ¸ü¸Ä
+    // å¦‚æœå½“å‰ä¾›å¼¹æ¨¡å¼ä¸ºé”å®šçŠ¶æ€ï¼Œåˆ™ä¸è¿›è¡Œæ›´æ”¹
     if (shooter->feeder_mode == Feeder_LOCKED_ROTOR) return;
 
-    // ±£´æµ±Ç°¹©µ¯Ä£Ê½ÎªÉÏÒ»´Î¹©µ¯Ä£Ê½
+    // ä¿å­˜å½“å‰ä¾›å¼¹æ¨¡å¼ä¸ºä¸Šä¸€æ¬¡ä¾›å¼¹æ¨¡å¼
     shooter->last_feeder_mode = shooter->feeder_mode;
 
-    // ¸üĞÂµ±Ç°¹©µ¯Ä£Ê½
+    // æ›´æ–°å½“å‰ä¾›å¼¹æ¨¡å¼
     shooter->feeder_mode = mode;
 
     // 
@@ -200,19 +200,19 @@ float Shooter_GetRefereeSpeed() {
 
 
 /**
-  * @brief      ¸üĞÂ¿ØÖÆÊı¾İ
-  * @param      NULL  ÎŞÊäÈë²ÎÊı
-  * @retval     NULL  ÎŞ·µ»ØÖµ
+  * @brief      æ›´æ–°æ§åˆ¶æ•°æ®
+  * @param      NULL  æ— è¾“å…¥å‚æ•°
+  * @retval     NULL  æ— è¿”å›å€¼
   */
 Referee_RefereeDataTypeDef *test_referee;
 void Shooter_UpdataControlData() {
-		// »ñÈ¡ÉäÊÖ¿ØÖÆ½á¹¹ÌåÓë²ÃÅĞÏµÍ³Êı¾İ½á¹¹ÌåÖ¸Õë
+		// è·å–å°„æ‰‹æ§åˆ¶ç»“æ„ä½“ä¸è£åˆ¤ç³»ç»Ÿæ•°æ®ç»“æ„ä½“æŒ‡é’ˆ
     Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
     Referee_RefereeDataTypeDef *referee = Referee_GetRefereeDataPtr();
 	
-		// ¸üĞÂ42mmµ¯ÍèÀäÈ´ÈÈÁ¿
+		// æ›´æ–°42mmå¼¹ä¸¸å†·å´çƒ­é‡
     shooter->heat_ctrl.shooter_42mm_cooling_heat = (float)referee->shooter_heat0;
-    // ¸üĞÂ42mmµ¯ÍèÀäÈ´ËÙÂÊ
+    // æ›´æ–°42mmå¼¹ä¸¸å†·å´é€Ÿç‡
 		shooter->heat_ctrl.shooter_42mm_cooling_rate = (float)referee->shooter_heat0_cooling_limit;
     
     Shooter_FeederMotorLockedJudge();
@@ -220,22 +220,22 @@ void Shooter_UpdataControlData() {
 
 
 /**
-  * @brief      ÉèÖÃ¹©µ¯µç»úËÙ¶È
-  * @param      speed: ¹©µ¯µç»úËÙ¶È²Î¿¼Öµ
-  * @retval     NULL  ÎŞ·µ»ØÖµ
+  * @brief      è®¾ç½®ä¾›å¼¹ç”µæœºé€Ÿåº¦
+  * @param      speed: ä¾›å¼¹ç”µæœºé€Ÿåº¦å‚è€ƒå€¼
+  * @retval     NULL  æ— è¿”å›å€¼
   */
 void Shooter_SetFeederSpeed(float speed) {
     Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
 
-		// ÉèÖÃ¹©µ¯µç»úµÄËÙ¶È
+		// è®¾ç½®ä¾›å¼¹ç”µæœºçš„é€Ÿåº¦
     shooter->shoot_speed.feeder_shoot_speed = speed;
 }
 
 
 /**
-  * @brief      ÉèÖÃÄ¦²ÁÂÖµç»úËÙ¶È
-  * @param      speed: Ä¦²ÁÂÖµç»úËÙ¶È²Î¿¼Öµ
-  * @retval     NULL  ÎŞ·µ»ØÖµ
+  * @brief      è®¾ç½®æ‘©æ“¦è½®ç”µæœºé€Ÿåº¦
+  * @param      speed: æ‘©æ“¦è½®ç”µæœºé€Ÿåº¦å‚è€ƒå€¼
+  * @retval     NULL  æ— è¿”å›å€¼
   */
 void Shooter_SetShooterSpeed(float speed) {
     Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
@@ -258,27 +258,27 @@ void Shooter_ForceChangeFeederMode(Shoot_FeederModeEnum mode) {
 
 
 /**
-  * @brief      ¹©µ¯µç»ú¶Â×ªÅĞ¶Ï
-  * @param      NULL  ÎŞÊäÈë²ÎÊı
-  * @retval     NULL  ÎŞ·µ»ØÖµ
+  * @brief      ä¾›å¼¹ç”µæœºå µè½¬åˆ¤æ–­
+  * @param      NULL  æ— è¾“å…¥å‚æ•°
+  * @retval     NULL  æ— è¿”å›å€¼
   */
 void Shooter_FeederMotorLockedJudge() {
   Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
 
-  static int count = 0;// ÓÃÓÚ¼ÆÊıÅĞ¶Ïµç»ú¶Â×ªµÄÊ±¼ä
-	// Èç¹ûµ±Ç°¹©µ¯Ä£Ê½²»ÊÇËø¶¨Ä£Ê½
+  static int count = 0;// ç”¨äºè®¡æ•°åˆ¤æ–­ç”µæœºå µè½¬çš„æ—¶é—´
+	// å¦‚æœå½“å‰ä¾›å¼¹æ¨¡å¼ä¸æ˜¯é”å®šæ¨¡å¼
   if (shooter->feeder_mode != Feeder_LOCKED_ROTOR) {
-		 // Èç¹ûµç»úµçÁ÷´óÓÚµÈÓÚÉè¶¨µÄ¶Â×ªµçÁ÷ÇÒËÙ¶ÈĞ¡ÓÚµÈÓÚÉè¶¨µÄ¶Â×ªËÙ¶È
+		 // å¦‚æœç”µæœºç”µæµå¤§äºç­‰äºè®¾å®šçš„å µè½¬ç”µæµä¸”é€Ÿåº¦å°äºç­‰äºè®¾å®šçš„å µè½¬é€Ÿåº¦
     if ((fabs(Motor_FeedMotor.encoder.current) >= Const_ShooterLockedCurrent) &&
        (fabs(Motor_FeedMotor.encoder.speed) <= Const_ShooterLockedSpeed)) {
-        count ++;// Ôö¼Ó¼ÆÊıÆ÷
-				 // Èç¹û¼ÆÊıÆ÷³¬¹ıÉè¶¨µÄ¶Â×ªÊ±¼ä
+        count ++;// å¢åŠ è®¡æ•°å™¨
+				 // å¦‚æœè®¡æ•°å™¨è¶…è¿‡è®¾å®šçš„å µè½¬æ—¶é—´
         if (count > Const_ShooterLockedTime) {
-						// Ç¿ÖÆ¸Ä±ä¹©µ¯Ä£Ê½ÎªËø¶¨Ä£Ê½
+						// å¼ºåˆ¶æ”¹å˜ä¾›å¼¹æ¨¡å¼ä¸ºé”å®šæ¨¡å¼
             Shooter_ForceChangeFeederMode(Feeder_LOCKED_ROTOR);
         }
     }
-    else count = 0;// Èç¹ûÌõ¼ş²»Âú×ã£¬ÔòÖØÖÃ¼ÆÊıÆ÷
+    else count = 0;// å¦‚æœæ¡ä»¶ä¸æ»¡è¶³ï¼Œåˆ™é‡ç½®è®¡æ•°å™¨
   }
 }
 
@@ -300,9 +300,9 @@ void Shooter_MotorLockedHandle() {
 
 
 /**
-  * @brief      Í£Ö¹µç»ú×ª¶¯
-  * @param      NULL  ÎŞÊäÈë²ÎÊı
-  * @retval     NULL  ÎŞ·µ»ØÖµ
+  * @brief      åœæ­¢ç”µæœºè½¬åŠ¨
+  * @param      NULL  æ— è¾“å…¥å‚æ•°
+  * @retval     NULL  æ— è¿”å›å€¼
   */
 void Shooter_AngleCorrect() {
     Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
@@ -357,28 +357,28 @@ uint8_t Shooter_HeatCtrl() {
 
 
 /**
-  * @brief      Éä»÷¿ØÖÆº¯Êı
-  * @param      NULL  ÎŞÊäÈë²ÎÊı
-  * @retval     NULL  ÎŞ·µ»ØÖµ
+  * @brief      å°„å‡»æ§åˆ¶å‡½æ•°
+  * @param      NULL  æ— è¾“å…¥å‚æ•°
+  * @retval     NULL  æ— è¿”å›å€¼
   */
 void Shooter_ShootControl() {
     Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
 
-		// ¸ù¾İµ±Ç°Éä»÷Ä£Ê½½øĞĞ´¦Àí
+		// æ ¹æ®å½“å‰å°„å‡»æ¨¡å¼è¿›è¡Œå¤„ç†
     switch (shooter->shooter_mode) {
-      case Shoot_NULL:									//Í£Ö¹Éä»÷Ä£Ê½
-          GPIO_Reset(LASER);						//¹Ø±Õ¼¤¹â
-          Shooter_SetShooterSpeed(0);		//ÉèÖÃÄ¦²ÁÂÖËÙ¶ÈÎª0
+      case Shoot_NULL:									//åœæ­¢å°„å‡»æ¨¡å¼
+          GPIO_Reset(LASER);						//å…³é—­æ¿€å…‰
+          Shooter_SetShooterSpeed(0);		//è®¾ç½®æ‘©æ“¦è½®é€Ÿåº¦ä¸º0
           break;
-      case Shoot_FAST:									//¸ßËÙÉä»÷Ä£Ê½
-          GPIO_Set(LASER);							//¿ªÆô¼¤¹â
-          Shooter_SetShooterSpeed(Const_ShooterFastSpeed);//ÉèÖÃÄ¦²ÁÂÖËÙ¶È
+      case Shoot_FAST:									//é«˜é€Ÿå°„å‡»æ¨¡å¼
+          GPIO_Set(LASER);							//å¼€å¯æ¿€å…‰
+          Shooter_SetShooterSpeed(Const_ShooterFastSpeed);//è®¾ç½®æ‘©æ“¦è½®é€Ÿåº¦
           break;
-      case Shoot_SLOW:									//µÍËÙÉä»÷Ä£Ê½
-          GPIO_Set(LASER);							//¿ªÆô¼¤¹â
+      case Shoot_SLOW:									//ä½é€Ÿå°„å‡»æ¨¡å¼
+          GPIO_Set(LASER);							//å¼€å¯æ¿€å…‰
           Shooter_SetShooterSpeed(Const_ShooterSlowSpeed);
           break;
-      case Shoot_REFEREE:								//²ÃÅĞÏµÍ³¿ØÖÆÄ£Ê½
+      case Shoot_REFEREE:								//è£åˆ¤ç³»ç»Ÿæ§åˆ¶æ¨¡å¼
           GPIO_Set(LASER);
           Shooter_SetShooterSpeed(Shooter_GetRefereeSpeed() + Shooter_GetShootSpeedOffset());
           break;
@@ -398,16 +398,16 @@ void Shooter_ShootControl() {
 
 
 /**
-  * @brief      ¹©µ¯¿ØÖÆ£ºµ¥´ÎÉä»÷
-  * @param      NULL  ÎŞÊäÈë²ÎÊı
-  * @retval     NULL  ÎŞ·µ»ØÖµ
+  * @brief      ä¾›å¼¹æ§åˆ¶ï¼šå•æ¬¡å°„å‡»
+  * @param      NULL  æ— è¾“å…¥å‚æ•°
+  * @retval     NULL  æ— è¿”å›å€¼
   */
 void Shooter_SingleShootCtrl() {
     Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
     
 
-		if (shooter->single_shoot_done == 0) {   // ¼ì²éÊÇ·ñÒÑÍê³Éµ¥´ÎÉä»÷
-					// ÉèÖÃ¹©µ¯µç»úµÄ½Ç¶È»·£¬×¢Òâ¸ü¸ÄÕâÀïÊµÏÖ¶Ô×ªÅÌ×ª¶¯½Ç¶ÈµÄ¿ØÖÆ
+		if (shooter->single_shoot_done == 0) {   // æ£€æŸ¥æ˜¯å¦å·²å®Œæˆå•æ¬¡å°„å‡»
+					// è®¾ç½®ä¾›å¼¹ç”µæœºçš„è§’åº¦ç¯ï¼Œæ³¨æ„æ›´æ”¹è¿™é‡Œå®ç°å¯¹è½¬ç›˜è½¬åŠ¨è§’åº¦çš„æ§åˆ¶
 			PID_AddPIDRef(&shooter->feedAngPID, 60.0f);
 				
 			shooter->single_shoot_done = 1;
@@ -423,9 +423,9 @@ void Shooter_SingleShootCtrl() {
 
 
 /**
-  * @brief      ¹©µ¯¿ØÖÆ£ºÖØÖÃµ¥´ÎÉä»÷×´Ì¬µÄ±êÖ¾Î»
-  * @param      NULL  ÎŞÊäÈë²ÎÊı
-  * @retval     NULL  ÎŞ·µ»ØÖµ
+  * @brief      ä¾›å¼¹æ§åˆ¶ï¼šé‡ç½®å•æ¬¡å°„å‡»çŠ¶æ€çš„æ ‡å¿—ä½
+  * @param      NULL  æ— è¾“å…¥å‚æ•°
+  * @retval     NULL  æ— è¿”å›å€¼
   */
 void Shooter_SingleShootReset() {
     Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
@@ -435,9 +435,9 @@ void Shooter_SingleShootReset() {
 
 
 /**
-  * @brief      ¹©µ¯µç»ú×¼±¸
-  * @param      NULL  ÎŞÊäÈë²ÎÊı
-  * @retval     NULL  ÎŞ·µ»ØÖµ
+  * @brief      ä¾›å¼¹ç”µæœºå‡†å¤‡
+  * @param      NULL  æ— è¾“å…¥å‚æ•°
+  * @retval     NULL  æ— è¿”å›å€¼
   */
 void Shooter_FeederReady()
 {
@@ -451,9 +451,9 @@ void Shooter_FeederReady()
 
 
 /**
-  * @brief      ¹©µ¯¿ØÖÆ
-  * @param      NULL  ÎŞÊäÈë²ÎÊı
-  * @retval     NULL  ÎŞ·µ»ØÖµ
+  * @brief      ä¾›å¼¹æ§åˆ¶
+  * @param      NULL  æ— è¾“å…¥å‚æ•°
+  * @retval     NULL  æ— è¿”å›å€¼
   */
 void Shooter_FeederControl() {
     Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
@@ -469,8 +469,8 @@ void Shooter_FeederControl() {
 					switch	(shooter->feeder_state){
 						case Feeder_Nomal:
 								current_pid_num = 2;
-								Shooter_SingleShootReset();		//ÖØÖÃ±êÖ¾Î»
-								Shooter_FeederReady();				//±¾º¯ÊıÓÃÓÚ½â¾öÀï³ÌÀÛ¼ÆBUG
+								Shooter_SingleShootReset();		//é‡ç½®æ ‡å¿—ä½
+								Shooter_FeederReady();				//æœ¬å‡½æ•°ç”¨äºè§£å†³é‡Œç¨‹ç´¯è®¡BUG
 								break;
 //						case Feeder_Add:
 //								current_pid_num = 1;
@@ -481,7 +481,7 @@ void Shooter_FeederControl() {
 //								Shooter_SetFeederSpeed(-10);
 //								break;
 						default:
-								Shooter_FeederReady();				//±¾º¯ÊıÓÃÓÚ½â¾öÀï³ÌÀÛ¼ÆBUG
+								Shooter_FeederReady();				//æœ¬å‡½æ•°ç”¨äºè§£å†³é‡Œç¨‹ç´¯è®¡BUG
 								break;
 					}
 					break;
@@ -502,10 +502,10 @@ void Shooter_FeederControl() {
 			PID_SetPIDRef(&shooter->feedAngPID, Motor_FeedMotor.encoder.consequent_angle);
 		}
 		feed_update_time = Motor_FeedMotor.last_update_time;
-		// ¸ù¾İµ±Ç° PID Ä£Ê½½øĞĞ PID ¼ÆËãºÍÊä³ö
+		// æ ¹æ®å½“å‰ PID æ¨¡å¼è¿›è¡Œ PID è®¡ç®—å’Œè¾“å‡º
     if (current_pid_num == 1) {
 			Motor_SetMotorOutput(&Motor_FeedMotor, 0);
-        //PID_ClearPID(&shooter->feedAngPID);// ½«½Ç¶È»·PID²ÎÊıÖØÖÃ
+        //PID_ClearPID(&shooter->feedAngPID);// å°†è§’åº¦ç¯PIDå‚æ•°é‡ç½®
 //        PID_SetPIDRef(&shooter->feedSpdPID, shooter->shoot_speed.feeder_shoot_speed);
 //        PID_SetPIDFdb(&shooter->feedSpdPID, Motor_FeedMotor.encoder.speed);
 //        PID_CalcPID(&shooter->feedSpdPID, &shooter->feedSpdPIDParam);
@@ -532,7 +532,7 @@ void Shooter_ShooterMotorOutput() {
     if (shooter->shooter_control == 1) {
         Motor_SendMotorGroupOutput(&Motor_ShootMotors);
 
-//				Motor_feed_Shoot_MotorGroupOutput(&Motor_PitchMotors);//¹©µ¯µç»úµÄ¿ØÖÆ·ÅÔÚ´Ë´¦ÓĞBUG£¬ÒÆ¶¯µ½ÔÆÌ¨µÄ¿ØÖÆÏß³Ì
+//				Motor_feed_Shoot_MotorGroupOutput(&Motor_PitchMotors);//ä¾›å¼¹ç”µæœºçš„æ§åˆ¶æ”¾åœ¨æ­¤å¤„æœ‰BUGï¼Œç§»åŠ¨åˆ°äº‘å°çš„æ§åˆ¶çº¿ç¨‹
 				
     }
 }
