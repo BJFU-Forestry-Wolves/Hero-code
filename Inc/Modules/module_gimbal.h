@@ -36,10 +36,10 @@ typedef struct {
 } GimbalPitch_GimbalPitchTypeDef;
 
 typedef enum{
-		Offset_Nomal							=	0,			//²»Ö´ĞĞÈÎºÎ²Ù×÷
+		Offset_Nomal							=	0,			//ä¸æ‰§è¡Œä»»ä½•æ“ä½œ
 		Offset_Add								= 1,			
 		Offset_Back								=	2
-}	Yaw_GimbalYawOffsetTypeDef;			//¹©µ¯µç»úÁ¬Ğø¹©µ¯/ÍËµ¯×´Ì¬
+}	Yaw_GimbalYawOffsetTypeDef;			//ä¾›å¼¹ç”µæœºè¿ç»­ä¾›å¼¹/é€€å¼¹çŠ¶æ€
 
 typedef struct {
     float yaw_ref;                                  // Gimbal Yaw angle target value 

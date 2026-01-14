@@ -42,19 +42,19 @@ typedef enum {
 } WheelLeg_ChassisModeEnum;
 
 typedef struct {
-    Protocol_CommStateEnum state;           // Í¨ĞÅ×´Ì¬
-    uint32_t last_update_time;              // ×îºó¸üĞÂÊ±¼ä
+    Protocol_CommStateEnum state;           // é€šä¿¡çŠ¶æ€
+    uint32_t last_update_time;              // æœ€åæ›´æ–°æ—¶é—´
 
-    float leg_len;                          // Êı¾İ³¤¶È
-    float dx;                               // Î»ÒÆ²îÖµ
-    float yaw_ref;                          // Æ«º½½Ç²Î¿¼Öµ
+    float leg_len;                          // æ•°æ®é•¿åº¦
+    float dx;                               // ä½ç§»å·®å€¼
+    float yaw_ref;                          // åèˆªè§’å‚è€ƒå€¼
 
-    uint8_t yaw_control;                    // yaw¿ØÖÆ±êÖ¾
-    uint8_t yaw_output;                     // yawÊä³ö±êÖ¾
-    WheelLeg_BalanceModeEnum bal_mode;      // Æ½ºâÄ£Ê½
-    WheelLeg_ChassisModeEnum cha_mode;      // µ×ÅÌÄ£Ê½
+    uint8_t yaw_control;                    // yawæ§åˆ¶æ ‡å¿—
+    uint8_t yaw_output;                     // yawè¾“å‡ºæ ‡å¿—
+    WheelLeg_BalanceModeEnum bal_mode;      // å¹³è¡¡æ¨¡å¼
+    WheelLeg_ChassisModeEnum cha_mode;      // åº•ç›˜æ¨¡å¼
 
-    WheelLeg_BalanceModeEnum bal_real_mode; // Êµ¼ÊÆ½ºâÄ£Ê½
+    WheelLeg_BalanceModeEnum bal_real_mode; // å®é™…å¹³è¡¡æ¨¡å¼
 } Protocol_DataTypeDef;
 
 
