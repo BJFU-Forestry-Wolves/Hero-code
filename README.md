@@ -1,4 +1,5 @@
-﻿
+# Hero-robot 固件（北京林业大学 森林狼战队） 🚀
+
 **简要说明**
 
 这是英雄机器人（Hero）基于 STM32F4 的固件代码仓库，使用 STM32 HAL 驱动与 FreeRTOS 做基础任务调度，项目以 Keil MDK (UVision) 为主要开发/构建环境。
@@ -7,10 +8,10 @@
 
 ## 目录（快速导航）
 - 项目概览
-- 构建与调试指南 
-- 项目结构与关键文件 
-- 常见问题与排查 
-- 贡献说明与许可证 
+- 构建与调试指南 🔧
+- 项目结构与关键文件 📁
+- 常见问题与排查 💡
+- 贡献说明与许可证 ✅
 
 ---
 
@@ -20,15 +21,17 @@
 - 操作系统：FreeRTOS（配置文件：`Inc/FreeRTOSConfig.h`）
 - 构建系统：Keil MDK 项目文件位于 `MDK-ARM/Hero.uvprojx` 和 `MDK-ARM/Hero.uvoptx`
 
->  注意：原始仓库提示使用 CV6 编译器时需注意与 FreeRTOS 的兼容性，请在构建前确认你所用的 Keil 编译器版本与项目配置兼容，并检查 `FreeRTOSConfig.h` 中的配置项。
+> ⚠️ 注意：原始仓库提示“使用 CV6 编译器时需注意与 FreeRTOS 的兼容性”，请在构建前确认你所用的 Keil 编译器版本与项目配置兼容，并检查 `FreeRTOSConfig.h` 中的配置项。
 
 ---
 
 ## 构建与调试（快速指南）
 1. 克隆仓库并进入目录：
 
-git clone <仓库地址>
+```bash
+git clone https://github.com/BJFU-Forestry-Wolves/Hero-code.git
 cd Hero-code
+```
 
 2. 打开 Keil MDK：
    - 打开 `MDK-ARM/Hero.uvprojx`，选择合适的目标（Debug/Release）与编译器工具链，点击 Build。
@@ -38,10 +41,12 @@ cd Hero-code
 
 4. 清理已被跟踪的构建产物（如果仓库中已有编译产物被提交过）：
 
+```bash
 # 小心使用：此命令会从 git 索引中移除所有被忽略的文件（但保留在本地）
 git rm -r --cached .
 git add .
 git commit -m "chore: remove build artifacts from tracking"
+```
 
 ---
 
@@ -82,7 +87,10 @@ git commit -m "chore: remove build artifacts from tracking"
 ## 许可证 & 联系方式
 - 本仓库未在根目录显示明确许可证文件（如果需要，请添加 `LICENSE`）。
 - 如果你是本团队成员或需要帮助，请在仓库 Issues 中提交问题或联系项目维护者。
+- 联系邮箱：leexian7137@outlook.com
+
+**Copyright © 2025 Jees996 (Leexian) @ BJFU Forestry Wolves. All Rights Reserved.**
 
 ---
 
-> 如果你需要，我可以把这个 README 翻译成英文版、为 README 添加快速安装/调试视频截图，或根据你的需要把其中的某些部分（例如：构建脚本、CI 配置）进一步完善。
+
