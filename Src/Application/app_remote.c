@@ -27,21 +27,21 @@ Math_SlopeParamTypeDef Remote_ChassisFBSlope;
 
 
 /**
-  * @brief          Ò£¿ØÈÎÎñ
+  * @brief          é¥æ§ä»»åŠ¡
   * @param          NULL
   * @retval         NULL
   */
 void Remote_Task(void const * argument) {
 
     forever {
-        Remote_ControlCom(); 						// Ö´ĞĞÒ£¿Ø¿ØÖÆÍ¨ĞÅ²Ù×÷
-        osDelay(REMOTE_TASK_PERIOD); 		// ÑÓÊ±£¬µÈ´ıÏÂÒ»¸öÈÎÎñÖÜÆÚ
+        Remote_ControlCom(); 						// æ‰§è¡Œé¥æ§æ§åˆ¶é€šä¿¡æ“ä½œ
+        osDelay(REMOTE_TASK_PERIOD); 		// å»¶æ—¶ï¼Œç­‰å¾…ä¸‹ä¸€ä¸ªä»»åŠ¡å‘¨æœŸ
     }
 }
 
 
 /**
-  * @brief      Ò£¿ØÆ÷¿ØÖÆ³õÊ¼»¯
+  * @brief      é¥æ§å™¨æ§åˆ¶åˆå§‹åŒ–
   * @param      NULL
   * @retval     NULL
   */
@@ -63,31 +63,31 @@ Remote_RemoteControlTypeDef* Remote_GetControlDataPtr() {
 
 
 /**
-* @brief      ´¦ÀíÒ£¿ØÃüÁî
+* @brief      å¤„ç†é¥æ§å‘½ä»¤
 * @param      NULL
 * @retval     NULL
 */
 void Remote_ControlCom() {
-		// »ñÈ¡Ò£¿ØÆ÷µÄ¿ØÖÆÊı¾İÖ¸Õë
+		// è·å–é¥æ§å™¨çš„æ§åˆ¶æ•°æ®æŒ‡é’ˆ
     Remote_RemoteControlTypeDef *control_data = Remote_GetControlDataPtr();
 		Remote_RemoteDataTypeDef *data = Remote_GetRemoteDataPtr();
 	
-    control_data->pending = 1;// ±ê¼ÇÒ£¿ØÆ÷¿ØÖÆÃüÁîÕıÔÚ´¦ÀíÖĞ
+    control_data->pending = 1;// æ ‡è®°é¥æ§å™¨æ§åˆ¶å‘½ä»¤æ­£åœ¨å¤„ç†ä¸­
 
-    // ¸ù¾İ×ó²à¿ª¹ØµÄÎ»ÖÃÑ¡ÔñÏàÓ¦µÄ¿ØÖÆÄ£Ê½
+    // æ ¹æ®å·¦ä¾§å¼€å…³çš„ä½ç½®é€‰æ‹©ç›¸åº”çš„æ§åˆ¶æ¨¡å¼
     switch (data->remote.s[0]) {
         case Remote_SWITCH_UP: {
-            // ×ó²à¿ª¹ØÏòÉÏÊ±½øÈëÆÕÍ¨Ä£Ê½
+            // å·¦ä¾§å¼€å…³å‘ä¸Šæ—¶è¿›å…¥æ™®é€šæ¨¡å¼
             Remote_RemoteProcess();
             break;
         }
         case Remote_SWITCH_MIDDLE: {
-            // ×ó²à¿ª¹ØÖĞ¼äÊ±½øÈëÉä»÷Ä£Ê½
+            // å·¦ä¾§å¼€å…³ä¸­é—´æ—¶è¿›å…¥å°„å‡»æ¨¡å¼
             Remote_RemoteShooterModeSet();
             break;
         }
         case Remote_SWITCH_DOWN: {
-            // ×ó²à¿ª¹ØÏòÏÂÊ±½øÈë¼üÊóÄ£Ê½
+            // å·¦ä¾§å¼€å…³å‘ä¸‹æ—¶è¿›å…¥é”®é¼ æ¨¡å¼
             Remote_KeyMouseProcess();
             Remote_MouseShooterModeSet();
 						shooter_control();
@@ -97,7 +97,7 @@ void Remote_ControlCom() {
             break;
     }
 
-    control_data->pending = 0;// ÈÎÎñ´¦ÀíÍê³É£¬Çå³ı±ê¼Ç
+    control_data->pending = 0;// ä»»åŠ¡å¤„ç†å®Œæˆï¼Œæ¸…é™¤æ ‡è®°
 }
 
 
@@ -107,12 +107,12 @@ void shooter_control()
 //	Shoot_StatusTypeDef* shooter = Shooter_GetShooterControlPtr();
 	   switch (data->remote.s[1]) {
         case Remote_SWITCH_UP: {
-            // ×ó²à¿ª¹ØÏòÉÏÊ±½øÈëÆÕÍ¨Ä£Ê½
+            // å·¦ä¾§å¼€å…³å‘ä¸Šæ—¶è¿›å…¥æ™®é€šæ¨¡å¼
             
             break;
         }
         case Remote_SWITCH_MIDDLE: {
-            // ×ó²à¿ª¹ØÖĞ¼äÊ±½øÈëÉä»÷Ä£Ê½
+            // å·¦ä¾§å¼€å…³ä¸­é—´æ—¶è¿›å…¥å°„å‡»æ¨¡å¼
             Shooter_ChangeShooterMode(Shoot_FAST);
             break;
         }
@@ -130,38 +130,38 @@ void shooter_control()
 
 
 /**
-* @brief      Êó±êÉä»÷Ä£Ê½ÉèÖÃ
-* @details    ¸ù¾İÊó±ê×ó¼üµÄ´¥·¢×´Ì¬¿ØÖÆ¹©µ¯Ä£Ê½£¬ÊµÏÖµ¥»÷/Á¬·¢¹¦ÄÜ
-*             °üº¬Ä¦²ÁÂÖ×ªËÙ°²È«¼ì²é£¬·ÀÖ¹µÍËÙ·¢Éä
+* @brief      é¼ æ ‡å°„å‡»æ¨¡å¼è®¾ç½®
+* @details    æ ¹æ®é¼ æ ‡å·¦é”®çš„è§¦å‘çŠ¶æ€æ§åˆ¶ä¾›å¼¹æ¨¡å¼ï¼Œå®ç°å•å‡»/è¿å‘åŠŸèƒ½
+*             åŒ…å«æ‘©æ“¦è½®è½¬é€Ÿå®‰å…¨æ£€æŸ¥ï¼Œé˜²æ­¢ä½é€Ÿå‘å°„
 * @param      NULL
 * @retval     NULL
 */
 void Remote_MouseShooterModeSet() {
-    // »ñÈ¡Êı¾İÖ¸Õë
-    Remote_RemoteDataTypeDef *data = Remote_GetRemoteDataPtr();  // Ò£¿ØÆ÷Ô­Ê¼Êı¾İ
-    Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr(); // Éä»÷ÏµÍ³×´Ì¬
+    // è·å–æ•°æ®æŒ‡é’ˆ
+    Remote_RemoteDataTypeDef *data = Remote_GetRemoteDataPtr();  // é¥æ§å™¨åŸå§‹æ•°æ®
+    Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr(); // å°„å‡»ç³»ç»ŸçŠ¶æ€
 
-    /*---------------- Ä¦²ÁÂÖ°²È«¼ì²é ----------------*/
+    /*---------------- æ‘©æ“¦è½®å®‰å…¨æ£€æŸ¥ ----------------*/
   
-    // µ±Ç°ÉúĞ§µÄ°²È«¼ì²é£ºµ±×óÓÒÄ¦²ÁÂÖ×ªËÙ¾ùµÍÓÚ30Ê±Í£Ö¹¹©µ¯
+    // å½“å‰ç”Ÿæ•ˆçš„å®‰å…¨æ£€æŸ¥ï¼šå½“å·¦å³æ‘©æ“¦è½®è½¬é€Ÿå‡ä½äº30æ—¶åœæ­¢ä¾›å¼¹
     if ((fabs(Motor_ShootLeftMotor.encoder.speed) <= 30) || 
         (fabs(Motor_ShootRightMotor.encoder.speed) <= 30)) 
     {
-        Shooter_ChangeFeederMode(Feeder_NULL);  // Í£Ö¹¹©µ¯
-        return;  // Ö±½Ó·µ»Ø²»Ö´ĞĞºóĞøÂß¼­
+        Shooter_ChangeFeederMode(Feeder_NULL);  // åœæ­¢ä¾›å¼¹
+        return;  // ç›´æ¥è¿”å›ä¸æ‰§è¡Œåç»­é€»è¾‘
     }
 
-    /*---------------- Êó±ê°´¼ü×´Ì¬´¦Àí ----------------*/
-    static int count_mouse_L = 0;  // ¾²Ì¬¼ÆÊıÆ÷£¬¼ÇÂ¼×ó¼ü³ÖĞø°´ÏÂÖ¡Êı
-		static uint8_t last_mouse_state = 0;  // ÉÏ´ÎÊó±ê×´Ì¬ 0:ÊÍ·Å 1:°´ÏÂ
+    /*---------------- é¼ æ ‡æŒ‰é”®çŠ¶æ€å¤„ç† ----------------*/
+    static int count_mouse_L = 0;  // é™æ€è®¡æ•°å™¨ï¼Œè®°å½•å·¦é”®æŒç»­æŒ‰ä¸‹å¸§æ•°
+		static uint8_t last_mouse_state = 0;  // ä¸Šæ¬¡é¼ æ ‡çŠ¶æ€ 0:é‡Šæ”¾ 1:æŒ‰ä¸‹
 
-		// ¼ì²âÉÏÉıÑØ£ºµ±Ç°°´ÏÂÇÒÉÏ´ÎÎ´°´ÏÂ
+		// æ£€æµ‹ä¸Šå‡æ²¿ï¼šå½“å‰æŒ‰ä¸‹ä¸”ä¸Šæ¬¡æœªæŒ‰ä¸‹
 		if (data->mouse.l == 1 && last_mouse_state == 0) 
 		{
-				// Ö´ĞĞµ¥·¢Éä»÷Âß¼­
+				// æ‰§è¡Œå•å‘å°„å‡»é€»è¾‘
 				Shooter_FeederReady();
-				Shooter_SingleShootReset();         // ÖØÖÃµ¥·¢×´Ì¬»ú
-				Shooter_ChangeFeederMode(Feeder_SINGLE); // ´¥·¢µ¥·¢Ä£Ê½
+				Shooter_SingleShootReset();         // é‡ç½®å•å‘çŠ¶æ€æœº
+				Shooter_ChangeFeederMode(Feeder_SINGLE); // è§¦å‘å•å‘æ¨¡å¼
 			
 		}
 		
@@ -170,7 +170,7 @@ void Remote_MouseShooterModeSet() {
 }
 
 /**
-* @brief      Ò£¿ØÆ÷Éä»÷
+* @brief      é¥æ§å™¨å°„å‡»
 * @param      NULL
 * @retval     NULL
 */
@@ -179,23 +179,23 @@ void Remote_RemoteShooterModeSet() {
 		Remote_RemoteDataTypeDef *data = Remote_GetRemoteDataPtr();
 		Shoot_StatusTypeDef* shooter = Shooter_GetShooterControlPtr();
 
-		// ¸ù¾İÓÒ²à¿ª¹ØµÄÎ»ÖÃÑ¡ÔñÉä»÷Ä£Ê½
+		// æ ¹æ®å³ä¾§å¼€å…³çš„ä½ç½®é€‰æ‹©å°„å‡»æ¨¡å¼
     switch (data->remote.s[1]) {
         case Remote_SWITCH_UP: {
-            /*	ÓÒ²à¿ª¹ØÏòÉÏÎªÍ£Ö¹Éä»÷Ä£Ê½	*/
+            /*	å³ä¾§å¼€å…³å‘ä¸Šä¸ºåœæ­¢å°„å‡»æ¨¡å¼	*/
             Shooter_ChangeShooterMode(Shoot_NULL);
             Shooter_ChangeFeederMode(Feeder_NULL);
             break;
         }
         case Remote_SWITCH_MIDDLE: {
-            /*	ÓÒ²à¿ª¹ØÖĞ¼äÊ±½øÈë×¼±¸Éä»÷Ä£Ê½	*/
+            /*	å³ä¾§å¼€å…³ä¸­é—´æ—¶è¿›å…¥å‡†å¤‡å°„å‡»æ¨¡å¼	*/
 						Remote_FeedStateJudge();
             Shooter_ChangeShooterMode(Shoot_FAST);
             Shooter_ChangeFeederMode(Feeder_READY);
             break;
         }
         case Remote_SWITCH_DOWN: {
-            /*	ÓÒ²à¿ª¹ØÏòÏÂ£¬½øÈëµ¥·¢Éä»÷Ä£Ê½	*/
+            /*	å³ä¾§å¼€å…³å‘ä¸‹ï¼Œè¿›å…¥å•å‘å°„å‡»æ¨¡å¼	*/
             Shooter_ChangeShooterMode(Shoot_FAST);
             Shooter_ChangeFeederMode(Feeder_SINGLE);
 
@@ -226,37 +226,37 @@ void Remote_RemoteShooterModeSet() {
 
 
 /**
-* @brief      Ò£¿ØÆ÷¿ØÖÆÁ÷³Ì
+* @brief      é¥æ§å™¨æ§åˆ¶æµç¨‹
 * @param      NULL
 * @retval     NULL
 */
 void Remote_RemoteProcess() {
-    // »ñÈ¡Ò£×´Ì¬,Êı¾İÖ¸Õë
+    // è·å–é¥çŠ¶æ€,æ•°æ®æŒ‡é’ˆ
     Protocol_DataTypeDef *buscomm = Protocol_GetBusDataPtr();
     Remote_RemoteDataTypeDef *data = Remote_GetRemoteDataPtr();
 
-    // »ñÈ¡ÔÆÌ¨¸©ÑöºÍÆ«º½µÄ¿ØÖÆ½á¹¹ÌåÖ¸Õë
+    // è·å–äº‘å°ä¿¯ä»°å’Œåèˆªçš„æ§åˆ¶ç»“æ„ä½“æŒ‡é’ˆ
     GimbalPitch_GimbalPitchTypeDef *gimbalpitch = GimbalPitch_GetGimbalPitchPtr();
     GimbalYaw_GimbalYawTypeDef *gimbalyaw = GimbalYaw_GetGimbalYawPtr();
     
-    // ³õÊ¼»¯ÔÆÌ¨¸©ÑöºÍÆ«º½µÄÊä³ö×´Ì¬Îª0
+    // åˆå§‹åŒ–äº‘å°ä¿¯ä»°å’Œåèˆªçš„è¾“å‡ºçŠ¶æ€ä¸º0
     gimbalpitch->output_state = 0;
     gimbalyaw->output_state = 0;
 
-    // ¸ù¾İÓÒ²à¿ª¹ØµÄÎ»ÖÃÑ¡ÔñÏàÓ¦µÄ¿ØÖÆÄ£Ê½
+    // æ ¹æ®å³ä¾§å¼€å…³çš„ä½ç½®é€‰æ‹©ç›¸åº”çš„æ§åˆ¶æ¨¡å¼
     switch (data->remote.s[1]) {
         case Remote_SWITCH_UP: {
-            // ÓÒ²à¿ª¹ØÏòÉÏÊ±ÔÆÌ¨ºÍµ×ÅÌ¶¼²»Êä³ö
+            // å³ä¾§å¼€å…³å‘ä¸Šæ—¶äº‘å°å’Œåº•ç›˜éƒ½ä¸è¾“å‡º
             gimbalpitch->output_state = 0;
             gimbalyaw->output_state = 0;
-            Chassis_SetChassisMode(Chassis_NULL);			//ÉèÖÃµ×ÅÌÄ£Ê½ÎªÏÂµç
-						Chassis_SetChassisRef(NULL,NULL,NULL);		//µ×ÅÌËÙ¶ÈÉèÖÃÎª0
+            Chassis_SetChassisMode(Chassis_NULL);			//è®¾ç½®åº•ç›˜æ¨¡å¼ä¸ºä¸‹ç”µ
+						Chassis_SetChassisRef(NULL,NULL,NULL);		//åº•ç›˜é€Ÿåº¦è®¾ç½®ä¸º0
 					
-						Shooter_ChangeShooterMode(Shoot_NULL);		//ÔÆÌ¨Ä¦²ÁÂÖÏÂµç
+						Shooter_ChangeShooterMode(Shoot_NULL);		//äº‘å°æ‘©æ“¦è½®ä¸‹ç”µ
             break;
         }
         case Remote_SWITCH_MIDDLE: {
-            // ÓÒ²à¿ª¹ØÖĞ¼äÊ±ÔÆÌ¨ºÍµ×ÅÌ¸úËæÒ£¿ØÆ÷¿ØÖÆ
+            // å³ä¾§å¼€å…³ä¸­é—´æ—¶äº‘å°å’Œåº•ç›˜è·Ÿéšé¥æ§å™¨æ§åˆ¶
             gimbalpitch->output_state = 1;
             gimbalyaw->output_state = 1;
 						Chassis_Follow();
@@ -267,7 +267,7 @@ void Remote_RemoteProcess() {
             break;
         }
         case Remote_SWITCH_DOWN: {
-            // ÓÒ²à¿ª¹ØÏòÏÂÊ±½øÈëĞ¡ÍÓÂİÄ£Ê½
+            // å³ä¾§å¼€å…³å‘ä¸‹æ—¶è¿›å…¥å°é™€èºæ¨¡å¼
             gimbalpitch->output_state = 1;
             gimbalyaw->output_state = 1;
             Chassis_SetChassisYawAngle(Motor_YawMotor.encoder.limited_angle, CHASSIS_YAW_ANGLE_OFFSET);
@@ -279,7 +279,7 @@ void Remote_RemoteProcess() {
             break;
     }
     
-    // ¼ÆËã²¢ÉèÖÃÔÆÌ¨µÄÆ«º½²Î¿¼Öµ£¬Èç¹ûÔÆÌ¨´¦ÓÚÏÂµç×´Ì¬Ôò²»¸ü¸ÄÆäÆÚ´ıÖµ
+    // è®¡ç®—å¹¶è®¾ç½®äº‘å°çš„åèˆªå‚è€ƒå€¼ï¼Œå¦‚æœäº‘å°å¤„äºä¸‹ç”µçŠ¶æ€åˆ™ä¸æ›´æ”¹å…¶æœŸå¾…å€¼
 		if (gimbalyaw->output_state != 0)
 		{
 			buscomm->yaw_ref += Gimbal_LimitYaw((float)data->remote.ch[2] * -Const_WHEELLEG_REMOTE_YAW_GAIN 
@@ -288,7 +288,7 @@ void Remote_RemoteProcess() {
 		}
 
     
-    // ¼ÆËã²¢ÉèÖÃÔÆÌ¨µÄ¸©Ñö²Î¿¼Öµ
+    // è®¡ç®—å¹¶è®¾ç½®äº‘å°çš„ä¿¯ä»°å‚è€ƒå€¼
 		if (gimbalpitch->output_state != 0)
 		{
 			float pitch_ref;
@@ -299,76 +299,76 @@ void Remote_RemoteProcess() {
 }
 
 /**
-* @brief      ¼üÊó¿ØÖÆ´¦Àíº¯Êı
-* @details    ´¦ÀíÀ´×ÔÒ£¿ØÆ÷µÄ°´¼üºÍÊó±êÊäÈë£¬¿ØÖÆµ×ÅÌÔË¶¯¡¢ÔÆÌ¨×ª¶¯¡¢Éä»÷ÏµÍ³µÈ
+* @brief      é”®é¼ æ§åˆ¶å¤„ç†å‡½æ•°
+* @details    å¤„ç†æ¥è‡ªé¥æ§å™¨çš„æŒ‰é”®å’Œé¼ æ ‡è¾“å…¥ï¼Œæ§åˆ¶åº•ç›˜è¿åŠ¨ã€äº‘å°è½¬åŠ¨ã€å°„å‡»ç³»ç»Ÿç­‰
 * @param      NULL
 * @retval     NULL
 */
 
 
 void Remote_KeyMouseProcess() { 
-    // »ñÈ¡¸÷Ä£¿éÊı¾İÖ¸Õë
-    Remote_RemoteDataTypeDef *data = Remote_GetRemoteDataPtr();        					// Ò£¿ØÆ÷Ô­Ê¼Êı¾İ
-    Remote_RemoteControlTypeDef *control_data = Remote_GetControlDataPtr(); 		// ¿ØÖÆÊı¾İ½á¹¹
-    Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();     					// Éä»÷ÏµÍ³×´Ì¬
-    GimbalPitch_GimbalPitchTypeDef *gimbal = GimbalPitch_GetGimbalPitchPtr(); 	// ÔÆÌ¨¸©ÑöÊı¾İ
-    Protocol_DataTypeDef *buscomm = Protocol_GetBusDataPtr();          					// ×ÜÏßÍ¨ĞÅÊı¾İ
+    // è·å–å„æ¨¡å—æ•°æ®æŒ‡é’ˆ
+    Remote_RemoteDataTypeDef *data = Remote_GetRemoteDataPtr();        					// é¥æ§å™¨åŸå§‹æ•°æ®
+    Remote_RemoteControlTypeDef *control_data = Remote_GetControlDataPtr(); 		// æ§åˆ¶æ•°æ®ç»“æ„
+    Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();     					// å°„å‡»ç³»ç»ŸçŠ¶æ€
+    GimbalPitch_GimbalPitchTypeDef *gimbal = GimbalPitch_GetGimbalPitchPtr(); 	// äº‘å°ä¿¯ä»°æ•°æ®
+    Protocol_DataTypeDef *buscomm = Protocol_GetBusDataPtr();          					// æ€»çº¿é€šä¿¡æ•°æ®
 
-    /*----------------------- µ×ÅÌ¿ØÖÆ -----------------------*/
-    static float chassis_vx;  // µ×ÅÌXÖáËÙ¶È£¨Ç°ºó·½Ïò£©
-    static float chassis_vy;  // µ×ÅÌYÖáËÙ¶È£¨×óÓÒ·½Ïò£©
+    /*----------------------- åº•ç›˜æ§åˆ¶ -----------------------*/
+    static float chassis_vx;  // åº•ç›˜Xè½´é€Ÿåº¦ï¼ˆå‰åæ–¹å‘ï¼‰
+    static float chassis_vy;  // åº•ç›˜Yè½´é€Ÿåº¦ï¼ˆå·¦å³æ–¹å‘ï¼‰
     static float chassis_wz;
 	
-    // ×óÓÒÆ½ÒÆ¹Ì¶¨200£¨A/D¼ü¿ØÖÆ£©//
+    // å·¦å³å¹³ç§»å›ºå®š200ï¼ˆA/Dé”®æ§åˆ¶ï¼‰//
     float right_speed = 250.0f;    // 
 		float right_speed_step = 13.0f;
-    if(data->key.a == 1) {         // A¼ü×óÒÆ
+    if(data->key.a == 1) {         // Aé”®å·¦ç§»
         chassis_vy -= right_speed_step;
 				if(chassis_vy <= -right_speed) chassis_vy = - right_speed;
-    } else if(data->key.d == 1) {  // D¼üÓÒÒÆ
+    } else if(data->key.d == 1) {  // Dé”®å³ç§»
 				chassis_vy += right_speed_step;
 				if(chassis_vy >= right_speed_step) chassis_vy = right_speed;
-    } else {                       // ÎŞ²Ù×÷
+    } else {                       // æ— æ“ä½œ
         chassis_vy = 0.0f;
     }
 
-    // Ç°ºóÒÆ¶¯¸ù¾İShift±ä»¯£¨¼ÙÉèW/S¼ü¿ØÖÆchassis_vx£©//
-    float front_speed = 300.0f;    // »ù´¡ËÙ¶È300£¨¸ù¾İĞèÇóµ÷Õû£©
+    // å‰åç§»åŠ¨æ ¹æ®Shiftå˜åŒ–ï¼ˆå‡è®¾W/Sé”®æ§åˆ¶chassis_vxï¼‰//
+    float front_speed = 300.0f;    // åŸºç¡€é€Ÿåº¦300ï¼ˆæ ¹æ®éœ€æ±‚è°ƒæ•´ï¼‰
 		float front_speed_step = 10.0f;
 
-    if(data->key.w == 1) {         // W¼üÇ°ÒÆ
+    if(data->key.w == 1) {         // Wé”®å‰ç§»
         chassis_vx += front_speed_step;
 				if(chassis_vx >= front_speed) chassis_vx = front_speed;
-    } else if(data->key.s == 1) {  // S¼üºóÒÆ
+    } else if(data->key.s == 1) {  // Sé”®åç§»
 				chassis_vx -= front_speed_step;
 				if(chassis_vx <= -front_speed) chassis_vx = -front_speed;
-    } else {                       // ÎŞ²Ù×÷
+    } else {                       // æ— æ“ä½œ
         chassis_vx = 0.0f;
     }
 		
-    // Shift¼üÇĞ»»µ×ÅÌÄ£Ê½
+    // Shifté”®åˆ‡æ¢åº•ç›˜æ¨¡å¼
     if(data->key.shift == 1) {
-        // XTLÄ£Ê½£¨Ğ¡ÍÓÂİÄ£Ê½£©£º±£³Öµ×ÅÌ³¯Ïò¹Ì¶¨½Ç¶È
+        // XTLæ¨¡å¼ï¼ˆå°é™€èºæ¨¡å¼ï¼‰ï¼šä¿æŒåº•ç›˜æœå‘å›ºå®šè§’åº¦
 				chassis_wz += 8.0f;
 				if(chassis_wz >= CHASSIS_XTL_WZ) chassis_wz = CHASSIS_XTL_WZ;
 				
         Chassis_SetChassisYawAngle(Motor_YawMotor.encoder.limited_angle, CHASSIS_YAW_ANGLE_OFFSET);
         Chassis_SetChassisMode(Chassis_XTL);
-        Chassis_SetChassisRef(chassis_vx, chassis_vy, CHASSIS_XTL_WZ); // ÉèÖÃ¹Ì¶¨Ğı×ªËÙ¶È
+        Chassis_SetChassisRef(chassis_vx, chassis_vy, CHASSIS_XTL_WZ); // è®¾ç½®å›ºå®šæ—‹è½¬é€Ÿåº¦
     } 
 		else if(data->mouse.r != 1)
 		{
-        // ¸úËæÄ£Ê½£ºµ×ÅÌ¸úËæÔÆÌ¨½Ç¶È
+        // è·Ÿéšæ¨¡å¼ï¼šåº•ç›˜è·Ÿéšäº‘å°è§’åº¦
         Chassis_SetChassisMode(Chassis_FOLLOW);
-        // ÉèÖÃµ×ÅÌµÄ²Î¿¼Öµ£¨Ç°ºó¡¢×óÓÒÒÆ¶¯ºÍÆ«º½½Ç¶È£©
+        // è®¾ç½®åº•ç›˜çš„å‚è€ƒå€¼ï¼ˆå‰åã€å·¦å³ç§»åŠ¨å’Œåèˆªè§’åº¦ï¼‰
         float deg = Chassis_ResetYawAngle(Motor_YawMotor.encoder.limited_angle,
                                         CHASSIS_YAW_ANGLE_OFFSET);
         Chassis_SetChassisRef(chassis_vx, chassis_vy, deg);
     }
 		
-		static uint8_t last_key_q_state = 0;  // ÉÏ´ÎÊó±ê×´Ì¬ 0:ÊÍ·Å 1:°´ÏÂ
+		static uint8_t last_key_q_state = 0;  // ä¸Šæ¬¡é¼ æ ‡çŠ¶æ€ 0:é‡Šæ”¾ 1:æŒ‰ä¸‹
 		
-    // Q¸øÓ¢ĞÛYAWÖáÁãµãĞ£×¼
+    // Qç»™è‹±é›„YAWè½´é›¶ç‚¹æ ¡å‡†
     if(data->key.q == 1  &&  last_key_q_state == 0) {
 				GimbalYaw_GimbalYawTypeDef *yaw = GimbalYaw_GetGimbalYawPtr();
 				
@@ -384,76 +384,76 @@ void Remote_KeyMouseProcess() {
 		last_key_q_state = data->key.q;
 		
 
-    /*--------------------- ×Ô¶¯Ãé×¼¿ØÖÆ ---------------------*/
-    float autoaim_yaw;    // ×Ô¶¯Ãé×¼yawÖá²¹³¥
-    float autoaim_pitch;  // ×Ô¶¯Ãé×¼pitchÖá²¹³¥
-    if(data->mouse.r == 1) {  // Êó±êÓÒ¼ü°´ÏÂÊ±ÆôÓÃ×Ô¶¯Ãé×¼
-        // ´ÓÊÓ¾õÊı¾İ»ñÈ¡Ô¤²â½Ç¶È²¢½øĞĞµ¥Î»×ª»»
+    /*--------------------- è‡ªåŠ¨ç„å‡†æ§åˆ¶ ---------------------*/
+    float autoaim_yaw;    // è‡ªåŠ¨ç„å‡†yawè½´è¡¥å¿
+    float autoaim_pitch;  // è‡ªåŠ¨ç„å‡†pitchè½´è¡¥å¿
+    if(data->mouse.r == 1) {  // é¼ æ ‡å³é”®æŒ‰ä¸‹æ—¶å¯ç”¨è‡ªåŠ¨ç„å‡†
+        // ä»è§†è§‰æ•°æ®è·å–é¢„æµ‹è§’åº¦å¹¶è¿›è¡Œå•ä½è½¬æ¢
         autoaim_yaw = (float)visionDataGet.yaw_angle.yaw_predict *0.005f*0.004f;
         autoaim_pitch = (float)visionDataGet.pitch_angle.pitch_predict * 0.01f * 0.002f;
 				
-    } else {                   // Î´ÆôÓÃ×Ô¶¯Ãé×¼
+    } else {                   // æœªå¯ç”¨è‡ªåŠ¨ç„å‡†
         autoaim_yaw = 0.0f;
         autoaim_pitch = 0.0f;
     }
 
-    /*---------------------- ÔÆÌ¨¿ØÖÆ -----------------------*/
+    /*---------------------- äº‘å°æ§åˆ¶ -----------------------*/
     GimbalPitch_GimbalPitchTypeDef *gimbalpitch = GimbalPitch_GetGimbalPitchPtr();
     GimbalYaw_GimbalYawTypeDef *gimbalyaw = GimbalYaw_GetGimbalYawPtr();
-    gimbalpitch->output_state = 1;  // ÆôÓÃÔÆÌ¨¸©ÑöÖáÊä³ö
-    gimbalyaw->output_state = 1;    // ÆôÓÃÔÆÌ¨Æ«º½ÖáÊä³ö
+    gimbalpitch->output_state = 1;  // å¯ç”¨äº‘å°ä¿¯ä»°è½´è¾“å‡º
+    gimbalyaw->output_state = 1;    // å¯ç”¨äº‘å°åèˆªè½´è¾“å‡º
 
-    // ¼ÆËãÆ«º½ÖáÄ¿±ê½Ç¶È£¨Êó±êÒÆ¶¯ + ×Ô¶¯Ãé×¼²¹³¥£©
+    // è®¡ç®—åèˆªè½´ç›®æ ‡è§’åº¦ï¼ˆé¼ æ ‡ç§»åŠ¨ + è‡ªåŠ¨ç„å‡†è¡¥å¿ï¼‰
     buscomm->yaw_ref += Gimbal_LimitYaw(
         (float)data->mouse.x * -MOUSE_YAW_ANGLE_TO_FACT  + autoaim_yaw
     );
     GimbalYaw_SetYawRef(buscomm->yaw_ref);
 
-    // ¼ÆËã¸©ÑöÖáÄ¿±ê½Ç¶È£¨Êó±êÒÆ¶¯ + ×Ô¶¯Ãé×¼²¹³¥£©
+    // è®¡ç®—ä¿¯ä»°è½´ç›®æ ‡è§’åº¦ï¼ˆé¼ æ ‡ç§»åŠ¨ + è‡ªåŠ¨ç„å‡†è¡¥å¿ï¼‰
     float pitch_ref = ((float)data->mouse.y * -MOUSE_PITCH_ANGLE_TO_FACT + autoaim_pitch);
-    GimbalPitch_SetPitchRef(Gimbal_LimitPitch(-pitch_ref));  // ÉèÖÃ¸©Ñö½Ç¶È²¢ÏŞÖÆ·¶Î§
+    GimbalPitch_SetPitchRef(Gimbal_LimitPitch(-pitch_ref));  // è®¾ç½®ä¿¯ä»°è§’åº¦å¹¶é™åˆ¶èŒƒå›´
 
-    /*---------------------- Éä»÷¿ØÖÆ -----------------------*/
-    // F¼üÆô¶¯¸ßËÙÉä»÷Ä£Ê½£¬G¼üÍ£Ö¹Éä»÷
+    /*---------------------- å°„å‡»æ§åˆ¶ -----------------------*/
+    // Fé”®å¯åŠ¨é«˜é€Ÿå°„å‡»æ¨¡å¼ï¼ŒGé”®åœæ­¢å°„å‡»
     if (data->key.f == 1) 
 		{ 
-			Shooter_ChangeShooterMode(Shoot_FAST);		// ¿ªÆôÄ¦²ÁÂÖ	
-			Shooter_ChangeFeederMode(Feeder_READY);		// ÉèÖÃ¹©µ¯µç»ú×´Ì¬
+			Shooter_ChangeShooterMode(Shoot_FAST);		// å¼€å¯æ‘©æ“¦è½®	
+			Shooter_ChangeFeederMode(Feeder_READY);		// è®¾ç½®ä¾›å¼¹ç”µæœºçŠ¶æ€
 		}	
 
     if (data->key.g == 1) 
 		{
-			Shooter_ChangeShooterMode(Shoot_NULL);   // Í£Ö¹Éä»÷
-			Shooter_ChangeFeederMode(Feeder_NULL);		// ÉèÖÃ¹©µ¯µç»ú×´Ì¬
+			Shooter_ChangeShooterMode(Shoot_NULL);   // åœæ­¢å°„å‡»
+			Shooter_ChangeFeederMode(Feeder_NULL);		// è®¾ç½®ä¾›å¼¹ç”µæœºçŠ¶æ€
 		}
 			
 }
 
 /**
- * @brief ¿ØÖÆµ×ÅÌ½øÈë¸úËæÄ£Ê½£¬²¢¸ù¾İÒ£¿ØÆ÷ÊäÈëÉèÖÃµ×ÅÌµÄÔË¶¯²Î¿¼Öµ¡£
+ * @brief æ§åˆ¶åº•ç›˜è¿›å…¥è·Ÿéšæ¨¡å¼ï¼Œå¹¶æ ¹æ®é¥æ§å™¨è¾“å…¥è®¾ç½®åº•ç›˜çš„è¿åŠ¨å‚è€ƒå€¼ã€‚
  * 
- * ±¾º¯ÊıÍ¨¹ı»ñÈ¡Ò£¿ØÆ÷µÄÊäÈëÊı¾İ£¬¼ÆËãÆ«º½½Ç¶È²¢ÉèÖÃµ×ÅÌµÄÔË¶¯²Î¿¼Öµ£¬ 
- * Ê¹µ×ÅÌ°´ÕÕÒ£¿ØÆ÷µÄÖ¸Áî½øĞĞÇ°ºó¡¢×óÓÒÒÆ¶¯ÒÔ¼°µ÷ÕûÆ«º½½Ç¶È¡£
+ * æœ¬å‡½æ•°é€šè¿‡è·å–é¥æ§å™¨çš„è¾“å…¥æ•°æ®ï¼Œè®¡ç®—åèˆªè§’åº¦å¹¶è®¾ç½®åº•ç›˜çš„è¿åŠ¨å‚è€ƒå€¼ï¼Œ 
+ * ä½¿åº•ç›˜æŒ‰ç…§é¥æ§å™¨çš„æŒ‡ä»¤è¿›è¡Œå‰åã€å·¦å³ç§»åŠ¨ä»¥åŠè°ƒæ•´åèˆªè§’åº¦ã€‚
  * 
- * @note Æ«º½½Ç¶ÈµÄ¼ÆËãÊ±»á¿¼ÂÇ¶æ»úµÄµ±Ç°½Ç¶ÈÒÔ¼°Ô¤¶¨µÄÆ«º½½Ç¶È²¹³¥Öµ¡£
- * @note Èç¹ûÆ«º½Öáµç»úµôÏß£¬¿ÉÒÔÊ¹ÓÃÒ£¿ØÆ÷µÄµÚÈıÍ¨µÀ×÷ÎªÌæ´úµÄÆ«º½½Ç¶È²Î¿¼Öµ£¨´Ë²¿·Ö´úÂëÒÑ±»×¢ÊÍµô£©¡£
+ * @note åèˆªè§’åº¦çš„è®¡ç®—æ—¶ä¼šè€ƒè™‘èˆµæœºçš„å½“å‰è§’åº¦ä»¥åŠé¢„å®šçš„åèˆªè§’åº¦è¡¥å¿å€¼ã€‚
+ * @note å¦‚æœåèˆªè½´ç”µæœºæ‰çº¿ï¼Œå¯ä»¥ä½¿ç”¨é¥æ§å™¨çš„ç¬¬ä¸‰é€šé“ä½œä¸ºæ›¿ä»£çš„åèˆªè§’åº¦å‚è€ƒå€¼ï¼ˆæ­¤éƒ¨åˆ†ä»£ç å·²è¢«æ³¨é‡Šæ‰ï¼‰ã€‚
  */
 void Chassis_Follow()
 {
 	    Remote_RemoteDataTypeDef *data = Remote_GetRemoteDataPtr();
 	
 			Chassis_SetChassisMode(Chassis_FOLLOW);
-			// ÉèÖÃµ×ÅÌµÄ²Î¿¼Öµ£¨Ç°ºó¡¢×óÓÒÒÆ¶¯ºÍÆ«º½½Ç¶È£©
+			// è®¾ç½®åº•ç›˜çš„å‚è€ƒå€¼ï¼ˆå‰åã€å·¦å³ç§»åŠ¨å’Œåèˆªè§’åº¦ï¼‰
 			float deg = Chassis_ResetYawAngle(Motor_YawMotor.encoder.limited_angle,
 																				CHASSIS_YAW_ANGLE_OFFSET);
 			Chassis_SetChassisRef((float)data->remote.ch[1], (float)data->remote.ch[0], deg);
 //			Chassis_SetChassisRef((float)data->remote.ch[1], (float)data->remote.ch[0], 
-//																				(float)data->remote.ch[2] * 0.1);//yawÖáµç»úµôÏßÓÃÕâ¸ö
+//																				(float)data->remote.ch[2] * 0.1);//yawè½´ç”µæœºæ‰çº¿ç”¨è¿™ä¸ª
 }
 
 
 /**
-* @brief      ¹©µ¯×´Ì¬ÅĞ¶Ï
+* @brief      ä¾›å¼¹çŠ¶æ€åˆ¤æ–­
 * @param      NULL
 * @retval     NULL
 */
@@ -478,7 +478,7 @@ void Remote_FeedStateJudge()
 
 
 /**
-* @brief      ÔÆÌ¨²¹³¥×´Ì¬
+* @brief      äº‘å°è¡¥å¿çŠ¶æ€
 * @param      NULL
 * @retval     NULL
 */

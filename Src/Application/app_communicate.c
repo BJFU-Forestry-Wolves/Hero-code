@@ -1,4 +1,4 @@
-/*
+﻿/*
  *  Project      : Polaris Robot 
  *  
  *  FilePath     : app_communicate.c

@@ -68,4 +68,8 @@ Thumbs.db
 #   git rm -r --cached . && git add . && git commit -m "Remove build artifacts from tracking"
 # 以确保这些文件从仓库索引中移除但仍保留在本地磁盘上
 
+# Backup directory (local backups created by conversion tool)
+.backup/
+.backup/**
+
 # End of .gitignore
