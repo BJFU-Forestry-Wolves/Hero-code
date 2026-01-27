@@ -49,7 +49,11 @@ JLinkLog.txt
 *.dep
 *.srec
 *.out
+<<<<<<< Updated upstream
 *.lib
+=======
+!Src/*.lib     
+>>>>>>> Stashed changes
 *.a
 
 # 常见构建/输出目录（避免把编译输出夹提交）

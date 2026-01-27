@@ -179,8 +179,8 @@ void MX_FREERTOS_Init(void) {
   Chassis_TaskHanHandle = osThreadCreate(osThread(Chassis_TaskHan), NULL);
 
   /* USER CODE BEGIN RTOS_THREADS */
-  osThreadDef(powerlimitTask, PowerlimitTask, osPriorityRealtime, 0, 128);
-  PowerlimitTaskHandle = osThreadCreate(osThread(powerlimitTask), NULL);
+//  osThreadDef(powerlimitTask, PowerlimitTask, osPriorityRealtime, 0, 128);
+//  PowerlimitTaskHandle = osThreadCreate(osThread(powerlimitTask), NULL);
   /* add threads, ... */
   /* USER CODE END RTOS_THREADS */
 

@@ -59,7 +59,11 @@ const float REMOTE_CHASSIS_VY_GAIN									= -0.5f;
 const float REMOTE_CHASSIS_SEP_WZ_GAIN							= -0.1f;
 const float REMOTE_CHASSIS_FOLLOW_WZ_GAIN						= 8.0f;
 const float REMOTE_CHASSIS_XTL_WZ_GAIN							= 1.0f;
+<<<<<<< Updated upstream
 float CHASSIS_YAW_ANGLE_OFFSET											= 297.64f;					//yaw杞村垵濮嬭,鍙互閫氳繃绋嬪簭璋冩暣
+=======
+float CHASSIS_YAW_ANGLE_OFFSET											= 124.64f;					//yaw轴初始角,可以通过程序调整
+>>>>>>> Stashed changes
 const float CHASSIS_XTL_WZ													= 180.0f;
 
 float Const_PITCH_UMAXANGLE                       = 24.0f;

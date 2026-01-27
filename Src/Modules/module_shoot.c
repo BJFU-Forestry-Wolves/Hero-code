@@ -497,10 +497,17 @@ void Shooter_FeederControl() {
           break;
     }
 		
+		static uint32_t lock_time = 0;
 		if(feed_update_time == Motor_FeedMotor.last_update_time)
 		{
-			PID_SetPIDRef(&shooter->feedAngPID, Motor_FeedMotor.encoder.consequent_angle);
+			lock_time++;
+			if(lock_time >= 500)
+			{
+				PID_SetPIDRef(&shooter->feedAngPID, Motor_FeedMotor.encoder.consequent_angle);
+				lock_time = 0;
+			}
 		}
+		else lock_time = 0;
 		feed_update_time = Motor_FeedMotor.last_update_time;
 		// 根据当前 PID 模式进行 PID 计算和输出
     if (current_pid_num == 1) {
