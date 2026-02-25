@@ -11,8 +11,8 @@ extern "C" {
 #include "periph_referee.h"
 #include "struct_typedef.h"
 #include "app_ins.h"
-#define USART1_MAX_RECV_LEN		400					//×î´ó½ÓÊÕ»º´æ×Ö½ÚÊı
-#define USART1_MAX_SEND_LEN		400					//×î´ó·¢ËÍ»º´æ×Ö½ÚÊı
+#define USART1_MAX_RECV_LEN		400					//æœ€å¤§æ¥æ”¶ç¼“å­˜å­—èŠ‚æ•°
+#define USART1_MAX_SEND_LEN		400					//æœ€å¤§å‘é€ç¼“å­˜å­—èŠ‚æ•°
 
 extern uint8_t  USART1_RX_BUF[USART1_MAX_RECV_LEN];
 extern uint16_t USART1_RX_STA;
@@ -31,66 +31,66 @@ extern uint8_t ChariqotRecognition_data[2][30];
 
 
 typedef struct {
-	uint8_t head;       //Ö¡Í·
-	uint8_t color;      //ÑÕÉ«
-	uint8_t mode;       //Ä£Ê½
-	uint8_t robotID;    //»úÆ÷ÈËID
+	uint8_t head;       //å¸§å¤´
+	uint8_t color;      //é¢œè‰²
+	uint8_t mode;       //æ¨¡å¼
+	uint8_t robotID;    //æœºå™¨äººID
 	
-	union yaw_INS {     //YAWÖáÍÓÂİÒÇÊı¾İ £¨µÍÎ»ÓÅÏÈ·¢ËÍ£©
+	union yaw_INS {     //YAWè½´é™€èºä»ªæ•°æ® ï¼ˆä½ä½ä¼˜å…ˆå‘é€ï¼‰
 		int16_t yaw_gyro;
 		uint8_t yaw_angle_send[2];
 	}yaw_angle;
-	union pitch_INS {   //PITCHÖáÍÓÂİÒÇÊı¾İ £¨µÍÎ»ÓÅÏÈ·¢ËÍ£©
+	union pitch_INS {   //PITCHè½´é™€èºä»ªæ•°æ® ï¼ˆä½ä½ä¼˜å…ˆå‘é€ï¼‰
 		int16_t pitch_gyro;
 		uint8_t pitch_angle_send[2];
 	}pitch_angle;
-	union yaw_Acc {     //YAWÖáÍÓÂİÒÇ¼ÓËÙ¶È£¨µÍÎ»ÓÅÏÈ·¢ËÍ£©
+	union yaw_Acc {     //YAWè½´é™€èºä»ªåŠ é€Ÿåº¦ï¼ˆä½ä½ä¼˜å…ˆå‘é€ï¼‰
 		int16_t yaw_acc;
 		uint8_t yaw_acc_send[2];
 	}yaw_acc_data;
-	union pitch_Acc {   //PITCHÖáÍÓÂİÒÇ¼ÓËÙ¶È £¨µÍÎ»ÓÅÏÈ·¢ËÍ£©
+	union pitch_Acc {   //PITCHè½´é™€èºä»ªåŠ é€Ÿåº¦ ï¼ˆä½ä½ä¼˜å…ˆå‘é€ï¼‰
 		int16_t pitch_acc;
 		uint8_t pitch_acc_send[2];
 	}pitch_acc_data;
 	
-	uint8_t shoot_speed;//×Óµ¯ËÙ¶È
-	uint8_t CRCcode;    //CRCĞ£Ñé 8Ğ£Ñé
-	uint8_t end;        //Î²Ö¡
+	uint8_t shoot_speed;//å­å¼¹é€Ÿåº¦
+	uint8_t CRCcode;    //CRCæ ¡éªŒ 8æ ¡éªŒ
+	uint8_t end;        //å°¾å¸§
 }VisionDataSend_Typedef;
-//ÍÓÂİÒÇÏà¹ØÊı¾İ¾ùÎªfloat£¬ĞèÔ­Ê¼Êı¾İ*100£¬×ª»¯³Éint16_t
+//é™€èºä»ªç›¸å…³æ•°æ®å‡ä¸ºfloatï¼Œéœ€åŸå§‹æ•°æ®*100ï¼Œè½¬åŒ–æˆint16_t
 
-/* ´ÓÊÓ¾õ×é»ñÈ¡µÄĞÅÏ¢ ĞÅÏ¢Ò»¹²14¸ö×Ö·û */
+/* ä»è§†è§‰ç»„è·å–çš„ä¿¡æ¯ ä¿¡æ¯ä¸€å…±14ä¸ªå­—ç¬¦ */
 typedef struct {
-	uint8_t head;              //Í·Ö¡[0]
-	uint8_t detect_signal;     //×°¼×°åÊıÁ¿orÊÇ·ñÊ¶±ğµ½ÄÜÁ¿»ú¹Ø×°¼×°å[1]
-	uint8_t shoot_msg;         //¿ª»ğÃüÁî 0 or 1[2]
-	union yaw_coordinate {     //YAWÖáÔö¼ÓÁ¿£¨µÍÎ»ÓÅÏÈ·¢ËÍ£©[3...4]
+	uint8_t head;              //å¤´å¸§[0]
+	uint8_t detect_signal;     //è£…ç”²æ¿æ•°é‡oræ˜¯å¦è¯†åˆ«åˆ°èƒ½é‡æœºå…³è£…ç”²æ¿[1]
+	uint8_t shoot_msg;         //å¼€ç«å‘½ä»¤ 0 or 1[2]
+	union yaw_coordinate {     //YAWè½´å¢åŠ é‡ï¼ˆä½ä½ä¼˜å…ˆå‘é€ï¼‰[3...4]
 		int16_t yaw_predict;
 		uint8_t yaw_angle_get[2];
 	}yaw_angle;
 	
-	union pitch_coordinate {   //PITCHÖáÔö¼ÓÁ¿£¨µÍÎ»ÓÅÏÈ·¢ËÍ£©[5...6]
+	union pitch_coordinate {   //PITCHè½´å¢åŠ é‡ï¼ˆä½ä½ä¼˜å…ˆå‘é€ï¼‰[5...6]
 		int16_t pitch_predict;
 		uint8_t pitch_angle_get[2];
 	}pitch_angle;
 	
-	union x_predict {          //Ô¤²â×ø±êx £¨µÍÎ»ÓÅÏÈ·¢ËÍ£©[7...8]
+	union x_predict {          //é¢„æµ‹åæ ‡x ï¼ˆä½ä½ä¼˜å…ˆå‘é€ï¼‰[7...8]
 		int16_t x;
 		uint8_t x_get[2];
 	}x_data;
 	
-	union y_predict {          //Ô¤²â×ø±êy £¨µÍÎ»ÓÅÏÈ·¢ËÍ£©[9...10]
+	union y_predict {          //é¢„æµ‹åæ ‡y ï¼ˆä½ä½ä¼˜å…ˆå‘é€ï¼‰[9...10]
 		int16_t y;
 		uint8_t y_get[2];
 	}y_data;
 	
-	union depth_predict {      //Éî¶È£¨µÍÎ»ÓÅÏÈ·¢ËÍ£©[11...12]
+	union depth_predict {      //æ·±åº¦ï¼ˆä½ä½ä¼˜å…ˆå‘é€ï¼‰[11...12]
 		int16_t depth;
 		uint8_t depth_get[2];
 	}depth_data;
 	
-	uint8_t CRCcode;           //CRCĞ£Ñé 8[13]
-	uint8_t end;               //Î²Ö¡ [14]
+	uint8_t CRCcode;           //CRCæ ¡éªŒ 8[13]
+	uint8_t end;               //å°¾å¸§ [14]
 	
 }VisionDataGet_Typedef;
 
@@ -99,9 +99,9 @@ typedef struct {
 
 
 
-extern VisionDataSend_Typedef visionDataSend;					    //·¢ËÍ¸øÊÓ¾õ×éµÄÊı¾İ
-extern VisionDataGet_Typedef  visionDataGet;               //½ÓÊÕÀ´×ÔÊÓ¾õ×éµÄÊı¾İ
-extern uint8_t RXdata[15];                               //¸Ğ¾õÃ»É¶ÓÃ   /***/
+extern VisionDataSend_Typedef visionDataSend;					    //å‘é€ç»™è§†è§‰ç»„çš„æ•°æ®
+extern VisionDataGet_Typedef  visionDataGet;               //æ¥æ”¶æ¥è‡ªè§†è§‰ç»„çš„æ•°æ®
+extern uint8_t RXdata[15];                               //æ„Ÿè§‰æ²¡å•¥ç”¨   /***/
 void SendVisionData(VisionDataSend_Typedef* RAW_Data);
 extern void GetVisionData(VisionDataGet_Typedef* myVisionDataGet ,uint8_t RAW_Data[30]);
 void Tidy_send_vision(VisionDataSend_Typedef *visionDataSend);

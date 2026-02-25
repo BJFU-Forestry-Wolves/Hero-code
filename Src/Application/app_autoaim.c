@@ -1,7 +1,7 @@
 #include "app_autoaim.h"
 
 //--------------------------------------------------------------------------------------------------------
-//																						Íâ²¿±äÁ¿ºÍº¯Êý
+//							å¤–éƒ¨å˜é‡å’Œå‡½æ•°
 extern UART_HandleTypeDef huart1;
 extern DMA_HandleTypeDef hdma_usart1_rx;
 extern DMA_HandleTypeDef hdma_usart1_tx;
@@ -18,40 +18,40 @@ extern int shoot_speed_add_little;
 
 
 //--------------------------------------------------------------------------------------------------------
-//																						±äÁ¿¶¨Òå
-uint8_t USART1_TX_BUF[USART1_MAX_SEND_LEN] __attribute__((aligned(8))); 	 //·¢ËÍ»º³å,×î´óUSART1_MAX_SEND_LEN(400)×Ö½Ú
-uint8_t USART1_RX_BUF[USART1_MAX_RECV_LEN];      //½ÓÊÕ»º³å,×î´óUSART_REC_LEN(400)¸ö×Ö½Ú.
-uint16_t USART1_RX_STA=0;						 //½ÓÊÕ×´Ì¬±ê¼Ç	
+//							å˜é‡å®šä¹‰
+uint8_t USART1_TX_BUF[USART1_MAX_SEND_LEN] __attribute__((aligned(8))); 	 //å‘é€ç¼“å†²,æœ€å¤§USART1_MAX_SEND_LEN(400)å­—èŠ‚
+uint8_t USART1_RX_BUF[USART1_MAX_RECV_LEN];      //æŽ¥æ”¶ç¼“å†²,æœ€å¤§USART_REC_LEN(400)ä¸ªå­—èŠ‚.
+uint16_t USART1_RX_STA=0;				 //æŽ¥æ”¶çŠ¶æ€æ ‡è®°	
 
-uint32_t usart1_this_time_rx_len = 0;              													//USART1ÊÕµ½µÄÊý¾Ý¸öÊý
-uint8_t ChariqotRecognition_data[2][ChariotRecognition_data_dma_buf_len];   //DMA½ÓÊÕÃîËãÊý¾ÝµÄË«»º´æÊý×é
-int32_t ChariotRecognitionTemp[2] = {0,0};      														//½âÎö½Ç¶ÈÄÚÈÝµÄÊý×é
-int16_t ChariotRecognitionDirection[2];  																		//½ÓÊÜÉãÏñÍ·´«À´µÄ´ó×°¼×Êý¾Ý
-int16_t Chariot_Rec_Dir_rotate[2];       																		//½ÓÊÜÉãÏñÍ·´«À´µÄ´ó×°¼×ºÍÐ¡×°¼×Êý¾Ý
-int CameraDetectTarget_Flag = 0;     																				//ÉãÏñÍ··¢ÏÖÄ¿±ê±êÖ¾
+uint32_t usart1_this_time_rx_len = 0; 									//USART1æ”¶åˆ°çš„æ•°æ®ä¸ªæ•°
+uint8_t ChariqotRecognition_data[2][ChariotRecognition_data_dma_buf_len];   //DMAæŽ¥æ”¶å¦™ç®—æ•°æ®çš„åŒç¼“å­˜æ•°ç»„
+int32_t ChariotRecognitionTemp[2] = {0,0};       							//è§£æžè§’åº¦å†…å®¹çš„æ•°ç»„
+int16_t ChariotRecognitionDirection[2];  									//æŽ¥å—æ‘„åƒå¤´ä¼ æ¥çš„å¤§è£…ç”²æ•°æ®
+int16_t Chariot_Rec_Dir_rotate[2]; 										//æŽ¥å—æ‘„åƒå¤´ä¼ æ¥çš„å¤§è£…ç”²å’Œå°è£…ç”²æ•°æ®
+int CameraDetectTarget_Flag = 0; 											//æ‘„åƒå¤´å‘çŽ°ç›®æ ‡æ ‡å¿—
 
-int TempShootingFlag=0;      																								//·¢µ¯±êÖ¾,ÐÞ¸Ä¸Ã±êÖ¾£¬¿ÉÑ¡ÔñÊÇ·ñ·¢µ¯
+int TempShootingFlag=0; 												//å‘å¼¹æ ‡å¿—,ä¿®æ”¹è¯¥æ ‡å¿—ï¼Œå¯é€‰æ‹©æ˜¯å¦å‘å¼¹
 
-float last_ChariotRecognition_pitch = 0.0f;        													//ÉÏÒ»¸öpitch½Ç¶ÈÖµ
-float ChariotRecognition_pitch = 0.0f;             													//pitch½Ç¶ÈÖµ
-float last_ChariotRecognition_yaw = 0.0f;          													//ÉÏÒ»¸öyawÖá½Ç¶ÈÖµ
-float ChariotRecognition_yaw = 0.0f;               													//yaw½Ç¶ÈÖµ
+float last_ChariotRecognition_pitch = 0.0f; 							//ä¸Šä¸€ä¸ªpitchè§’åº¦å€¼
+float ChariotRecognition_pitch = 0.0f; 								//pitchè§’åº¦å€¼
+float last_ChariotRecognition_yaw = 0.0f; 							//ä¸Šä¸€ä¸ªyawè½´è§’åº¦å€¼
+float ChariotRecognition_yaw = 0.0f; 								//yawè§’åº¦å€¼
 
-float YawCurrentPositionSave   = 0.0f;     																	//±£´æµ±Ç°YawÖáÎ»ÖÃ
-float PitchCurrentPositionSave = 0.0f;     																	//±£´æµ±Ç°PitchÖáÎ»ÖÃ
+float YawCurrentPositionSave   = 0.0f; 							//ä¿å­˜å½“å‰Yawè½´ä½ç½®
+float PitchCurrentPositionSave = 0.0f; 							//ä¿å­˜å½“å‰Pitchè½´ä½ç½®
 
-uint16_t last_Target_Distance = 0;         																	//ÉÏ´ÎÉãÏñÍ·ÓëÄ¿±êµÄ¾àÀë
-uint16_t Target_Distance = 150;            																	//ÉãÏñÍ·ÓëÄ¿±êµÄ¾àÀë
+uint16_t last_Target_Distance = 0; 								//ä¸Šæ¬¡æ‘„åƒå¤´ä¸Žç›®æ ‡çš„è·ç¦»
+uint16_t Target_Distance = 150; 								//æ‘„åƒå¤´ä¸Žç›®æ ‡çš„è·ç¦»
 
-uint16_t Distance_buf[10];     																							//¾àÀë»º³åÇø
+uint16_t Distance_buf[10]; 										//è·ç¦»ç¼“å†²åŒº
 uint8_t Dis_Buf_Index = 0;
 uint8_t Pitch_Add_Angle = 0;
 uint8_t enter_CNT = 0;
 int Armor_R_Flag_Before=0;
 int Armor_R_Flag_Behind=0;
 
-int GM_Rotete_flag_Before=0;        //Ç°¹Ì¶¨ÉãÏñÍ·Ê¶±ðÄ¿±ê
-int GM_Rotete_flag_Behind=0;        //ºó¹Ì¶¨ÉãÏñÍ·Ê¶±ðÄ¿±ê
+int GM_Rotete_flag_Before=0;        //å‰å›ºå®šæ‘„åƒå¤´è¯†åˆ«ç›®æ ‡
+int GM_Rotete_flag_Behind=0;        //åŽå›ºå®šæ‘„åƒå¤´è¯†åˆ«ç›®æ ‡
 int Time_count=0;
 
 CRringBuffer_t CR_ringBuffer;
@@ -61,7 +61,7 @@ uint8_t CR_yaw_Angle_Index = 0;
 uint8_t CR_yaw_Angle_CNT   = 0;
 int8_t loop_j;
 
-char Sendtosight[Sendtosight_len];            //·¢ËÍ¸øÊÓ¾õ
+char Sendtosight[Sendtosight_len];            //å‘é€ç»™è§†è§‰
 
 int friction_wheel_count = 0;
 float kalman_yaw = 0;
@@ -76,17 +76,17 @@ float E_TEST3=0;
 int camera_send_flag = 0;
 
 int autoaim_mode_flag
-	= 0;   //×ÔÃé×´Ì¬¿ªÆô/¹Ø±Õ±êÖ¾
+	= 0;   //è‡ªçž„çŠ¶æ€å¼€å¯/å…³é—­æ ‡å¿—
 //--------------------------------------------------------------------------------------------------------
 
 
 
 
 //--------------------------------------------------------------------------------------------------------
-//																						´®¿Ú´¦ÀíÆ÷º¯Êý
+//							ä¸²å£å¤„ç†å™¨å‡½æ•°
 //void USART1_IRQHandler(void)
 //{  
-//	 if(huart1.Instance->SR & UART_FLAG_RXNE)//½ÓÊÕµ½Êý¾Ý
+//	 if(huart1.Instance->SR & UART_FLAG_RXNE)//æŽ¥æ”¶åˆ°æ•°æ®
 //    {
 //        __HAL_UART_CLEAR_PEFLAG(&huart1);
 //    }
@@ -102,57 +102,57 @@ int autoaim_mode_flag
 //            /* Current memory buffer used is Memory 0 */
 
 //            //disable DMA
-//            //Ê§Ð§DMA
+//            //å¤±æ•ˆDMA
 //            __HAL_DMA_DISABLE(&hdma_usart1_rx);
 
 //            //get receive data length, length = set_data_length - remain_length
-//            //»ñÈ¡½ÓÊÕÊý¾Ý³¤¶È,³¤¶È = Éè¶¨³¤¶È - Ê£Óà³¤¶È
-//            this_time_rx_len = ChariotRecognition_data_dma_buf_len - hdma_usart1_rx.Instance->NDTR;//NDTR=15 buf_len =27,rxlen=12 È»ºó¾Í²»½ÓÊÕÁË Ó¦¸Ã°Ñbuf¸Ä³É30
+//            //èŽ·å–æŽ¥æ”¶æ•°æ®é•¿åº¦,é•¿åº¦ = è®¾å®šé•¿åº¦ - å‰©ä½™é•¿åº¦
+//            this_time_rx_len = ChariotRecognition_data_dma_buf_len - hdma_usart1_rx.Instance->NDTR;//NDTR=15 buf_len =27,rxlen=12 ç„¶åŽå°±ä¸æŽ¥æ”¶äº† åº”è¯¥æŠŠbufæ”¹æˆ30
 
 
 //            //reset set_data_lenght
-//            //ÖØÐÂÉè¶¨Êý¾Ý³¤¶È
+//            //é‡æ–°è®¾å®šæ•°æ®é•¿åº¦
 //            hdma_usart1_rx.Instance->NDTR = (uint16_t)ChariotRecognition_data_dma_buf_len;
 
 //            //set memory buffer 1
-//            //Éè¶¨»º³åÇø1
+//            //è®¾å®šç¼“å†²åŒº1
 //            hdma_usart1_rx.Instance->CR |= DMA_SxCR_CT;
 //            
 //            //enable DMA
-//            //Ê¹ÄÜDMA
+//            //ä½¿èƒ½DMA
 //            __HAL_DMA_ENABLE(&hdma_usart1_rx);
 //	   
 //            if(this_time_rx_len == ChariotRecognition_data_len )
 //            {
-//							GetVisionData(&visionDataGet ,ChariqotRecognition_data[0]);
+//					GetVisionData(&visionDataGet ,ChariqotRecognition_data[0]);
 //            }
 //        }
 //        else
 //        {
 //            /* Current memory buffer used is Memory 1 */
 //            //disable DMA
-//            //Ê§Ð§DMA
+//            //å¤±æ•ˆDMA
 //            __HAL_DMA_DISABLE(&hdma_usart1_rx);
 
 //            //get receive data length, length = set_data_length - remain_length
-//            //»ñÈ¡½ÓÊÕÊý¾Ý³¤¶È,³¤¶È = Éè¶¨³¤¶È - Ê£Óà³¤¶È
+//            //èŽ·å–æŽ¥æ”¶æ•°æ®é•¿åº¦,é•¿åº¦ = è®¾å®šé•¿åº¦ - å‰©ä½™é•¿åº¦
 //            this_time_rx_len = ChariotRecognition_data_dma_buf_len - hdma_usart1_rx.Instance->NDTR;//NDTR=21 
 
 //            //reset set_data_lenght
-//            //ÖØÐÂÉè¶¨Êý¾Ý³¤¶È
+//            //é‡æ–°è®¾å®šæ•°æ®é•¿åº¦
 //           hdma_usart1_rx.Instance->NDTR = (uint16_t)ChariotRecognition_data_dma_buf_len;
 
 //            //set memory buffer 0
-//            //Éè¶¨»º³åÇø0
+//            //è®¾å®šç¼“å†²åŒº0
 //            hdma_usart1_rx.Instance->CR &= ~(DMA_SxCR_CT);
 //            
 //            //enable DMA
-//            //Ê¹ÄÜDMA
+//            //ä½¿èƒ½DMA
 //            __HAL_DMA_ENABLE(&hdma_usart1_rx);
 
 //            if(this_time_rx_len == ChariotRecognition_data_len)
 //            {
-//							GetVisionData(&visionDataGet ,ChariqotRecognition_data[0]);
+//					GetVisionData(&visionDataGet ,ChariqotRecognition_data[0]);
 //            }
 //        }
 //    }
@@ -163,8 +163,9 @@ int autoaim_mode_flag
 
 
 
+
 //--------------------------------------------------------------------------------------------------------
-//																							»úÆ÷ÈËID£¬»úÆ÷ÈËµÈ¼¶£¬ÉäËÙ......
+//							æœºå™¨äººIDï¼Œæœºå™¨äººç­‰çº§ï¼Œå°„é€Ÿ......
 State_distance state_distacne=closedistance;
 
 extern uint8_t get_robot_id(void);
@@ -184,7 +185,7 @@ float last_shoot_speed = 0.0f;
 //--------------------------------------------------------------------------------------------------------
 
 //--------------------------------------------------------------------------------------------------------
-//             Çó5´Î·¢µ¯µÄÆ½¾ùÖµ£¬ÊµÊ±¸üÐÂ,ÔÝÊ±Ã»ÓÐÐ´ºÃ£¬ÍêÉÆÍ¼´«Á´Â·Ê±ÐÞ¸Ä
+//             æ±‚5æ¬¡å‘å¼¹çš„å¹³å‡å€¼ï¼Œå®žæ—¶æ›´æ–°,æš‚æ—¶æ²¡æœ‰å†™å¥½ï¼Œå®Œå–„å›¾ä¼ é“¾è·¯æ—¶ä¿®æ”¹
 void shoot_speed_sending_culculate(void)
 {
 //	remaining_shoot_num = get_bullet_remaining_num();
@@ -207,42 +208,41 @@ void shoot_speed_sending_culculate(void)
 
 
 
-
-VisionDataSend_Typedef visionDataSend;					    //·¢ËÍ¸øÊÓ¾õ×éµÄÊý¾Ý
-VisionDataGet_Typedef  visionDataGet;               //½ÓÊÕÀ´×ÔÊÓ¾õ×éµÄÊý¾Ý
-uint8_t RXdata[15];                                 //½ÓÊÕÊÓ¾õ×éµÄÊý×é
-//             ·¢ËÍÊý¾Ý³õÊ¼»¯
+VisionDataSend_Typedef visionDataSend;					//å‘é€ç»™è§†è§‰ç»„çš„æ•°æ®
+VisionDataGet_Typedef  visionDataGet;               //æŽ¥æ”¶æ¥è‡ªè§†è§‰ç»„çš„æ•°æ®
+uint8_t RXdata[15];                                 //æŽ¥æ”¶è§†è§‰ç»„çš„æ•°ç»„
+//             å‘é€æ•°æ®åˆå§‹åŒ–
 void SendVisionData_Init(void)
 {
-	visionDataSend.head 					         = 0x53;		   //Ö¡Í·
-	visionDataSend.color 					         = 0x02;		   //³õÊ¼ÑÕÉ« 0Îª¼º·½ºìÉ« 1Îª¼º·½À¶É« 2Îª¼º·½ºìÀ¶Ë«É«£¨µ÷ÊÔÄ£Ê½£©
-	visionDataSend.mode 					         = 0x01;		   //Ä£Ê½ 0Îª×ÔÃé 1ÎªÐ¡ÄÜÁ¿»ú¹Ø 2Îª´óÄÜÁ¿»ú¹Ø 3Îª´ò»÷ÉÚ±øÄ£Ê½ 4ÎªÐ¡ÍÓÂÝÄ£Ê½ 5ÎªÂ¼ÏñÄ£Ê½ 6ÎªÎÞÈË»úÄ£Ê½ 7ÎªÉÚ±øÄ£Ê½ 8ÎªÀ×´ïÄ£Ê½ ÆäÓàÇé¿öÄ¬ÈÏÎª×ÔÃéÄ£Ê½
-	visionDataSend.robotID 					       = 0x03;		   //µ±Ç°»úÆ÷ÈËID 0ÎªÓ¢ÐÛ 1Îª¹¤³Ì 2Îª²½±ø 3ÎªÎÞÈË»ú 4ÎªÉÚ±ø
-	visionDataSend.yaw_angle.yaw_gyro   	 = 5 ;			   //yawÖáÍÓÂÝÒÇ½Ç¶È   ³õÊ¼Öµ
-	visionDataSend.pitch_angle.pitch_gyro	 = 6.0;			   //pitchÖáÍÓÂÝÒÇ½Ç¶È ³õÊ¼Öµ
-	visionDataSend.yaw_acc_data.yaw_acc 	 = 0;					 //yawÖáËÙ¶È				  ³õÊ¼Öµ
-	visionDataSend.pitch_acc_data.pitch_acc= 0;					 //pitchÖáËÙ¶È		    ³õÊ¼Öµ
-	visionDataSend.shoot_speed             = 0;		       //µ¯Íè·¢ÉäËÙ¶È 			³õÊ¼Öµ
-	visionDataSend.CRCcode                 = 0;          //CRCÐ£Ñé
-	visionDataSend.end 						         = 0x45;		   //Ö¡Î²£¨Ä³²»Ô¸ÒâÍ¸Â¶ÐÕÃûµÄQÐÕ¶Ó³¤¹æ¶¨£©
+	visionDataSend.head 				         = 0x53;		   //å¸§å¤´
+	visionDataSend.color 				         = 0x02;		   //åˆå§‹é¢œè‰² 0ä¸ºå·±æ–¹çº¢è‰² 1ä¸ºå·±æ–¹è“è‰² 2ä¸ºå·±æ–¹çº¢è“åŒè‰²ï¼ˆè°ƒè¯•æ¨¡å¼ï¼‰
+	visionDataSend.mode 				         = 0x01;		   //æ¨¡å¼ 0ä¸ºè‡ªçž„ 1ä¸ºå°èƒ½é‡æœºå…³ 2ä¸ºå¤§èƒ½é‡æœºå…³ 3ä¸ºæ‰“å‡»å“¨å…µæ¨¡å¼ 4ä¸ºå°é™€èžºæ¨¡å¼ 5ä¸ºå½•åƒæ¨¡å¼ 6ä¸ºæ— äººæœºæ¨¡å¼ 7ä¸ºå“¨å…µæ¨¡å¼ 8ä¸ºé›·è¾¾æ¨¡å¼ å…¶ä½™æƒ…å†µé»˜è®¤ä¸ºè‡ªçž„æ¨¡å¼
+	visionDataSend.robotID 			       = 0x03;		   //å½“å‰æœºå™¨äººID 0ä¸ºè‹±é›„ 1ä¸ºå·¥ç¨‹ 2ä¸ºæ­¥å…µ 3ä¸ºæ— äººæœº 4ä¸ºå“¨å…µ
+	visionDataSend.yaw_angle.yaw_gyro    = 5 ;		   //yawè½´é™€èžºä»ªè§’åº¦   åˆå§‹å€¼
+	visionDataSend.pitch_angle.pitch_gyro	 = 6.0;		   //pitchè½´é™€èžºä»ªè§’åº¦ åˆå§‹å€¼
+	visionDataSend.yaw_acc_data.yaw_acc 	 = 0;		 //yawè½´é€Ÿåº¦		  	åˆå§‹å€¼
+	visionDataSend.pitch_acc_data.pitch_acc= 0;		 //pitchè½´é€Ÿåº¦	    	åˆå§‹å€¼
+	visionDataSend.shoot_speed             = 0;	       //å¼¹ä¸¸å‘å°„é€Ÿåº¦ 		åˆå§‹å€¼
+	visionDataSend.CRCcode                 = 0;	  	      //CRCæ ¡éªŒ
+	visionDataSend.end 				         = 0x45;		   //å¸§å°¾ï¼ˆæŸä¸æ„¿æ„é€éœ²å§“åçš„Qå§“é˜Ÿé•¿è§„å®šï¼‰
 }
-//             ÊÕ·¢Êý¾ÝµÄ´®¿Ú³õÊ¼»¯
+//             æ”¶å‘æ•°æ®çš„ä¸²å£åˆå§‹åŒ–
 void MyUART_Init(void)
 {
 	SendVisionData_Init();
 }
-//                ÏòÊÓ¾õ·¢ËÍÊý¾Ý 
-void SendVisionData(VisionDataSend_Typedef* RAW_Data)		//µ÷ÓÃ¸Ãº¯Êý·¢ËÍÊÓ¾õÐÅÏ¢¸øÊÓ¾õ×é
+//                å‘è§†è§‰å‘é€æ•°æ® 
+void SendVisionData(VisionDataSend_Typedef* RAW_Data)		//è°ƒç”¨è¯¥å‡½æ•°å‘é€è§†è§‰ä¿¡æ¯ç»™è§†è§‰ç»„
 {
 	uint8_t data_buffer[14];
 	static uint8_t delay_num;
 	delay_num++;
 	while(delay_num ==10)
 	{
-	data_buffer[0]  = RAW_Data->head;												//Ö¡Í·
-	data_buffer[1]  = RAW_Data->color;								   	  //ÑÕÉ« 0Îª¼º·½ºìÉ« 1Îª¼º·½À¶É« 2Îª¼º·½ºìÀ¶Ë«É«£¨µ÷ÊÔÄ£Ê½£©
-	data_buffer[2]  = RAW_Data->mode;												//Ä£Ê½ 0Îª×ÔÃé 1ÎªÐ¡ÄÜÁ¿»ú¹Ø 2Îª´óÄÜÁ¿»ú¹Ø 3Îª´ò»÷ÉÚ±øÄ£Ê½ 4ÎªÐ¡ÍÓÂÝÄ£Ê½ 5ÎªÂ¼ÏñÄ£Ê½ 6ÎªÎÞÈË»úÄ£Ê½ 7ÎªÉÚ±øÄ£Ê½ 8ÎªÀ×´ïÄ£Ê½ ÆäÓàÇé¿öÄ¬ÈÏÎª×ÔÃéÄ£Ê½
-	data_buffer[3]  = RAW_Data->robotID;										//µ±Ç°»úÆ÷ÈËID 0ÎªÓ¢ÐÛ 1Îª¹¤³Ì 2Îª²½±ø 3ÎªÎÞÈË»ú 4ÎªÉÚ±ø
+	data_buffer[0]  = RAW_Data->head;							//å¸§å¤´
+	data_buffer[1]  = RAW_Data->color;			  //é¢œè‰² 0ä¸ºå·±æ–¹çº¢è‰² 1ä¸ºå·±æ–¹è“è‰² 2ä¸ºå·±æ–¹çº¢è“åŒè‰²ï¼ˆè°ƒè¯•æ¨¡å¼ï¼‰
+	data_buffer[2]  = RAW_Data->mode;				//æ¨¡å¼ 0ä¸ºè‡ªçž„ 1ä¸ºå°èƒ½é‡æœºå…³ 2ä¸ºå¤§èƒ½é‡æœºå…³ 3ä¸ºæ‰“å‡»å“¨å…µæ¨¡å¼ 4ä¸ºå°é™€èžºæ¨¡å¼ 5ä¸ºå½•åƒæ¨¡å¼ 6ä¸ºæ— äººæœºæ¨¡å¼ 7ä¸ºå“¨å…µæ¨¡å¼ 8ä¸ºé›·è¾¾æ¨¡å¼ å…¶ä½™æƒ…å†µé»˜è®¤ä¸ºè‡ªçž„æ¨¡å¼
+	data_buffer[3]  = RAW_Data->robotID;			//å½“å‰æœºå™¨äººID 0ä¸ºè‹±é›„ 1ä¸ºå·¥ç¨‹ 2ä¸ºæ­¥å…µ 3ä¸ºæ— äººæœº 4ä¸ºå“¨å…µ
   data_buffer[4]  = RAW_Data->yaw_angle.yaw_angle_send[0];
 	data_buffer[5]  = RAW_Data->yaw_angle.yaw_angle_send[1];
 	data_buffer[6]  = RAW_Data->pitch_angle.pitch_angle_send[0];
@@ -252,8 +252,8 @@ void SendVisionData(VisionDataSend_Typedef* RAW_Data)		//µ÷ÓÃ¸Ãº¯Êý·¢ËÍÊÓ¾õÐÅÏ¢¸
 	data_buffer[10] = RAW_Data->pitch_acc_data.pitch_acc_send[0];
 	data_buffer[11] = RAW_Data->pitch_acc_data.pitch_acc_send[1];
 	data_buffer[12] = RAW_Data->shoot_speed;
-	data_buffer[13] = RAW_Data->end;								//Ö¡Î²
-	HAL_UART_Transmit(&huart1, data_buffer, 15, 0xff);//Í¨¹ýDMAÒ»´ÎÐÔ·¢ËÍÊý¾Ý														//µ÷ÓÃAPI·¢ËÍ
+	data_buffer[13] = RAW_Data->end; 					//å¸§å°¾
+	HAL_UART_Transmit(&huart1, data_buffer, 15, 0xff);//é€šè¿‡DMAä¸€æ¬¡æ€§å‘é€æ•°æ®							//è°ƒç”¨APIå‘é€
 	delay_num =0;
 	}
 
@@ -267,9 +267,9 @@ void SendVisionData(VisionDataSend_Typedef* RAW_Data)		//µ÷ÓÃ¸Ãº¯Êý·¢ËÍÊÓ¾õÐÅÏ¢¸
 	printf("\n---------SendVisionData Finish-------\n");
 #endif
 }
-//    ´¦Àí´ÓÊÓ¾õ½ÓÊÕµÄÊý¾Ý
-//    myVisionDataGet    ºÍ   RAW_Data
-void GetVisionData(VisionDataGet_Typedef* myVisionDataGet ,uint8_t RAW_Data[30])			//µ÷ÓÃ¸Ãº¯Êý»ñÈ¡ÊÓ¾õÐÅÏ¢£¬ÊÓ¾õÐÅÏ¢»á´«µ½ ÐÎ²Î½á¹¹Ìå Àï
+//    å¤„ç†ä»Žè§†è§‰æŽ¥æ”¶çš„æ•°æ®
+//    myVisionDataGet    å’Œ   RAW_Data
+void GetVisionData(VisionDataGet_Typedef* myVisionDataGet ,uint8_t RAW_Data[30])		//è°ƒç”¨è¯¥å‡½æ•°èŽ·å–è§†è§‰ä¿¡æ¯ï¼Œè§†è§‰ä¿¡æ¯ä¼šä¼ åˆ° å½¢å‚ç»“æž„ä½“ é‡Œ
 {
 	myVisionDataGet->head = RAW_Data[0];
 	myVisionDataGet->detect_signal = RAW_Data[1];
@@ -316,22 +316,24 @@ void GetVisionData(VisionDataGet_Typedef* myVisionDataGet ,uint8_t RAW_Data[30])
 void Tidy_send_vision(VisionDataSend_Typedef *visionDataSend)
 {
 	 Referee_RefereeDataTypeDef *referee = Referee_GetRefereeDataPtr();
-	//visionDataSend.color 					         = 0x02;		//³õÊ¼ÑÕÉ« 0Îª¼º·½ºìÉ« 1Îª¼º·½À¶É« 2Îª¼º·½ºìÀ¶Ë«É«£¨µ÷ÊÔÄ£Ê½£©
-	//visionDataSend.mode 					         = 0x01;		//Ä£Ê½ 0Îª×ÔÃé 1ÎªÐ¡ÄÜÁ¿»ú¹Ø 2Îª´óÄÜÁ¿»ú¹Ø 3Îª´ò»÷ÉÚ±øÄ£Ê½ 4ÎªÐ¡ÍÓÂÝÄ£Ê½ 5ÎªÂ¼ÏñÄ£Ê½ 6ÎªÎÞÈË»úÄ£Ê½ 7ÎªÉÚ±øÄ£Ê½ 8ÎªÀ×´ïÄ£Ê½ ÆäÓàÇé¿öÄ¬ÈÏÎª×ÔÃéÄ£Ê½
-	visionDataSend->yaw_angle.yaw_gyro      = (int16_t)(INS.Gyro[0] *57.32f* 100);
-	visionDataSend->pitch_angle.pitch_gyro  = (int16_t)(INS.Gyro[2] *57.32f* 100);
+	//visionDataSend.color 				         = 0x02;		//åˆå§‹é¢œè‰² 0ä¸ºå·±æ–¹çº¢è‰² 1ä¸ºå·±æ–¹è“è‰² 2ä¸ºå·±æ–¹çº¢è“åŒè‰²ï¼ˆè°ƒè¯•æ¨¡å¼ï¼‰
+	//visionDataSend.mode 				         = 0x01;		//æ¨¡å¼ 0ä¸ºè‡ªçž„ 1ä¸ºå°èƒ½é‡æœºå…³ 2ä¸ºå¤§èƒ½é‡æœºå…³ 3ä¸ºæ‰“å‡»å“¨å…µæ¨¡å¼ 4ä¸ºå°é™€èžºæ¨¡å¼ 5ä¸ºå½•åƒæ¨¡å¼ 6ä¸ºæ— äººæœºæ¨¡å¼ 7ä¸ºå“¨å…µæ¨¡å¼ 8ä¸ºé›·è¾¾æ¨¡å¼ å…¶ä½™æƒ…å†µé»˜è®¤ä¸ºè‡ªçž„æ¨¡å¼
+	visionDataSend->yaw_angle.yaw_gyro      = (int16_t)(INS.Yaw * 100);
+	visionDataSend->pitch_angle.pitch_gyro  = (int16_t)(INS.Roll * 100);
 	visionDataSend->yaw_acc_data.yaw_acc 	  = (int16_t)(INS.Accel[0] * 100);
 	visionDataSend->pitch_acc_data.pitch_acc= (int16_t)(INS.Accel[2] * 100);
-//	visionDataSend->shoot_speed              =(uint8_t)(last_shoot_speed*10.0);
-	visionDataSend->shoot_speed              =(uint8_t)15.0;
+	visionDataSend->robotID						= bref_data.robot_id;
+	visionDataSend->shoot_speed              =(uint8_t)(bref_data.init_speed*10.0);
+//	visionDataSend->shoot_speed              =(uint8_t)15.0;
 	
 	if(referee->bullet_speed != 0)
 	last_shoot_speed = referee->bullet_speed;
 	else if(referee->bullet_speed == 0)
 	last_shoot_speed = 15.0f;
 
-//  visionDataSend.CRCcode                 = 0;       //CRCÐ£Ñé;
+//  visionDataSend.CRCcode                 = 0;       //CRCæ ¡éªŒ;
 }
+
 
 uint8_t get_shoot_msg(VisionDataGet_Typedef *visionDataGet)
 {

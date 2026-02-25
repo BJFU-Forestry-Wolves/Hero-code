@@ -32,35 +32,35 @@
 
 
 void Init_InitAll() {
-    DWT_Init(168); // ³õÊ¼»¯DWT¼ÆÊıÆ÷£¬ÉèÖÃÏµÍ³Ê±ÖÓÆµÂÊÎª168 MHz
+    DWT_Init(168); // åˆå§‹åŒ–DWTè®¡æ•°å™¨ï¼Œè®¾ç½®ç³»ç»Ÿæ—¶é’Ÿé¢‘ç‡ä¸º168 MHz
 
-    BMI088_Init(0); // ³õÊ¼»¯BMI088´«¸ĞÆ÷£¬´«Èë²ÎÊı0±íÊ¾Ê¹ÓÃÄ¬ÈÏÅäÖÃ
-    Remote_InitRemote(); // ³õÊ¼»¯Ò£¿ØÆ÷Ä£¿é
+    BMI088_Init(0); // åˆå§‹åŒ–BMI088ä¼ æ„Ÿå™¨ï¼Œä¼ å…¥å‚æ•°0è¡¨ç¤ºä½¿ç”¨é»˜è®¤é…ç½®
+    Remote_InitRemote(); // åˆå§‹åŒ–é¥æ§å™¨æ¨¡å—
 
-    // ³õÊ¼»¯¹ßĞÔµ¼º½ÏµÍ³
+    // åˆå§‹åŒ–æƒ¯æ€§å¯¼èˆªç³»ç»Ÿ
     INS_Init();
 
-    // ³õÊ¼»¯µç»ú×é
-    Can_InitFilterAndStart(&hcan1); 		// ³õÊ¼»¯CAN1µÄ¹ıÂËÆ÷²¢Æô¶¯
-    Can_InitFilterAndStart(&hcan2); 		// ³õÊ¼»¯CAN2µÄ¹ıÂËÆ÷²¢Æô¶¯
-    Motor_InitAllMotors(); 							// ³õÊ¼»¯ËùÓĞµç»ú
+    // åˆå§‹åŒ–ç”µæœºç»„
+    Can_InitFilterAndStart(&hcan1); 		// åˆå§‹åŒ–CAN1çš„è¿‡æ»¤å™¨å¹¶å¯åŠ¨
+    Can_InitFilterAndStart(&hcan2); 		// åˆå§‹åŒ–CAN2çš„è¿‡æ»¤å™¨å¹¶å¯åŠ¨
+    Motor_InitAllMotors(); 							// åˆå§‹åŒ–æ‰€æœ‰ç”µæœº
 
-    Referee_InitReferee(); 						// ³õÊ¼»¯²ÃÅĞÏµÍ³
-    Servo_InitAllServos(); 						// ³õÊ¼»¯ËùÓĞ¶æ»ú
+    Referee_InitReferee(); 						// åˆå§‹åŒ–è£åˆ¤ç³»ç»Ÿ
+    Servo_InitAllServos(); 						// åˆå§‹åŒ–æ‰€æœ‰èˆµæœº
 	
-  	Referee_Setup(); // ÉèÖÃ²ÃÅĞÏµÍ³
+  	Referee_Setup(); // è®¾ç½®è£åˆ¤ç³»ç»Ÿ
 
-		GimbalPitch_InitGimbalPitch(); 		// ³õÊ¼»¯ÔÆÌ¨PitchÖá
-		GimbalYaw_InitGimbalYaw(); 				// ³õÊ¼»¯ÔÆÌ¨YawÖá
-    Shooter_InitShooter(); 							// ³õÊ¼»¯Éä»÷ÏµÍ³
-		Chassis_InitChassis(); 						// ³õÊ¼»¯µ×ÅÌ
+		GimbalPitch_InitGimbalPitch(); 		// åˆå§‹åŒ–äº‘å°Pitchè½´
+		GimbalYaw_InitGimbalYaw(); 				// åˆå§‹åŒ–äº‘å°Yawè½´
+    Shooter_InitShooter(); 							// åˆå§‹åŒ–å°„å‡»ç³»ç»Ÿ
+		Chassis_InitChassis(); 						// åˆå§‹åŒ–åº•ç›˜
 		
-		// ×ÔÃé´®¿Ú³õÊ¼»¯
+		// è‡ªç„ä¸²å£åˆå§‹åŒ–
 		usart1_tx_dma_init();
 		usart1_rx_dma_init();
 
-//    Remote_RemotrControlInit(); 				// ³õÊ¼»¯Ò£¿ØÆ÷¿ØÖÆ
-    Protocol_InitProtocol(); 					// ³õÊ¼»¯Í¨ĞÅĞ­Òé
+//    Remote_RemotrControlInit(); 				// åˆå§‹åŒ–é¥æ§å™¨æ§åˆ¶
+    Protocol_InitProtocol(); 					// åˆå§‹åŒ–é€šä¿¡åè®®
 }
 
 

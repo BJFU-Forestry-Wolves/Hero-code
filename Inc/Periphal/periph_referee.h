@@ -93,7 +93,7 @@ typedef struct __attribute__((packed)) {
     uint8_t dart_remaining_time;
 } ext_dart_remaining_time_t;
 
-/* £¨obsolete£©
+/* ï¼ˆobsoleteï¼‰
 typedef struct __attribute__((packed)) {
     uint8_t supply_projectile_id; 
     uint8_t supply_robot_id;
@@ -120,6 +120,15 @@ typedef struct __attribute__((packed)) {
     uint8_t mains_power_chassis_output : 1;
     uint8_t mains_power_shooter_output : 1;
 } ext_game_robot_status_t;
+
+
+typedef struct {
+    uint16_t chass_power;
+	  float init_speed;
+		uint8_t robot_id;
+
+}lqw_bref_data;
+
 
 typedef struct __attribute__((packed)) {
     uint16_t chassis_volt; 
@@ -244,29 +253,29 @@ typedef enum {
 } Referee_RefereeStateEnum;
 
 typedef struct {
-    Referee_RefereeStateEnum state;             // ²ÃÅĞÏµÍ³µ±Ç°×´Ì¬
-    uint32_t last_update_time;                  // ²ÃÅĞÏµÍ³ÉÏ´Î¸üĞÂÊ±¼ä
+    Referee_RefereeStateEnum state;             // è£åˆ¤ç³»ç»Ÿå½“å‰çŠ¶æ€
+    uint32_t last_update_time;                  // è£åˆ¤ç³»ç»Ÿä¸Šæ¬¡æ›´æ–°æ—¶é—´
     
-    uint16_t client_id;                         // ¿Í»§¶ËID
-//  client_custom_data_t custom_data;           // £¨ÒÑ·ÏÆú£©¿Í»§¶Ë×Ô¶¨ÒåÊı¾İ
-//  ext_client_graphic_draw_t graphic_draw;     // £¨ÒÑ·ÏÆú£©¿Í»§¶Ë×Ô¶¨Òå»æÍ¼
+    uint16_t client_id;                         // å®¢æˆ·ç«¯ID
+//  client_custom_data_t custom_data;           // ï¼ˆå·²åºŸå¼ƒï¼‰å®¢æˆ·ç«¯è‡ªå®šä¹‰æ•°æ®
+//  ext_client_graphic_draw_t graphic_draw;     // ï¼ˆå·²åºŸå¼ƒï¼‰å®¢æˆ·ç«¯è‡ªå®šä¹‰ç»˜å›¾
     
-    graphic_data_struct_t graphic_buf[30];      // ¿Í»§¶Ë×Ô¶¨Òå»æÍ¼»º³åÇø
-    uint8_t graphic_buf_len;                    // ¿Í»§¶Ë×Ô¶¨Òå»æÍ¼»º³åÇøÒÑÕ¼ÓÃ³¤¶È
-//  uint32_t graphic_current_id;                // ¿Í»§¶Ë×Ô¶¨Òå»æÍ¼µ±Ç°ĞòºÅ
+    graphic_data_struct_t graphic_buf[30];      // å®¢æˆ·ç«¯è‡ªå®šä¹‰ç»˜å›¾ç¼“å†²åŒº
+    uint8_t graphic_buf_len;                    // å®¢æˆ·ç«¯è‡ªå®šä¹‰ç»˜å›¾ç¼“å†²åŒºå·²å ç”¨é•¿åº¦
+//  uint32_t graphic_current_id;                // å®¢æˆ·ç«¯è‡ªå®šä¹‰ç»˜å›¾å½“å‰åºå·
     
-	uint8_t game_type;                        //  ÓÎÏ·ÀàĞÍ,    1:RoboMaster »ú¼×´óÊ¦Èü£»
-	                                            //              2:RoboMaster »ú¼×´óÊ¦µ¥ÏîÈü£»
-                                                //      	    3£ºICRA RoboMaster ÈË¹¤ÖÇÄÜÌôÕ½Èü
-	                                            //              4£ºRoboMaster ÁªÃËÈü3V3
-	                                            //              5£ºRoboMaster ÁªÃËÈü1V1
-    uint8_t game_progress;                      //  µ±Ç°±ÈÈü½×¶Î,0£ºÎ´¿ªÊ¼±ÈÈü£»
-                                                //              1£º×¼±¸½×¶Î£»
-                                                //              2£º×Ô¼ì½×¶Î£»
-                                                //              3£º5sµ¹¼ÆÊ±£»
-                                                //              4£º¶ÔÕ½ÖĞ£»
-                                                //              5£º±ÈÈü½áËãÖĞ
-    uint16_t stage_remain_time;                 //  µ±Ç°½×¶ÎÊ£ÓàÊ±¼ä£¬µ¥Î»s
+	uint8_t game_type;                        //  æ¸¸æˆç±»å‹,    1:RoboMaster æœºç”²å¤§å¸ˆèµ›ï¼›
+	                                            //              2:RoboMaster æœºç”²å¤§å¸ˆå•é¡¹èµ›ï¼›
+                                                //      	    3ï¼šICRA RoboMaster äººå·¥æ™ºèƒ½æŒ‘æˆ˜èµ›
+	                                            //              4ï¼šRoboMaster è”ç›Ÿèµ›3V3
+	                                            //              5ï¼šRoboMaster è”ç›Ÿèµ›1V1
+    uint8_t game_progress;                      //  å½“å‰æ¯”èµ›é˜¶æ®µ,0ï¼šæœªå¼€å§‹æ¯”èµ›ï¼›
+                                                //              1ï¼šå‡†å¤‡é˜¶æ®µï¼›
+                                                //              2ï¼šè‡ªæ£€é˜¶æ®µï¼›
+                                                //              3ï¼š5så€’è®¡æ—¶ï¼›
+                                                //              4ï¼šå¯¹æˆ˜ä¸­ï¼›
+                                                //              5ï¼šæ¯”èµ›ç»“ç®—ä¸­
+    uint16_t stage_remain_time;                 //  å½“å‰é˜¶æ®µå‰©ä½™æ—¶é—´ï¼Œå•ä½s
     
     uint32_t event_type;                        
     
@@ -318,9 +327,9 @@ typedef struct {
 typedef uint8_t (*Referee_RefereeCmdParseFuncDef)(Referee_RefereeDataTypeDef* referee, void *data_ptr);
 
 typedef struct {
-    uint16_t cmd_id;                            // Ö¸ÁîID
-    uint8_t data_length;                        // Êı¾İÖ¡³¤¶È
-    Referee_RefereeCmdParseFuncDef parse_func;  // ½âÎöº¯ÊıÖ¸Õë
+    uint16_t cmd_id;                            // æŒ‡ä»¤ID
+    uint8_t data_length;                        // æ•°æ®å¸§é•¿åº¦
+    Referee_RefereeCmdParseFuncDef parse_func;  // è§£æå‡½æ•°æŒ‡é’ˆ
 } Referee_RefereeCmdTypeDef;
 
 typedef struct {
@@ -340,34 +349,34 @@ typedef union {
 } Referee_GraphicDataConverterUnion;
 
 typedef enum {
-    Draw_OPERATE_NULL   = 0,    // ¿Õ²Ù×÷
-    Draw_OPERATE_ADD    = 1,    // Ôö¼Ó
-    Draw_OPERATE_MODIFY = 2,    // ĞŞ¸Ä
-    Draw_OPERATE_DELETE = 3     // É¾³ı
-} Draw_OperateType;             // Í¼ĞÎ²Ù×÷
+    Draw_OPERATE_NULL   = 0,    // ç©ºæ“ä½œ
+    Draw_OPERATE_ADD    = 1,    // å¢åŠ 
+    Draw_OPERATE_MODIFY = 2,    // ä¿®æ”¹
+    Draw_OPERATE_DELETE = 3     // åˆ é™¤
+} Draw_OperateType;             // å›¾å½¢æ“ä½œ
 
 typedef enum {
-    Draw_TYPE_LINE      = 0,    // Ö±Ïß
-    Draw_TYPE_RECTANGLE = 1,    // ¾ØĞÎ
-    Draw_TYPE_CIRCLE    = 2,    // ÕûÔ²
-    Draw_TYPE_ELLIPSE   = 3,    // ÍÖÔ²
-    Draw_TYPE_ARC       = 4,    // Ô²»¡
-    Draw_TYPE_FLOAT     = 6,    // ¸¡µãÊı
-    Draw_TYPE_INT       = 5,    // ÕûĞÍÊı
-    Draw_TYPE_STRING    = 7     // ×Ö·û
-} Draw_GraphicType;             // Í¼ĞÎÀàĞÍ
+    Draw_TYPE_LINE      = 0,    // ç›´çº¿
+    Draw_TYPE_RECTANGLE = 1,    // çŸ©å½¢
+    Draw_TYPE_CIRCLE    = 2,    // æ•´åœ†
+    Draw_TYPE_ELLIPSE   = 3,    // æ¤­åœ†
+    Draw_TYPE_ARC       = 4,    // åœ†å¼§
+    Draw_TYPE_FLOAT     = 6,    // æµ®ç‚¹æ•°
+    Draw_TYPE_INT       = 5,    // æ•´å‹æ•°
+    Draw_TYPE_STRING    = 7     // å­—ç¬¦
+} Draw_GraphicType;             // å›¾å½¢ç±»å‹
 
 typedef enum {
-    Draw_COLOR_RED_BLUE  = 0,   // ºìÀ¶Ö÷É«
-    Draw_COLOR_YELLOW    = 1,   // »ÆÉ«
-    Draw_COLOR_GREEN     = 2,   // ÂÌÉ«
-    Draw_COLOR_ORANGE    = 3,   // ³ÈÉ«
-    Draw_COLOR_VIOLET    = 4,   // ×ÏºìÉ«
-    Draw_COLOR_PINK      = 5,   // ·ÛÉ«
-    Draw_COLOR_CYAN      = 6,   // ÇàÉ«
-    Draw_COLOR_BLACK     = 7,   // ºÚÉ«
-    Draw_COLOR_WHITE     = 8    // °×É«
-} Draw_Color;                   // ÑÕÉ«
+    Draw_COLOR_RED_BLUE  = 0,   // çº¢è“ä¸»è‰²
+    Draw_COLOR_YELLOW    = 1,   // é»„è‰²
+    Draw_COLOR_GREEN     = 2,   // ç»¿è‰²
+    Draw_COLOR_ORANGE    = 3,   // æ©™è‰²
+    Draw_COLOR_VIOLET    = 4,   // ç´«çº¢è‰²
+    Draw_COLOR_PINK      = 5,   // ç²‰è‰²
+    Draw_COLOR_CYAN      = 6,   // é’è‰²
+    Draw_COLOR_BLACK     = 7,   // é»‘è‰²
+    Draw_COLOR_WHITE     = 8    // ç™½è‰²
+} Draw_Color;                   // é¢œè‰²
 
 
 extern const uint16_t Const_Referee_RX_BUFF_LEN;
@@ -451,6 +460,9 @@ uint8_t Referee_ParseRefereeCmd(uint16_t cmd_id, uint8_t* data, uint16_t data_le
 void Referee_DecodeRefereeData(uint8_t* buff, uint16_t rxdatalen);
 void Referee_RXCallback(UART_HandleTypeDef* huart);
 
+extern lqw_bref_data bref_data;
+
+void lqw_update_referee(uint16_t cmd_id,uint16_t data_lengh,uint8_t * data_buffer );
 
 #endif
 

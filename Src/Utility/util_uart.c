@@ -28,6 +28,7 @@ void Uart_RxIdleCallback(UART_HandleTypeDef* huart) {
 }
 
 
+
 /********** VOLATILE USER CODE END **********/
 
 
@@ -79,7 +80,7 @@ void Uart_SendMessage_IT(UART_HandleTypeDef* huart, uint8_t txdata[], uint16_t s
 
 
 /**
-  * @brief      Sending information to UART (Non blocking mode)��force waiting��may cause delay
+  * @brief      Sending information to UART (Non blocking mode)锟斤拷force waiting锟斤拷may cause delay
   * @param      huart: UART handle
   * @param      txdata: The message to send
   * @param      size: The message length
@@ -174,4 +175,7 @@ void Uart_ReceiveHandler(UART_HandleTypeDef *huart) {
         /* handle received data in idle interrupt */
         Uart_RxIdleCallback(huart);
     }
+				else {
+		    __HAL_UART_CLEAR_FLAG(huart,UART_FLAG_RXNE);
+		}
 }

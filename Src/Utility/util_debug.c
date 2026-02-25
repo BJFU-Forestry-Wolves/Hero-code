@@ -4,7 +4,7 @@
  *  FilePath     : util_debug.c
  *  Description  : 
  *  LastEditors  : Mr.Lee
- *  Date         : 2024Äê10ÔÂ3ÈÕ23:18:23
+ *  Date         : 2024å¹´10æœˆ3æ—¥23:18:23
  *  LastEditTime : 
  */
  
@@ -18,6 +18,14 @@
 #define 			Debug_Uart				huart1
 
 
+void debug_init()
+{
+
+
+
+}
+
+
  void usart_printf(const char *fmt,...) 
 { 
 	static uint8_t tx_buf[256] = {0}; 
@@ -26,7 +34,7 @@
 	va_start(ap, fmt); 
 	
 	//return length of string 
-	//·µ»Ø×Ö·û´®³¤¶È 
+	//è¿”å›žå­—ç¬¦ä¸²é•¿åº¦ 
 	len = vsprintf((char *)tx_buf, fmt, ap); 
 	va_end(ap); 
 	HAL_UART_Transmit_IT(&Debug_Uart,tx_buf,len);

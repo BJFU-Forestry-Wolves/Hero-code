@@ -35,14 +35,18 @@ const float Const_HeatCtrlSingleCount               = 10;
 const float Const_HeatCtrlStopLimit                 = 10;
 
 const float Const_ShooterSlowSpeed                  = 150.0f;
-const float Const_ShooterFastSpeed                  = 200.0f;			//Ä¬ÈÏÇé¿öÏÂ400¿ÉÒÔÔÚÊÒÄÚÊÒÎÂÌõ¼şÏÂ´òµ½16m/sµÄµ¯ËÙ
+const float Const_ShooterFastSpeed                  = 300.0f;			//é»˜è®¤æƒ…å†µä¸‹400å¯ä»¥åœ¨å®¤å†…å®¤æ¸©æ¡ä»¶ä¸‹æ‰“åˆ°16m/sçš„å¼¹é€Ÿï¼Œæ³¨æ„å¼¹é€Ÿä¼šéšæ¸©åº¦å˜åŒ–
 
-const float MOUSE_PITCH_ANGLE_TO_FACT             = 0.008f;
+//é”®é¼ æ¨¡å¼pitchä¸yawçµæ•åº¦
+float MOUSE_PITCH_ANGLE_TO_FACT             			= 0.004f;
 float MOUSE_YAW_ANGLE_TO_FACT               	  	= 0.0025f;
+
 const float MOUSE_CHASSIS_TO_FACT                 = 0.00022;       
 const float MOUSE_CHASSIS_ACCELERATE              = 0.02f;
-float MOUSE_CHASSIS_MAX_SPEED               	  = 12;
+float MOUSE_CHASSIS_MAX_SPEED               	  	= 12;
 const float MOUSE_LEG_LEN_DLEN                    = 0.00018;
+
+
 
 const float Const_WHEELLEG_REMOTE_YAW_GAIN              = 0.0003;
 const float Const_WHEELLEG_REMOTE_X_GAIN                = 0.000022;
@@ -52,19 +56,23 @@ const float REMOTE_PITCH_ANGLE_TO_REF                   = -0.0005f;
 
 const float REMOTE_CHASSIS_VX_GAIN                  = 0.5f;
 const float REMOTE_CHASSIS_VY_GAIN									= -0.5f;
-const float REMOTE_CHASSIS_SEP_WZ_GAIN							= -0.15f;
+const float REMOTE_CHASSIS_SEP_WZ_GAIN							= -0.1f;
 const float REMOTE_CHASSIS_FOLLOW_WZ_GAIN						= 8.0f;
 const float REMOTE_CHASSIS_XTL_WZ_GAIN							= 1.0f;
-const float CHASSIS_YAW_ANGLE_OFFSET								= 87.0f;					//yawÖá³õÊ¼½Ç
-const float CHASSIS_XTL_WZ													= 100.0f;
+<<<<<<< Updated upstream
+float CHASSIS_YAW_ANGLE_OFFSET											= 297.64f;					//yawè½´åˆå§‹è§’,å¯ä»¥é€šè¿‡ç¨‹åºè°ƒæ•´
+=======
+float CHASSIS_YAW_ANGLE_OFFSET											= 124.64f;					//yawÖá³õÊ¼½Ç,¿ÉÒÔÍ¨¹ı³ÌĞòµ÷Õû
+>>>>>>> Stashed changes
+const float CHASSIS_XTL_WZ													= 180.0f;
 
-float Const_PITCH_UMAXANGLE                       = 18.0f;
+float Const_PITCH_UMAXANGLE                       = 24.0f;
 float Const_PITCH_UMAXANGLE_GRYO                  = 18.0f;  
-float Const_PITCH_DMAXANGLE                       = -42.0f;
+float Const_PITCH_DMAXANGLE                       = -35.0f;
 float Const_YAW_MAXANGLE                          = 40.0f; 
 float Const_PITCH_MOTOR_INIT_OFFSETf              = 0.0f;
 
-// ÔÆÌ¨PitchÖáPID²ÎÊı
+// äº‘å°Pitchè½´PIDå‚æ•°
 const float Const_GimbalPitchAngParam[4][5] = {
     {0.6f, 0.0, 0.015, 0, 10.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 
@@ -79,17 +87,18 @@ const float Const_GimbalYawAngParam[4][5] = {
     {0.4f, 0, 0, 0, 5.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 
 
-// Éä»÷×éµç»úPID¸³Öµ
-const float Const_ShootLeftParam[4][5] = {
-    {0.50f, 0.0, 0.21, 20.0f, 30.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
-const float Const_ShootRightParam[4][5] = {
-    {0.50f, 0.0, 0.21, 20.0f, 30.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
- float Const_FeedAngParam[4][5] = {
+// å°„å‡»ç»„ç”µæœºPIDèµ‹å€¼
+ float Const_ShootLeftParam[4][5] = {
+    {0.04f, 0.01f, 0.04, 40.0f, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
+ float Const_ShootRightParam[4][5] = {
+    {0.04f, 0.01f, 0.04, 40.0f, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
+ float const Const_FeedAngParam[4][5] = {
     {2.0f, 0, 0.2, 0, 30.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_FeedSpdParam[4][5] = {
     {1.2f, 0.06, 0, 3, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 
-// Chassis param
+		
+// åº•ç›˜PIDå‚æ•°
 const float Const_ChassisFontRightAngParam[4][5] = {
     {0.8f, 0, 0, 0, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 const float Const_ChassisFontRightSpdParam[4][5] = {
@@ -107,6 +116,12 @@ const float Const_ChassisBackRightAngParam[4][5] = {
 const float Const_ChassisBackRightSpdParam[4][5] = {
     {0.04f, 0.01f, 0.04, 40, 20.0f}, {0.1f, -1}, {0, 0}, {-1, -1}};
 
+
+//åº•ç›˜é€Ÿåº¦é™åˆ¶,
+const float Wz_SpeedLimit	= 170;				//æ—‹è½¬é€Ÿåº¦170å¯ä»¥é˜²æ­¢è¶…åŠŸç‡æš´æ¯™
+		
+const float Const_PowerLimit[4] = {0.0f, 0.0f, 50.0f, 0.2f};
+		
 const float QuaternionEKF_F[36] = {1, 0, 0, 0, 0, 0,
                                    0, 1, 0, 0, 0, 0,
                                    0, 0, 1, 0, 0, 0,
@@ -120,3 +135,8 @@ float QuaternionEKF_P[36] = {100000,    0.1,    0.1,    0.1,    0.1,    0.1,
                                 0.1,    0.1,    0.1, 100000,    0.1,    0.1,
                                 0.1,    0.1,    0.1,    0.1,    100,    0.1,
                                 0.1,    0.1,    0.1,    0.1,    0.1,    100};
+
+
+
+
+																

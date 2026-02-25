@@ -2,6 +2,10 @@
 #include "sys_const.h"
 #include "module_chassis.h"
 
+
+//#define 		WzSpeedLimit		170
+
+
 Chassis_ChassisTypeDef Chassis_ControlData[4];
 Chassis_StatusTypeDef Chassis_StatusData;
 
@@ -99,7 +103,7 @@ void Chassis_SetChassisYawAngle(float yaw_angle,float yaw_angle_offset){
 
 
 /**
-* @brief ÖØÐÂ¹æ»®YawÖá½Ç¶È£¬½«½Ç¶È·¶Î§ÏÞÖÆÔÚ-180µ½180Ö®¼ä
+* @brief é‡æ–°è§„åˆ’Yawè½´è§’åº¦ï¼Œå°†è§’åº¦èŒƒå›´é™åˆ¶åœ¨-180åˆ°180ä¹‹é—´
 * @param 
 * @retval reset_yaw
 */
@@ -117,6 +121,7 @@ float Chassis_ResetYawAngle(float yaw_angle,float yaw_angle_offset){
 
 
 void Chassis_SetChassisRef(float RC_Vx,float RC_Vy,float RC_Wz){
+	
 		Chassis_StatusTypeDef *chassis_status = Chassis_StatusPtr();
 	
 		switch(chassis_status->chassis_mode)
@@ -145,6 +150,12 @@ void Chassis_SetChassisRef(float RC_Vx,float RC_Vy,float RC_Wz){
 	      	chassis_status->Chassis_Vx = RC_Vx * REMOTE_CHASSIS_VX_GAIN;
 	      	chassis_status->Chassis_Vy = RC_Vy * REMOTE_CHASSIS_VY_GAIN;
 					chassis_status->Chassis_Wz = RC_Wz * REMOTE_CHASSIS_FOLLOW_WZ_GAIN;
+					
+					if(chassis_status->Chassis_Wz > Wz_SpeedLimit)
+						chassis_status->Chassis_Wz = Wz_SpeedLimit;
+					if(chassis_status->Chassis_Wz < -Wz_SpeedLimit)
+						chassis_status->Chassis_Wz = -Wz_SpeedLimit;
+						
 				  chassis_status->Chassis_FontRight_Speed = -chassis_status->Chassis_Vx -chassis_status->Chassis_Vy -chassis_status->Chassis_Wz;
 				  chassis_status->Chassis_FontLeft_Speed  =  chassis_status->Chassis_Vx -chassis_status->Chassis_Vy -chassis_status->Chassis_Wz;
 				  chassis_status->Chassis_BackLeft_Speed  =  chassis_status->Chassis_Vx +chassis_status->Chassis_Vy -chassis_status->Chassis_Wz;
@@ -196,46 +207,33 @@ void Chassis_Control()
     }
 		
 		//FontRight
-//    PID_SetPIDRef(&chassis[0].angPID, chassis[0].chassis_ref);
-//    PID_SetPIDFdb(&chassis[0].angPID, Motor_ChassisFontRightMotor.encoder.consequent_angle);
-//    PID_CalcPID(&chassis[0].angPID, &chassis[0].angPIDParam);
-
     PID_SetPIDRef(&chassis[0].spdPID, chassis_status->Chassis_FontRight_Speed);
     PID_SetPIDFdb(&chassis[0].spdPID, Motor_ChassisFontRightMotor.encoder.speed);
     PID_CalcPID(&chassis[0].spdPID, &chassis[0].spdPIDParam);   
-
+    //Motor_SetMotorOutputPowerLimit(&Motor_ChassisFontRightMotor, PID_GetPIDOutput(&chassis[0].spdPID));
     Motor_SetMotorOutput(&Motor_ChassisFontRightMotor, PID_GetPIDOutput(&chassis[0].spdPID));
+		
 		//FontLeft
-//		PID_SetPIDRef(&chassis[1].angPID, chassis[1].chassis_ref);
-//    PID_SetPIDFdb(&chassis[1].angPID, Motor_ChassisFontLeftMotor.encoder.consequent_angle);
-//    PID_CalcPID(&chassis[1].angPID, &chassis[1].angPIDParam);
-
     PID_SetPIDRef(&chassis[1].spdPID, chassis_status->Chassis_FontLeft_Speed);
     PID_SetPIDFdb(&chassis[1].spdPID, Motor_ChassisFontLeftMotor.encoder.speed);
     PID_CalcPID(&chassis[1].spdPID, &chassis[1].spdPIDParam);   
-
-    Motor_SetMotorOutput(&Motor_ChassisFontLeftMotor, PID_GetPIDOutput(&chassis[1].spdPID));
+     //Motor_SetMotorOutputPowerLimit(&Motor_ChassisFontLeftMotor, PID_GetPIDOutput(&chassis[1].spdPID));
+     Motor_SetMotorOutput(&Motor_ChassisFontLeftMotor, PID_GetPIDOutput(&chassis[1].spdPID));
+		
 		//BackLeft
-//		PID_SetPIDRef(&chassis[2].angPID, chassis[2].chassis_ref);
-//    PID_SetPIDFdb(&chassis[2].angPID, Motor_ChassisBackLeftMotor.encoder.consequent_angle);
-//    PID_CalcPID(&chassis[2].angPID, &chassis[2].angPIDParam);
-
     PID_SetPIDRef(&chassis[2].spdPID, chassis_status->Chassis_BackLeft_Speed);
     PID_SetPIDFdb(&chassis[2].spdPID, Motor_ChassisBackLeftMotor.encoder.speed);
     PID_CalcPID(&chassis[2].spdPID, &chassis[2].spdPIDParam);   
 
-    Motor_SetMotorOutput(&Motor_ChassisBackLeftMotor, PID_GetPIDOutput(&chassis[2].spdPID));
+    //Motor_SetMotorOutputPowerLimit(&Motor_ChassisBackLeftMotor, PID_GetPIDOutput(&chassis[2].spdPID));
+		Motor_SetMotorOutput(&Motor_ChassisBackLeftMotor, PID_GetPIDOutput(&chassis[2].spdPID));
 		//BackRight		
-//		PID_SetPIDRef(&chassis[3].angPID, chassis[3].chassis_ref);
-//    PID_SetPIDFdb(&chassis[3].angPID, Motor_ChassisBackRightMotor.encoder.consequent_angle);
-//    PID_CalcPID(&chassis[3].angPID, &chassis[3].angPIDParam);
-
     PID_SetPIDRef(&chassis[3].spdPID, chassis_status->Chassis_BackRight_Speed);
     PID_SetPIDFdb(&chassis[3].spdPID, Motor_ChassisBackRightMotor.encoder.speed);
     PID_CalcPID(&chassis[3].spdPID, &chassis[3].spdPIDParam);   
 
-    Motor_SetMotorOutput(&Motor_ChassisBackRightMotor, PID_GetPIDOutput(&chassis[3].spdPID));
-	
+     // Motor_SetMotorOutputPowerLimit(&Motor_ChassisBackRightMotor, PID_GetPIDOutput(&chassis[3].spdPID));
+     Motor_SetMotorOutput(&Motor_ChassisBackRightMotor, PID_GetPIDOutput(&chassis[3].spdPID));
 }
 
 

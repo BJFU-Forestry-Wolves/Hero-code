@@ -18,20 +18,20 @@
 #include "sys_dwt.h"
 #include "util_can.h"
 
-/* ¶¨ÒåÐ­ÒéµÄÀëÏßÊ±¼ä³£Á¿ */
+/* å®šä¹‰åè®®çš„ç¦»çº¿æ—¶é—´å¸¸é‡ */
 const uint16_t Const_Protocol_OFFLINE_TIME       = 500; 
 
-/* ¶¨Òå·¢ËÍºÍ½ÓÊÕÊý¾ÝµÄ»º³åÇø */
+/* å®šä¹‰å‘é€å’ŒæŽ¥æ”¶æ•°æ®çš„ç¼“å†²åŒº */
 uint8_t BusComm_TxData[100];
 uint8_t BusComm_RxData[100];
 
-/* Ë«×ÜÏßÍ¨ÐÅÐ­Òé½á¹¹Ìå */
+/* åŒæ€»çº¿é€šä¿¡åè®®ç»“æž„ä½“ */
 
 Protocol_DataTypeDef Protocol_Data;
 
 
 /**
-  * @brief      ³õÊ¼»¯Ë«×ÜÏßÍ¨ÐÅÐ­Òé
+  * @brief      åˆå§‹åŒ–åŒæ€»çº¿é€šä¿¡åè®®
   * @param      NULL
   * @retval     NULL
   */
@@ -41,9 +41,9 @@ void Protocol_InitProtocol() {
 
 
 /**
-  * @brief      »ñÈ¡×ÜÏßÍ¨ÐÅÊý¾Ý¶ÔÏóµÄÖ¸Õë
+  * @brief      èŽ·å–æ€»çº¿é€šä¿¡æ•°æ®å¯¹è±¡çš„æŒ‡é’ˆ
   * @param      NULL
-  * @retval     ·µ»Ø×ÜÏßÍ¨ÐÅÊý¾Ý¶ÔÏóµÄÖ¸Õë
+  * @retval     è¿”å›žæ€»çº¿é€šä¿¡æ•°æ®å¯¹è±¡çš„æŒ‡é’ˆ
   */
 Protocol_DataTypeDef* Protocol_GetBusDataPtr() {
     return &Protocol_Data;
@@ -51,9 +51,9 @@ Protocol_DataTypeDef* Protocol_GetBusDataPtr() {
 
 
 /**
-  * @brief      ¼ì²éË«×ÜÏßÍ¨ÐÅÊÇ·ñÀëÏß
+  * @brief      æ£€æŸ¥åŒæ€»çº¿é€šä¿¡æ˜¯å¦ç¦»çº¿
   * @param      NULL
-  * @retval     Èç¹ûÀëÏß·µ»ØÐ­Òé×´Ì¬¶ªÊ§£¬·ñÔò·µ»ØÐ­Òé×´Ì¬Á¬½Ó
+  * @retval     å¦‚æžœç¦»çº¿è¿”å›žåè®®çŠ¶æ€ä¸¢å¤±ï¼Œå¦åˆ™è¿”å›žåè®®çŠ¶æ€è¿žæŽ¥
   */
 uint8_t Protocol_IsProtocolOffline() {
     Protocol_DataTypeDef *buscomm = Protocol_GetBusDataPtr();
@@ -66,7 +66,7 @@ uint8_t Protocol_IsProtocolOffline() {
 
 uint32_t block;
 /**
-  * @brief      Ð­Òé·¢ËÍ¿é´íÎó´¦Àí
+  * @brief      åè®®å‘é€å—é”™è¯¯å¤„ç†
   * @param      NULL
   * @retval     NULL
   */
@@ -76,7 +76,7 @@ void Protocol_SendBlockError() {
 
 
 /**
-  * @brief      ÖØÖÃË«×ÜÏßÍ¨ÐÅÐ­ÒéÊý¾Ý¶ÔÏó
+  * @brief      é‡ç½®åŒæ€»çº¿é€šä¿¡åè®®æ•°æ®å¯¹è±¡
   * @param      NULL
   * @retval     NULL
   */
@@ -87,7 +87,7 @@ void Protocol_ResetProtocolData() {
 
 
 /**
-  * @brief      Ë«×ÜÏßÍ¨ÐÅÖÐµÄÊý¾Ý·¢ËÍº¯Êý
+  * @brief      åŒæ€»çº¿é€šä¿¡ä¸­çš„æ•°æ®å‘é€å‡½æ•°
   * @param      NULL
   * @retval     NULL
   */
@@ -140,7 +140,7 @@ void Protocol_DecodeData(uint32_t stdid, uint8_t buff[], uint32_t rxdatalen) {
 
 
 
-/* ÉèÖÃ³µÌåÄ£Ê½ */
+/* è®¾ç½®è½¦ä½“æ¨¡å¼ */
 void Protocol_SetChaMode(WheelLeg_ChassisModeEnum cha_mode) {
     Protocol_DataTypeDef *buscomm = Protocol_GetBusDataPtr();
     buscomm->cha_mode = cha_mode;
@@ -152,7 +152,7 @@ void Protocol_SetBalMode(WheelLeg_BalanceModeEnum bal_mode) {
 }
 
 
-/* ÉèÖÃYaw¿ØÖÆ×´Ì¬ */
+/* è®¾ç½®YawæŽ§åˆ¶çŠ¶æ€ */
 void Protocol_SetYawState(uint8_t ctrl, uint8_t out) {
     Protocol_DataTypeDef *buscomm = Protocol_GetBusDataPtr();
     buscomm->yaw_control = ctrl != 0 ? 1 : 0;

@@ -1,4 +1,4 @@
-/*
+ï»¿/*
  *  Project      : Polaris Robot
  * 
  *  FilePath     : alg_pid.c
@@ -15,22 +15,22 @@
 
 
 /**
-  * @brief      ³õÊ¼»¯ PID ¿ØÖÆ²ÎÊý
-  * @param      param: Ö¸Ïò PID ¿ØÖÆ²ÎÊýµÄÖ¸Õë
-  * @param      kp: ±ÈÀýÒò×Ó
-  * @param      ki: »ý·ÖÒò×Ó
-  * @param      kd: Î¢·ÖÒò×Ó
-  * @param      sum_max: »ý·ÖÏÞ·ù
-  * @param      output_max: Êä³öÏÞ·ù
-  * @param      kd_fil_frq: PID Kd Êä³öÂË²¨²ÎÊý
-  * @param      delta_fil_frq: Delta PID ²Î¿¼ÂË²¨²ÎÊý
-  * @param      kf_1: Ò»½×Ç°À¡²ÎÊý
-  * @param      kf_2: ¶þ½×Ç°À¡²ÎÊý
-  * @param      kf1_fil_frq: Ò»½×Ç°À¡ÂË²¨²ÎÊý
-  * @param      kf2_fil_frq: ¶þ½×Ç°À¡ÂË²¨²ÎÊý
-  * @param      period: PID ¼ÆËãÖÜÆÚ
-  * @param      pid_mode: PID ¼ÆËãÄ£Ê½
-  * @retval     NULL  ÎÞ·µ»ØÖµ
+  * @brief      åˆå§‹åŒ– PID æŽ§åˆ¶å‚æ•°
+  * @param      param: æŒ‡å‘ PID æŽ§åˆ¶å‚æ•°çš„æŒ‡é’ˆ
+  * @param      kp: æ¯”ä¾‹å› å­
+  * @param      ki: ç§¯åˆ†å› å­
+  * @param      kd: å¾®åˆ†å› å­
+  * @param      sum_max: ç§¯åˆ†é™å¹…
+  * @param      output_max: è¾“å‡ºé™å¹…
+  * @param      kd_fil_frq: PID Kd è¾“å‡ºæ»¤æ³¢å‚æ•°
+  * @param      delta_fil_frq: Delta PID å‚è€ƒæ»¤æ³¢å‚æ•°
+  * @param      kf_1: ä¸€é˜¶å‰é¦ˆå‚æ•°
+  * @param      kf_2: äºŒé˜¶å‰é¦ˆå‚æ•°
+  * @param      kf1_fil_frq: ä¸€é˜¶å‰é¦ˆæ»¤æ³¢å‚æ•°
+  * @param      kf2_fil_frq: äºŒé˜¶å‰é¦ˆæ»¤æ³¢å‚æ•°
+  * @param      period: PID è®¡ç®—å‘¨æœŸ
+  * @param      pid_mode: PID è®¡ç®—æ¨¡å¼
+  * @retval     NULL  æ— è¿”å›žå€¼
   */
 void PID_InitPIDParam(PID_PIDParamTypeDef* pparam, float kp, float ki, float kd, float sum_max, float output_max, 
                       float kd_fil_param, float delta_fil_param, float kf_1, float kf_2, float kf1_fil_param, 
@@ -78,10 +78,10 @@ void PID_SetPIDRef(PID_PIDTypeDef* pid, float ref) {
 
 
 /**
-  * @brief      Ôö¼Ó PID ¿ØÖÆÖµµÄÉè¶¨Öµ£¨ÔöÁ¿¿ÉÒÔÎª¸ºÖµ£©
-  * @param      pid: Ö¸Ïò PID ¿ØÖÆÆ÷µÄÖ¸Õë
-  * @param      inc: ÔöÁ¿Öµ
-  * @retval     NULL  ÎÞ·µ»ØÖµ
+  * @brief      å¢žåŠ  PID æŽ§åˆ¶å€¼çš„è®¾å®šå€¼ï¼ˆå¢žé‡å¯ä»¥ä¸ºè´Ÿå€¼ï¼‰
+  * @param      pid: æŒ‡å‘ PID æŽ§åˆ¶å™¨çš„æŒ‡é’ˆ
+  * @param      inc: å¢žé‡å€¼
+  * @retval     NULL  æ— è¿”å›žå€¼
   */
 void PID_AddPIDRef(PID_PIDTypeDef* pid, float inc) {
     pid->ref += inc;
@@ -99,10 +99,10 @@ float PID_GetPIDFdb(PID_PIDTypeDef* pid) {
 
 
 /**
-  * @brief      ÉèÖÃ PID ¿ØÖÆÁ¿µÄ·´À¡Öµ
-  * @param      pid: Ö¸Ïò PID ¿ØÖÆÆ÷µÄÖ¸Õë
-  * @param      fdb: ·´À¡Öµ
-  * @retval     NULL  ÎÞ·µ»ØÖµ
+  * @brief      è®¾ç½® PID æŽ§åˆ¶é‡çš„åé¦ˆå€¼
+  * @param      pid: æŒ‡å‘ PID æŽ§åˆ¶å™¨çš„æŒ‡é’ˆ
+  * @param      fdb: åé¦ˆå€¼
+  * @retval     NULL  æ— è¿”å›žå€¼
   */
 void PID_SetPIDFdb(PID_PIDTypeDef* pid, float fdb) {
     pid->fdb = fdb;

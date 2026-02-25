@@ -24,10 +24,10 @@ typedef enum {
 	Feeder_NULL             = 0u,
 	Feeder_SINGLE           = 1u,
 	Feeder_FAST_CONTINUE    = 2u,
-    Feeder_LOW_CONTINUE     = 3u,
+  Feeder_LOW_CONTINUE     = 3u,
 	Feeder_LOCKED_ROTOR     = 4u,
-    Feeder_REFEREE          = 5u,
-  	Feeder_FINISH           = 6u, 
+  Feeder_REFEREE          = 5u,
+  Feeder_FINISH           = 6u, 
 	Feeder_READY							=7u
 }Shoot_FeederModeEnum;
 
@@ -63,22 +63,22 @@ typedef struct {
 }Shooter_HeatCtrlTypeDef;
 
 typedef enum{
-		Feeder_Nomal							=	0,			//²»Ö´ĞĞÈÎºÎ²Ù×÷
+		Feeder_Nomal							=	0,			//ä¸æ‰§è¡Œä»»ä½•æ“ä½œ
 		Feeder_Add								= 1,			
 		Feeder_Back								=	2
-}	Shoot_FeederState;			//¹©µ¯µç»úÁ¬Ğø¹©µ¯/ÍËµ¯×´Ì¬
+}	Shoot_FeederState;			//ä¾›å¼¹ç”µæœºè¿ç»­ä¾›å¼¹/é€€å¼¹çŠ¶æ€
 
 typedef struct {
-		uint8_t shooter_control;											//Éä»÷±êÖ¾Î»
-		Shoot_ShooterModeEnum 	shooter_mode;					//Éä»÷Ä£Ê½
-		Shoot_FeederModeEnum 		feeder_mode;					//¹©µ¯Ä£Ê½
-		Shoot_FeederState				feeder_state;					//¹©µ¯µç»úÁ¬Ğø¹©µ¯/ÍËµ¯×´Ì¬
-		Shoot_FeederModeEnum 		last_feeder_mode;			//ÉÏÒ»´Î¹©µ¯Ä£Ê½
+		uint8_t shooter_control;											//å°„å‡»æ ‡å¿—ä½
+		Shoot_ShooterModeEnum 	shooter_mode;					//å°„å‡»æ¨¡å¼
+		Shoot_FeederModeEnum 		feeder_mode;					//ä¾›å¼¹æ¨¡å¼
+		Shoot_FeederState				feeder_state;					//ä¾›å¼¹ç”µæœºè¿ç»­ä¾›å¼¹/é€€å¼¹çŠ¶æ€
+		Shoot_FeederModeEnum 		last_feeder_mode;			//ä¸Šä¸€æ¬¡ä¾›å¼¹æ¨¡å¼
 
-		uint8_t single_shoot_done;										//µ¥´ÎÉä»÷Ä£Ê½
+		uint8_t single_shoot_done;										//å•æ¬¡å°„å‡»æ¨¡å¼
 
-		Shoot_ShootSpeedTypeDef shoot_speed;					//Éä»÷ËÙ¶È
-		Shoot_ShootSpeedOffsetTypeDef shoot_speed_offset;	//Éä»÷ËÙ¶ÈÆ«²î
+		Shoot_ShootSpeedTypeDef shoot_speed;					//å°„å‡»é€Ÿåº¦
+		Shoot_ShootSpeedOffsetTypeDef shoot_speed_offset;	//å°„å‡»é€Ÿåº¦åå·®
 
 		float shooter_speed_15mpers;
 		float shooter_speed_18mpers;

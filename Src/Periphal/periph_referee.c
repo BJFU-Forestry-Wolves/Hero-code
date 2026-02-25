@@ -10,9 +10,12 @@
 
 #include "periph_referee.h"
 
+
 #define			Const_Referee_TX_BUFF_LEN			300
 #define			Const_Referee_RX_BUFF_LEN			300
 #define			Const_Referee_CMD_NUM					20
+
+lqw_bref_data bref_data;
 
 
 UART_HandleTypeDef* Const_Referee_UART_HANDLER          = &huart6;
@@ -1036,12 +1039,8 @@ void Referee_DecodeRefereeData(uint8_t* buff, uint16_t rxdatalen) {
         return;
     }
     
-//    if (!CRC_VerifyCRC8CheckSum(buff, 5)) {
-//        referee->state          = Referee_STATE_ERROR;
-//        return;
-//    }
-//    
-//    uint16_t data_length = (uint16_t) buff[2] << 8 | buff[1];
+   
+    uint16_t data_length = (uint16_t) buff[2] << 8 | buff[1];
     uint8_t seq = buff[3];
     if (seq == 0) {
         //referee->state          = Referee_STATE_ERROR;
@@ -1052,13 +1051,29 @@ void Referee_DecodeRefereeData(uint8_t* buff, uint16_t rxdatalen) {
 //        return;
 //    }
     
-//    uint16_t cmd_id = (uint16_t) buff[6] << 8 | buff[5];
+    uint16_t cmd_id = (uint16_t) buff[6] << 8 | buff[5];
 //    if (!Referee_ParseRefereeCmd(cmd_id, buff + 7, data_length)) {
 //        referee->state          = Referee_STATE_ERROR;
 //        return;
 //    }
-    
+    lqw_update_referee(cmd_id,data_length,&buff[7]);
     referee->state              = Referee_STATE_CONNECTED;  // ½âËø
+}
+
+
+void lqw_update_referee(uint16_t cmd_id,uint16_t data_lengh,uint8_t * data_buffer  ){
+	switch(cmd_id){
+		case 0x207:{
+		  //bref_data.init_speed=(float)((uint32_t)(&data_buffer[3]));
+			memcpy(&bref_data.init_speed, &data_buffer[3], sizeof(float));
+		}
+		case 0x201:{
+			memcpy(&bref_data.robot_id ,&data_buffer[0],sizeof(uint8_t));
+		  memcpy(&bref_data.chass_power,&data_buffer[10],sizeof(uint16_t));
+		}
+	}
+
+
 }
 
 
@@ -1074,15 +1089,15 @@ void Referee_RXCallback(UART_HandleTypeDef* huart) {
     /* handle dbus data dbus_buf from DMA */
 
     uint16_t rxdatalen = Const_Referee_RX_BUFF_LEN - Uart_DMACurrentDataCounter(huart->hdmarx->Instance);
-    for (uint16_t i = 0; i < rxdatalen; i++){
-        if (Referee_RxData[i] == Const_Referee_FRAME_HEADER_SOF){
-            Referee_DecodeRefereeData(Referee_RxData + i, rxdatalen - i);
+   for (uint16_t i = 0; i < rxdatalen; i++){
+       if (Referee_RxData[i] == Const_Referee_FRAME_HEADER_SOF){
+           Referee_DecodeRefereeData(Referee_RxData + i, rxdatalen - i);
         }
     }
-//    Referee_DecodeRefereeData(Referee_RxData, rxdatalen);
+   //Referee_DecodeRefereeData(Referee_RxData, rxdatalen);
 
     /* restart dma transmission */
     __HAL_DMA_SET_COUNTER(huart->hdmarx, Const_Referee_RX_BUFF_LEN);
-        //HAL_DMA_Start(huart->hdmarx,(uint32_t)&huart->Instance->DR,(uint32_t)Referee_RxData,Const_Referee_RX_BUFF_LEN);
+    //HAL_DMA_Start(huart->hdmarx,(uint32_t)&huart->Instance->DR,(uint32_t)Referee_RxData,Const_Referee_RX_BUFF_LEN);
     __HAL_DMA_ENABLE(huart->hdmarx);
 }

@@ -45,7 +45,7 @@ extern const float Const_HeatCtrlStopLimit;
 extern const float Const_ShooterSlowSpeed;
 extern const float Const_ShooterFastSpeed;
 
-extern const float MOUSE_PITCH_ANGLE_TO_FACT;   
+extern float MOUSE_PITCH_ANGLE_TO_FACT;   
 extern float MOUSE_YAW_ANGLE_TO_FACT;     
 extern const float MOUSE_CHASSIS_TO_FACT;
 extern const float MOUSE_CHASSIS_ACCELERATE;        
@@ -63,7 +63,7 @@ extern const float REMOTE_CHASSIS_VY_GAIN;
 extern const float REMOTE_CHASSIS_SEP_WZ_GAIN;
 extern const float REMOTE_CHASSIS_FOLLOW_WZ_GAIN;
 extern const float REMOTE_CHASSIS_XTL_WZ_GAIN;
-extern const float CHASSIS_YAW_ANGLE_OFFSET;
+extern float CHASSIS_YAW_ANGLE_OFFSET;
 extern const float CHASSIS_XTL_WZ;
 
 extern float Const_PITCH_UMAXANGLE;         
@@ -77,9 +77,9 @@ extern const float Const_GimbalPitchAngParam[4][5];
 extern const float Const_GimbalYawSpdParam[4][5];
 extern const float Const_GimbalYawAngParam[4][5];
 
-extern const float Const_ShootLeftParam[4][5];
-extern const float Const_ShootRightParam[4][5];
-extern  float Const_FeedAngParam[4][5];
+extern  float Const_ShootLeftParam[4][5];
+extern  float Const_ShootRightParam[4][5];
+extern const float Const_FeedAngParam[4][5];
 extern const float Const_FeedSpdParam[4][5];
 
 extern const float Const_ChassisFontRightSpdParam[4][5];
@@ -91,9 +91,13 @@ extern const float Const_ChassisBackLeftAngParam[4][5];
 extern const float Const_ChassisBackRightSpdParam[4][5];
 extern const float Const_ChassisBackRightAngParam[4][5];
 
+extern const float Wz_SpeedLimit;	
+
 extern const float QuaternionEKF_F[36];                                   
 extern float QuaternionEKF_P[36];
 
+extern const float Power_Limit[4];
+extern const float Const_PowerLimit[4];
 #endif
 
 #ifdef __cplusplus

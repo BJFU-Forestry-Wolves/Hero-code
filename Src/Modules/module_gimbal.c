@@ -14,9 +14,14 @@
 #include "module_gimbal.h"
 #include "protocol_common.h"
 #include "app_ins.h"
+#include "module_shoot.h"
 
 GimbalPitch_GimbalPitchTypeDef GimbalPitch_gimbalPitchControlData;
 GimbalYaw_GimbalYawTypeDef GimbalYaw_gimbalYawControlData;
+
+
+
+
 /**
   * @brief      Gimbal pitch control initialization
   * @param      NULL
@@ -141,57 +146,57 @@ void GimbalYaw_SetYawRef(float yaw_ref) {
     GimbalYaw_GimbalYawTypeDef *gimbalyaw = GimbalYaw_GetGimbalYawPtr();
     
     gimbalyaw->yaw_ref = yaw_ref;
-}                                                             //Pitch¼ÓºÍ£¬¶øYawÖ±½Ó¸³Öµ
+}                                                             //PitchåŠ å’Œï¼Œè€ŒYawç›´æŽ¥èµ‹å€¼
 
 /**
-* @brief      ¸©Ñö½ÇÏÞÖÆº¯Êý
-* @param      ref: ¸©Ñö½ÇÉè¶¨Öµ
-* @retval     ÏÞÖÆºóµÄ¸©Ñö½ÇÉè¶¨Öµ
+* @brief      ä¿¯ä»°è§’é™åˆ¶å‡½æ•°
+* @param      ref: ä¿¯ä»°è§’è®¾å®šå€¼
+* @retval     é™åˆ¶åŽçš„ä¿¯ä»°è§’è®¾å®šå€¼
 */
 float Gimbal_LimitPitch(float ref) {
-    // »ñÈ¡Í¨ÐÅÐ­ÒéÊý¾ÝÖ¸Õë
+    // èŽ·å–é€šä¿¡åè®®æ•°æ®æŒ‡é’ˆ
     Protocol_DataTypeDef *buscomm = Protocol_GetBusDataPtr();
-    // »ñÈ¡ÔÆÌ¨¸©ÑöÊý¾ÝÖ¸Õë
+    // èŽ·å–äº‘å°ä¿¯ä»°æ•°æ®æŒ‡é’ˆ
     GimbalPitch_GimbalPitchTypeDef *gimbalpitch = GimbalPitch_GetGimbalPitchPtr();
 
     float pitch_umaxangle;
-    // ¸ù¾ÝÍ¨µÀÄ£Ê½Ñ¡Ôñ¸©Ñö×î´ó½Ç¶È
+    // æ ¹æ®é€šé“æ¨¡å¼é€‰æ‹©ä¿¯ä»°æœ€å¤§è§’åº¦
     if (buscomm->cha_mode == Cha_Gyro) {
-        pitch_umaxangle = Const_PITCH_UMAXANGLE_GRYO;  // ÍÓÂÝÒÇÄ£Ê½µÄ×î´ó¸©Ñö½Ç
+        pitch_umaxangle = Const_PITCH_UMAXANGLE_GRYO;  // é™€èžºä»ªæ¨¡å¼çš„æœ€å¤§ä¿¯ä»°è§’
     } else {
-        pitch_umaxangle = Const_PITCH_UMAXANGLE;       // ÆÕÍ¨Ä£Ê½µÄ×î´ó¸©Ñö½Ç
+        pitch_umaxangle = Const_PITCH_UMAXANGLE;       // æ™®é€šæ¨¡å¼çš„æœ€å¤§ä¿¯ä»°è§’
     }
     
-    // ¼ì²éÊÇ·ñ³¬³ö¸©Ñö½ÇÏÞÖÆ
-    if (((PID_GetPIDRef(&gimbalpitch->angPID) > pitch_umaxangle) && (ref > 0)) ||  // Èç¹ûµ±Ç°½Ç¶È³¬¹ýÉÏÏÞÇÒÉè¶¨ÖµÎªÕý
-        ((PID_GetPIDRef(&gimbalpitch->angPID) < Const_PITCH_DMAXANGLE) && (ref < 0))) { // Èç¹ûµ±Ç°½Ç¶ÈµÍÓÚÏÂÏÞÇÒÉè¶¨ÖµÎª¸º
-        return 0.0f; // ·µ»Ø0£¬ÏÞÖÆÉè¶¨Öµ
+    // æ£€æŸ¥æ˜¯å¦è¶…å‡ºä¿¯ä»°è§’é™åˆ¶
+    if (((PID_GetPIDRef(&gimbalpitch->angPID) > pitch_umaxangle) && (ref > 0)) ||  // å¦‚æžœå½“å‰è§’åº¦è¶…è¿‡ä¸Šé™ä¸”è®¾å®šå€¼ä¸ºæ­£
+        ((PID_GetPIDRef(&gimbalpitch->angPID) < Const_PITCH_DMAXANGLE) && (ref < 0))) { // å¦‚æžœå½“å‰è§’åº¦ä½ŽäºŽä¸‹é™ä¸”è®¾å®šå€¼ä¸ºè´Ÿ
+        return 0.0f; // è¿”å›ž0ï¼Œé™åˆ¶è®¾å®šå€¼
     } else {
-        return ref; // ·ñÔò·µ»ØÔ­Éè¶¨Öµ
+        return ref; // å¦åˆ™è¿”å›žåŽŸè®¾å®šå€¼
     }
 }
 
 
 /**
- * @brief      ÏÞÖÆÔÆÌ¨Yaw½Ç
- * @param      ref: YawÉè¶¨Öµ
- * @retval     ÏÞÖÆºóµÄÆ«º½½ÇÉè¶¨Öµ
+ * @brief      é™åˆ¶äº‘å°Yawè§’
+ * @param      ref: Yawè®¾å®šå€¼
+ * @retval     é™åˆ¶åŽçš„åèˆªè§’è®¾å®šå€¼
  */
 float Gimbal_LimitYaw(float ref) {
-    // »ñÈ¡×ÜÏßÍ¨ÐÅÊý¾ÝÖ¸Õë
+    // èŽ·å–æ€»çº¿é€šä¿¡æ•°æ®æŒ‡é’ˆ
     Protocol_DataTypeDef *buscomm = Protocol_GetBusDataPtr();
-    // »ñÈ¡¹ßÐÔµ¼º½ÏµÍ³Êý¾ÝÖ¸Õë
+    // èŽ·å–æƒ¯æ€§å¯¼èˆªç³»ç»Ÿæ•°æ®æŒ‡é’ˆ
     INS_INSTypeDef *ins = INS_GetINSPtr();
 
-    // Èç¹ûµ±Ç°Ä£Ê½ÎªÍÓÂÝÒÇ¿ØÖÆ£¬Ö±½Ó·µ»ØÉè¶¨Öµ
+    // å¦‚æžœå½“å‰æ¨¡å¼ä¸ºé™€èžºä»ªæŽ§åˆ¶ï¼Œç›´æŽ¥è¿”å›žè®¾å®šå€¼
 	if (buscomm->cha_mode == Cha_Gyro)
         return ref;
-    // ÅÐ¶Ïµ±Ç°×ÜÆ«º½½Ç¶ÈÓëÉè¶¨²Î¿¼ÖµµÄ²îÖµÊÇ·ñ³¬³ö×î´óÔÊÐí·¶Î§
+    // åˆ¤æ–­å½“å‰æ€»åèˆªè§’åº¦ä¸Žè®¾å®šå‚è€ƒå€¼çš„å·®å€¼æ˜¯å¦è¶…å‡ºæœ€å¤§å…è®¸èŒƒå›´
 	else if (((ins->YawTotalAngle - buscomm->yaw_ref < -Const_YAW_MAXANGLE) && (ref > 0)) || 
              ((ins->YawTotalAngle - buscomm->yaw_ref >  Const_YAW_MAXANGLE) && (ref < 0))) 
-        // Èç¹û³¬³ö·¶Î§²¢ÇÒÉè¶¨ÖµµÄ·½Ïò¼ÌÐø³¬³ö£¬Ôò·µ»Ø0.0fÒÔÏÞÖÆÆ«º½½Ç
+        // å¦‚æžœè¶…å‡ºèŒƒå›´å¹¶ä¸”è®¾å®šå€¼çš„æ–¹å‘ç»§ç»­è¶…å‡ºï¼Œåˆ™è¿”å›ž0.0fä»¥é™åˆ¶åèˆªè§’
         return 0.0f;
-    // ·ñÔò£¬·µ»ØÔ­Éè¶¨Öµ
+    // å¦åˆ™ï¼Œè¿”å›žåŽŸè®¾å®šå€¼
     else return ref;
 }
 
@@ -231,44 +236,44 @@ void GimbalYaw_SetIMUYawSpeedFdb(float imu_yaw_speed_fdb) {
 
 
 /**
-  * @brief      ÔÆÌ¨¸©ÑöÖá¿ØÖÆº¯Êý
+  * @brief      äº‘å°ä¿¯ä»°è½´æŽ§åˆ¶å‡½æ•°
   * @param      NULL
   * @retval     NULL
   */
  void GimbalPitch_Control() {
-    // »ñÈ¡ÔÆÌ¨¸©ÑöÖá×´Ì¬½á¹¹ÌåµÄÖ¸Õë
+    // èŽ·å–äº‘å°ä¿¯ä»°è½´çŠ¶æ€ç»“æž„ä½“çš„æŒ‡é’ˆ
 		GimbalPitch_GimbalPitchTypeDef *gimbalpitch = GimbalPitch_GetGimbalPitchPtr();
-    // »ñÈ¡ÍÓÂÝÒÇÊý¾Ý½á¹¹ÌåµÄÖ¸Õë
+    // èŽ·å–é™€èžºä»ªæ•°æ®ç»“æž„ä½“çš„æŒ‡é’ˆ
 		INS_INSTypeDef *ins = INS_GetINSPtr();
 
-		// Èç¹ûÔÆÌ¨¸©ÑöÖá²»´¦ÓÚ¿ØÖÆ×´Ì¬£¬Ö±½Ó·µ»Ø
+		// å¦‚æžœäº‘å°ä¿¯ä»°è½´ä¸å¤„äºŽæŽ§åˆ¶çŠ¶æ€ï¼Œç›´æŽ¥è¿”å›ž
     if (gimbalpitch->control_state != 1) return;
 	
-		//¶ÔPitchÖáµÄÎ»ÖÃ»·½øÐÐPID¼ÆËã
+		//å¯¹Pitchè½´çš„ä½ç½®çŽ¯è¿›è¡ŒPIDè®¡ç®—
     PID_SetPIDRef(&gimbalpitch->angPID, gimbalpitch->pitch_ref);
     PID_SetPIDFdb(&gimbalpitch->angPID, ins->Roll + Const_PITCH_MOTOR_INIT_OFFSETf);
     PID_CalcPID(&gimbalpitch->angPID, &gimbalpitch->angPIDParam);
 
-		//½«Î»ÖÃ»·µÄÊä³ö½á¹û×÷ÎªÊäÈë·ÅÈëËÙ¶È»·¼ÆËã
+		//å°†ä½ç½®çŽ¯çš„è¾“å‡ºç»“æžœä½œä¸ºè¾“å…¥æ”¾å…¥é€Ÿåº¦çŽ¯è®¡ç®—
     PID_SetPIDRef(&gimbalpitch->spdPID, PID_GetPIDOutput(&gimbalpitch->angPID));
     PID_SetPIDFdb(&gimbalpitch->spdPID, ins->Gyro[Y_INS]);
     PID_CalcPID(&gimbalpitch->spdPID, &gimbalpitch->spdPIDParam);   
 	
-		//½«¼ÆËã½á¹ûÊä³ö
+		//å°†è®¡ç®—ç»“æžœè¾“å‡º
 //		Motor_SetMotorOutput(&Motor_PitchMotor, -PID_GetPIDOutput(&gimbalpitch->angPID));
     Motor_SetMotorOutput(&Motor_PitchMotor, -PID_GetPIDOutput(&gimbalpitch->spdPID));
 }
 
 
 /**
-  * @brief      ÔÆÌ¨º½ÏòÖá¿ØÖÆº¯Êý
+  * @brief      äº‘å°èˆªå‘è½´æŽ§åˆ¶å‡½æ•°
   * @param      NULL
   * @retval     NULL
   */
 void GimbalYaw_Control() {
-		// »ñÈ¡ÔÆÌ¨º½ÏòÖá×´Ì¬½á¹¹ÌåµÄÖ¸Õë
+		// èŽ·å–äº‘å°èˆªå‘è½´çŠ¶æ€ç»“æž„ä½“çš„æŒ‡é’ˆ
     GimbalYaw_GimbalYawTypeDef *gimbalyaw = GimbalYaw_GetGimbalYawPtr();
-    // »ñÈ¡ÍÓÂÝÒÇÊý¾Ý½á¹¹ÌåµÄÖ¸Õë
+    // èŽ·å–é™€èžºä»ªæ•°æ®ç»“æž„ä½“çš„æŒ‡é’ˆ
 		INS_INSTypeDef *ins = INS_GetINSPtr();
 	
     if (gimbalyaw->control_state != 1) return;
@@ -295,11 +300,46 @@ void GimbalYaw_Control() {
 void GimbalPitch_Output() {
     GimbalPitch_GimbalPitchTypeDef *gimbalpitch = GimbalPitch_GetGimbalPitchPtr();
     GimbalYaw_GimbalYawTypeDef *gimbalyaw = GimbalYaw_GetGimbalYawPtr();
+		Shoot_StatusTypeDef *shooter = Shooter_GetShooterControlPtr();
 	
-    if (gimbalpitch->output_state != 1) return;
+    if (gimbalpitch->output_state != 1) 
+		{
+				return;
+//				PID_SetPIDFdb(&shooter->feedAngPID, Motor_FeedMotor.encoder.consequent_angle);
+		};
+	
 	  if (gimbalyaw->output_state != 1) return;
+	
     Motor_SendMotorGroupOutput(&Motor_PitchMotors);
 }
+
+
+void yaw_reset_offset()
+{
+		GimbalYaw_GimbalYawTypeDef *yaw = GimbalYaw_GetGimbalYawPtr();
+	
+		if (yaw->yaw_offset == Offset_Nomal)
+			CHASSIS_YAW_ANGLE_OFFSET += 0;
+		
+		if(yaw->yaw_offset == Offset_Add)
+			CHASSIS_YAW_ANGLE_OFFSET += 0.01;
+		
+		if(yaw->yaw_offset == Offset_Back)
+			CHASSIS_YAW_ANGLE_OFFSET -= 0.01;
+		
+		if(CHASSIS_YAW_ANGLE_OFFSET > 360)
+		{
+				CHASSIS_YAW_ANGLE_OFFSET = 0;
+		}
+		else if (CHASSIS_YAW_ANGLE_OFFSET < 0)
+		{
+				CHASSIS_YAW_ANGLE_OFFSET = 360;
+		}
+}
+
+
+
+
 ///**
 //  * @brief      Gimbal yaw output function
 //  * @param      NULL
